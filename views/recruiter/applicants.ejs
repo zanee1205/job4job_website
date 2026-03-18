@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Danh sách ứng viên</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/recruiter_style.css" />
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container py-5">
+  <div class="card shadow-lg border-0 rounded-4 p-4" style="background-color: #fdf9ff;">
+    <h2 class="fw-bold mb-4 text-center" style="color: #6f42c1;">📋 Danh sách công việc & ứng viên</h2>
+
+    <div class="row g-4">
+      <!-- Cột trái: Danh sách công việc -->
+      <div class="col-md-4">
+        <div class="card shadow-sm rounded-4 border-0 h-100">
+          <div class="card-header text-white" style="background-color: #6f42c1;">
+            <h5 class="mb-0 fw-semibold"><i class="bi bi-briefcase-fill me-2"></i> Công việc</h5>
+          </div>
+          <div class="card-body p-0">
+            <div id="jobList" class="list-group list-group-flush"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cột phải: Danh sách ứng viên -->
+      <div class="col-md-8">
+        <div class="card shadow-sm rounded-4 border-0 h-100">
+          <div class="card-header d-flex justify-content-between align-items-center text-white" style="background-color: #6f42c1;">
+            <h5 class="mb-0 fw-semibold"><i class="bi bi-people-fill me-2"></i> Ứng viên</h5>
+            <select id="filterStatus" class="form-select form-select-sm w-auto">
+              <option value="all">Tất cả</option>
+              <option value="pending">Đang chờ</option>
+              <option value="approved">Đã duyệt</option>
+              <option value="rejected">Không duyệt</option>
+            </select>
+          </div>
+          <div class="card-body" id="applicantList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="text-center mt-4" style="margin-bottom: 20px;">
+      <a href="/recruiter" class="btn btn-secondary rounded-pill">
+        <i class="bi bi-arrow-left-circle me-1"></i> Quay lại Dashboard
+      </a>
+    </div>
+
+  <%- include('../parts/footer') %>
+</body>
+
+<script>
+  let jobsData = [];
+  let currentJobId = null;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    fetchJobs();
+    document.getElementById('filterStatus').addEventListener('change', () => {
+      if (currentJobId) {
+        showApplicants(currentJobId);
+      }
+    });
+  });
+
+  async function fetchJobs() {
+    try {
+      const res = await fetch('/api/applications/employer');
+      const jobs = await res.json();
+      jobsData = jobs;
+      renderJobs(jobs);
+      if (jobs.length > 0) {
+        currentJobId = jobs[0].ID;
+        showApplicants(currentJobId);
+      }
+    } catch (err) {
+      console.error('Lỗi khi fetch jobs:', err);
+    }
+  }
+
+  function renderJobs(jobs) {
+    const jobList = document.getElementById('jobList');
+    jobList.innerHTML = '';
+    jobs.forEach((job, idx) => {
+      const appCount = job.Applications ? job.Applications.length : 0;
+
+      const btn = document.createElement('button');
+      btn.className = `list-group-item list-group-item-action d-flex justify-content-between align-items-center ${idx === 0 ? 'active' : ''}`;
+      btn.innerHTML = `
+        <span>${job.JobTitle}</span>
+        <span class="badge bg-secondary rounded-pill">${appCount}</span>
+      `;
+
+      btn.onclick = () => {
+        document.querySelectorAll('.list-group-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentJobId = job.ID;
+        showApplicants(job.ID);
+      };
+
+      jobList.appendChild(btn);
+    });
+  }
+
+
+  function showApplicants(jobId) {
+    const selectedStatus = document.getElementById('filterStatus').value;
+    const job = jobsData.find(j => j.ID === jobId);
+    const container = document.getElementById('applicantList');
+    container.innerHTML = '';
+
+    if (!job || !job.Applications || job.Applications.length === 0) {
+      container.innerHTML = `<div class="alert alert-light border text-muted text-center mt-3">
+        <i class="bi bi-info-circle me-2"></i> Chưa có ứng viên nào ứng tuyển.
+      </div>`;
+      return;
+    }
+
+    const filteredApps = selectedStatus === 'all'
+      ? job.Applications
+      : job.Applications.filter(app => app.Status === selectedStatus);
+
+    if (filteredApps.length === 0) {
+      container.innerHTML = `<div class="alert alert-warning text-center mt-3">
+        <i class="bi bi-exclamation-circle me-2"></i> Không tìm thấy ứng viên với trạng thái "${selectedStatus}".
+      </div>`;
+      return;
+    }
+
+    
+
+    filteredApps.forEach(app => {
+      const statusBadge = {
+        pending: '<span class="badge bg-warning text-dark">Đang chờ</span>',
+        approved: '<span class="badge bg-success">Đã duyệt</span>',
+        rejected: '<span class="badge bg-danger">Không duyệt</span>',
+      }[app.Status] || '<span class="badge bg-secondary">Không rõ</span>';
+
+      const card = document.createElement('div');
+      card.className = 'card mb-3 shadow-sm border-0 rounded-4';
+      card.style.backgroundColor = '#f6edfb';
+
+      const detailLink = app.CV_Type === 'uploaded'
+      ? `/view-cv-file/${app.CV_ID}`
+      : `/view-cv/${app.CV_ID}`;
+
+      card.innerHTML = `
+        <div class="card-body">
+          <h5 class="fw-semibold mb-1"><i class="bi bi-person-fill me-1"></i> ${app.User.username}</h5>
+          <p class="mb-1 text-muted"><i class="bi bi-envelope-fill me-1"></i> ${app.User.email}</p>
+          <p class="mb-2">${statusBadge}</p>
+
+          <div class="mt-3 d-flex justify-content-between">
+            <a href="${detailLink}" class="btn btn-outline-primary btn-sm">Xem chi tiết</a>
+            <div>
+              <button 
+                class="btn btn-info btn-sm me-1"
+                onclick="startConversation('${app.User_ID}', '${app.User.username}')"
+                title="Nhắn tin"
+              >
+                <i class="bi bi-chat-dots-fill"></i> Nhắn tin
+              </button>
+              <button 
+                class="btn btn-success btn-sm"
+                onclick="updateApplicationStatus('${job.ID}', '${app.User_ID}', 'approved')"
+              >
+                Duyệt
+              </button>
+              <button 
+                class="btn btn-danger btn-sm"
+                onclick="updateApplicationStatus('${job.ID}', '${app.User_ID}', 'rejected')"
+              >
+                Từ chối
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+  async function updateApplicationStatus(jobId, userId, status) {
+  try {
+    const res = await fetch(`/api/applications/status/${jobId}/${userId}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ Status: status })
+    });
+
+    const result = await res.json();
+
+    if (res.ok) {
+      alert('Cập nhật trạng thái thành công!');
+
+      // Tìm job title theo jobId
+      const job = jobsData.find(j => j.ID === jobId);
+      const jobTitle = job ? job.JobTitle : 'vị trí ứng tuyển';
+
+      // Tạo nội dung thông báo tùy trạng thái
+      const username = "<%= user ? user.username : 'Ứng viên' %>"; 
+      let message = '';
+      if (status === 'approved') {
+        message = `${username}: Chúc mừng bạn đã được duyệt vào vị trí ${jobTitle}!`;
+      } else if (status === 'rejected') {
+        message = `${username}: Rất tiếc bạn không được duyệt vào vị trí ${jobTitle}. Cảm ơn bạn đã ứng tuyển!`;
+      } else {
+        message = `Trạng thái ứng tuyển của bạn tại vị trí ${jobTitle} đã được cập nhật.`;
+      }
+
+      // Gửi thông báo
+      await fetch('/api/notifications/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          UserID: userId,
+          Message: message
+        })
+      });
+
+      fetchJobs(); // Tải lại dữ liệu nếu cần
+    } else {
+      alert('Có lỗi xảy ra: ' + result.message);
+    }
+  } catch (err) {
+    console.error('Lỗi khi cập nhật trạng thái:', err);
+    alert('Lỗi kết nối đến máy chủ!');
+  }
+}
+
+async function startConversation(userId, username) {
+  try {
+    const response = await fetch('/api/messages/conversations', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        otherUserId: userId,
+        jobId: null // Có thể truyền jobId nếu muốn
+      })
+    });
+
+    if (response.ok) {
+      const conversation = await response.json();
+      // Chuyển đến trang messages và mở conversation
+      window.location.href = `/recruiter/messages?conversation=${conversation.ID}`;
+    } else {
+      alert('Không thể tạo cuộc trò chuyện');
+    }
+  } catch (error) {
+    console.error('Error starting conversation:', error);
+    alert('Đã xảy ra lỗi khi tạo cuộc trò chuyện');
+  }
+}
+
+
+  document.addEventListener('DOMContentLoaded', fetchJobs);
+</script>
+
+</html>

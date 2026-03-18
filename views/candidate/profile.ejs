@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV TopCV</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/candidate/my-cv.css" />
+  
+  <style>
+    
+
+    .section {
+
+      width: 70%;
+      margin: 0 auto;
+      margin-bottom: 30px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .cv-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .right-button {
+      background-color: rgb(106, 47, 244);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      float: right;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+
+      
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<%- include('../parts/header') %>
+
+  <div class="section">
+    <div class="section-title">CV đã tạo<button class="right-button create-cv">+ Tạo mới </button></div>
+      <div class="cv-list created-cv-list">
+        
+        
+      </div>
+    
+  </div>
+
+  <div class="section">
+    <div class="section-title">CV đã tải lên <button class="right-button upload-cv"><i class="fa-solid fa-upload"></i> Tải CV lên</button></div>
+      <div class="cv-list uploaded-cv-list">
+
+      </div>
+    
+  </div>
+
+
+<%- include('../parts/footer') %>
+
+
+<script>
+
+  document.querySelector(".create-cv").addEventListener("click", () => {
+    window.location.href = "/candidate/templates";
+  });
+
+  document.querySelector(".upload-cv").addEventListener("click", () => {
+    window.location.href = "/candidate/upload-cv";
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    fetchCreatedCVs();
+    fetchUploadedCVs(); 
+  });
+
+  async function fetchCreatedCVs() {
+    try {
+      const response = await fetch("/getcreatedCV"); 
+      const cvData = await response.json();
+
+      const createdList = document.querySelector(".created-cv-list");
+      if(cvData.length === 0) {
+        createdList.innerHTML = "<div>Không có CV nào được tạo.</div>";
+        return;
+      }
+      createdList.innerHTML = ""; 
+
+      cvData.forEach(cv => {
+        const cvHTML = `
+          <div class="cv-container" style="cursor: pointer;" data-id="${cv.ID}">
+            <input type="hidden" class="ID" name="ID" value="${cv.ID}">
+            <img src="${cv.SnapShot}" alt="CV" class="cv-image" />
+            <div class="cv-gradient-overlay"></div>
+            <div class="cv-info">
+              <div class="cv-name-line">
+                <span class="cv-c-name">${cv.CVName}</span>
+                <i class="fa-solid fa-pen cv-updated edit-btn" data-id="${cv.ID}"></i>
+              </div>
+              <div class="cv-updated">Cập nhật lần cuối ${cv.LastTimeEdited}</div>
+            </div>
+            <div class="cv-buttons">
+              
+              <button>🗑️</button>
+            </div>
+          </div>
+        `;
+        createdList.insertAdjacentHTML("beforeend", cvHTML);
+      });
+
+
+      document.querySelectorAll(".edit-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const cvId = e.currentTarget.getAttribute("data-id");
+          // Ví dụ url trang chỉnh sửa: /candidate/edit-cv/:id
+          window.location.href = `/candidate/edit-cv/${cvId}`;
+        });
+      });
+      document.querySelectorAll(".cv-container").forEach(container => {
+        container.addEventListener("click", (e) => {
+          // Nếu click vào nút (button) thì không làm gì hết, để nút đó xử lý riêng
+          if (e.target.closest('button') || e.target.classList.contains('edit-btn')) {
+            return;
+          }
+          
+          const id = container.getAttribute("data-id");
+          if (id) {
+            window.location.href = `/view-cv/${id}`;
+          }
+        });
+      });
+
+      // Ngăn nút edit riêng không bị click trùng
+      document.querySelectorAll(".edit-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation(); // Ngăn lan sự kiện lên .cv-container
+          const cvId = e.currentTarget.getAttribute("data-id");
+          window.location.href = `/candidate/edit-cv/${cvId}`;
+        });
+      });
+
+      document.querySelectorAll(".cv-buttons button").forEach(button => {
+        button.addEventListener("click", async (e) => {
+          e.stopPropagation(); // Ngăn không lan lên container
+
+          const container = e.target.closest('.cv-container');
+          const cvId = container?.getAttribute('data-id');
+
+          if (!cvId) return;
+
+          // Xử lý nút xoá
+          if (e.target.textContent.includes('🗑️')) {
+            const confirmDelete = confirm("Bạn có chắc muốn xóa CV này không?");
+            if (!confirmDelete) return;
+
+            try {
+              const res = await fetch(`/api/candidate-profiles/${cvId}`, {
+                method: "DELETE"
+              });
+
+              if (res.ok) {
+                alert("Đã xoá CV thành công!");
+                container.remove(); // Xoá khỏi DOM
+              } else {
+                alert("Không thể xoá CV. Vui lòng thử lại.");
+              }
+            } catch (err) {
+              console.error("Lỗi khi xoá CV:", err);
+              alert("Đã xảy ra lỗi khi xoá CV.");
+            }
+          }
+
+          // (Tuỳ chọn) Xử lý tải xuống ở đây nếu Truyền Yêu Dấu muốn
+        });
+      });
+
+    } catch (error) {
+      console.error("Lỗi khi tải danh sách CV:", error);
+    }
+  }
+
+  async function fetchUploadedCVs() {
+    try {
+      const responseUpload = await fetch("/api/upload-cv/user");
+      if (!responseUpload.ok) throw new Error("Lấy dữ liệu CV tải lên thất bại");
+      const uploadedCVs = await responseUpload.json();
+
+      const uploadedList = document.querySelector(".uploaded-cv-list");
+      if (uploadedCVs.length === 0) {
+        uploadedList.innerHTML = "<div>Chưa có CV nào được tải lên.</div>";
+      } else {
+        uploadedList.innerHTML = ""; // Xoá nội dung mẫu cũ nếu có
+        
+        uploadedCVs.forEach(cv => {
+          const cvHTML = `
+            <div class="cv-container" data-id="${cv.ID}">
+              <img src="/images/file-cv.jpg" alt="CV" class="cv-image" />
+              <div class="cv-gradient-overlay"></div>
+              <div class="cv-info">
+                <div class="cv-name-line">
+                  <span class="cv-name">${cv.FileName}</span>
+                  <i class="fa-solid fa-pen cv-updated"></i>
+                </div>
+                <div class="cv-updated">Cập nhật lần cuối ${cv.DateUploaded}</div>
+              </div>
+              <div class="cv-buttons">
+                
+                <button class="delete-btn">🗑️</button>
+              </div>
+            </div>
+          `;
+          uploadedList.insertAdjacentHTML("beforeend", cvHTML);
+        });
+        document.querySelectorAll(".uploaded-cv-list .cv-container").forEach(container => {
+          container.addEventListener("click", e => {
+            // Nếu bấm vào nút xoá thì không chuyển trang
+            if (e.target.closest("button")) return;
+
+            const cvId = container.getAttribute("data-id");
+            if (cvId) {
+              // 👉 Thay đổi đường dẫn này tùy logic backend
+              window.open(`/view-cv-file/${cvId}`, '_blank');
+            }
+          });
+        });
+
+        
+
+        // Thêm event xóa CV tải lên nếu cần
+        document.querySelectorAll(".uploaded-cv-list .delete-btn").forEach(button => {
+          button.addEventListener("click", async e => {
+            e.stopPropagation();
+            const container = e.currentTarget.closest(".cv-container");
+            const cvId = container.getAttribute("data-id");
+
+            const confirmDelete = confirm("Bạn có chắc muốn xóa CV này không?");
+            if (!confirmDelete) return;
+
+            try {
+              const res = await fetch(`/api/upload-cv/${cvId}`, { method: "DELETE" });
+              if (res.ok) {
+                alert("Xóa CV thành công!");
+                container.remove();
+              } else {
+                alert("Xóa CV thất bại!");
+              }
+            } catch (error) {
+              console.error(error);
+              alert("Có lỗi xảy ra khi xóa CV.");
+            }
+          });
+        });
+      }
+    } catch (error) {
+      console.error("Lỗi load CV tải lên:", error);
+    }
+  }
+  
+
+</script>
+
+</body>
+</html>

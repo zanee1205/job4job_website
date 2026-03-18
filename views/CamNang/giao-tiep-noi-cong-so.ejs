@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Giao tiếp nơi công sở</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/recruiter_style.css" />
+</head>
+<body>
+  <%- include('../parts/header') %>
+  <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nghệ Thuật Giao Tiếp Nơi Công Sở</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+            z-index: 1000;
+        }
+        .highlight {
+            background: linear-gradient(120deg, #f0abfc 0%, #a5b4fc 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 90%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Reading progress bar -->
+    <div id="progress" class="reading-progress"></div>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-comments text-3xl mr-3"></i>
+                    <h1 class="text-2xl md:text-3xl font-bold">Giao Tiếp Công Sở</h1>
+                </div>
+                <nav class="flex space-x-1 md:space-x-6">
+                    <a href="#" class="px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-20 transition">Trang chủ</a>
+                    <a href="#" class="px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-20 transition">Bài viết</a>
+                    <a href="#" class="px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-20 transition">Khóa học</a>
+                    <a href="#" class="px-3 py-2 rounded-lg hover:bg-white hover:bg-opacity-20 transition">Liên hệ</a>
+                </nav>
+            </div>
+            <div class="mt-12 text-center py-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Nghệ Thuật Giao Tiếp <span class="highlight">Nơi Công Sở</span></h2>
+                <p class="text-xl md:text-2xl max-w-3xl mx-auto opacity-90">Kỹ năng giao tiếp hiệu quả - Chìa khóa thành công trong môi trường làm việc chuyên nghiệp</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Featured article -->
+        <section class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" 
+                             alt="Giao tiếp công sở" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 md:w-1/2">
+                        <div class="uppercase tracking-wide text-sm text-indigo-600 font-semibold mb-1">Bài viết nổi bật</div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">10 Nguyên Tắc Vàng Trong Giao Tiếp Công Sở</h2>
+                        <p class="text-gray-600 mb-6">Trong môi trường làm việc hiện đại, giao tiếp hiệu quả là yếu tố then chốt giúp bạn xây dựng mối quan hệ tốt với đồng nghiệp, cấp trên và đối tác. Bài viết này sẽ tiết lộ 10 nguyên tắc vàng giúp bạn trở thành người giao tiếp khéo léo và chuyên nghiệp.</p>
+                        <div class="flex items-center">
+                            <img class="w-10 h-10 rounded-full mr-4" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Tác giả">
+                            <div>
+                                <p class="text-gray-900 font-medium">Nguyễn Thị Minh Anh</p>
+                                <p class="text-gray-600">Chuyên gia giao tiếp công sở</p>
+                            </div>
+                        </div>
+                        <button class="mt-6 px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition">
+                            Đọc bài viết <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Articles grid -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Bài Viết Mới Nhất</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden article-card transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Lắng nghe tích cực" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Kỹ năng</span>
+                            <span class="text-gray-500 text-sm ml-4"><i class="far fa-clock mr-1"></i> 10 phút đọc</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Nghệ Thuật Lắng Nghe Tích Cực Trong Công Việc</h3>
+                        <p class="text-gray-600 mb-4">Lắng nghe không chỉ là nghe, mà là thấu hiểu. Khám phá bí quyết lắng nghe tích cực giúp bạn cải thiện hiệu quả làm việc nhóm và xây dựng mối quan hệ tốt đẹp với đồng nghiệp.</p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-indigo-600 font-medium hover:text-indigo-800 transition">
+                                Đọc tiếp <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                            <div class="flex items-center">
+                                <i class="far fa-heart text-gray-400 hover:text-red-500 cursor-pointer mr-2"></i>
+                                <span class="text-gray-500 text-sm">142</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden article-card transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" 
+                         alt="Giao tiếp phi ngôn từ" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded">Giao tiếp</span>
+                            <span class="text-gray-500 text-sm ml-4"><i class="far fa-clock mr-1"></i> 8 phút đọc</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Sức Mạnh Của Giao Tiếp Phi Ngôn Từ Trong Văn Phòng</h3>
+                        <p class="text-gray-600 mb-4">93% thông điệp được truyền tải qua ngôn ngữ cơ thể và giọng điệu. Bài viết sẽ hướng dẫn bạn cách sử dụng hiệu quả ánh mắt, nụ cười, tư thế để tạo ấn tượng tốt và truyền đạt thông điệp rõ ràng.</p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-indigo-600 font-medium hover:text-indigo-800 transition">
+                                Đọc tiếp <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                            <div class="flex items-center">
+                                <i class="far fa-heart text-gray-400 hover:text-red-500 cursor-pointer mr-2"></i>
+                                <span class="text-gray-500 text-sm">98</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden article-card transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Xử lý xung đột" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded">Quản lý</span>
+                            <span class="text-gray-500 text-sm ml-4"><i class="far fa-clock mr-1"></i> 12 phút đọc</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Cách Xử Lý Xung Đột Nơi Công Sở Một Cách Chuyên Nghiệp</h3>
+                        <p class="text-gray-600 mb-4">Xung đột là điều không thể tránh khỏi trong môi trường làm việc. Học cách giải quyết mâu thuẫn một cách xây dựng sẽ giúp bạn duy trì mối quan hệ tốt đẹp với đồng nghiệp và thăng tiến trong sự nghiệp.</p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-indigo-600 font-medium hover:text-indigo-800 transition">
+                                Đọc tiếp <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                            <div class="flex items-center">
+                                <i class="far fa-heart text-gray-400 hover:text-red-500 cursor-pointer mr-2"></i>
+                                <span class="text-gray-500 text-sm">156</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="text-center mt-10">
+                <button class="px-6 py-3 border border-indigo-600 text-indigo-600 font-medium rounded-lg hover:bg-indigo-600 hover:text-white transition">
+                    Xem thêm bài viết <i class="fas fa-arrow-down ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="mb-16 bg-indigo-50 rounded-xl p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Độc Giả Nói Gì Về Chúng Tôi</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Độc giả">
+                        <div>
+                            <p class="font-medium">Trần Văn Nam</p>
+                            <p class="text-gray-500 text-sm">Trưởng phòng Marketing</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Những bài viết rất thực tế và hữu ích. Tôi đã áp dụng nhiều kỹ thuật giao tiếp từ blog này và thấy hiệu quả rõ rệt trong công việc."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://randomuser.me/api/portraits/women/65.jpg" alt="Độc giả">
+                        <div>
+                            <p class="font-medium">Lê Thị Hương</p>
+                            <p class="text-gray-500 text-sm">Nhân viên Sales</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Blog đã giúp tôi tự tin hơn trong giao tiếp với khách hàng và đồng nghiệp. Đặc biệt là bài viết về ngôn ngữ cơ thể rất hữu ích!"</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Độc giả">
+                        <div>
+                            <p class="font-medium">Phạm Quang Huy</p>
+                            <p class="text-gray-500 text-sm">Quản lý dự án</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Tôi thường xuyên chia sẻ các bài viết từ blog này cho nhân viên của mình. Nội dung chất lượng, cách trình bày dễ hiểu và dễ áp dụng."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="gradient-bg text-white rounded-xl p-8 md:p-12 shadow-lg">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4">Đăng Ký Nhận Bài Viết Mới</h2>
+                <p class="text-lg mb-8 opacity-90">Nhận ngay những bài viết mới nhất về kỹ năng giao tiếp công sở, mẹo làm việc nhóm hiệu quả và các kỹ thuật xử lý tình huống khó trong công việc.</p>
+                <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Email của bạn" class="flex-grow px-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                    <button class="px-6 py-3 bg-white text-indigo-600 font-medium rounded-lg hover:bg-gray-100 transition whitespace-nowrap">
+                        Đăng ký ngay <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </div>
+                <p class="text-sm opacity-80 mt-4">Chúng tôi cam kết không spam. Bạn có thể hủy đăng ký bất cứ lúc nào.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Back to top button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-indigo-600 text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-indigo-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progress').style.width = scrollPercentage + '%';
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Like button functionality
+        document.querySelectorAll('.fa-heart').forEach(heart => {
+            heart.addEventListener('click', function() {
+                if (this.classList.contains('far')) {
+                    this.classList.remove('far');
+                    this.classList.add('fas', 'text-red-500');
+                    const likeCount = this.nextElementSibling;
+                    likeCount.textContent = parseInt(likeCount.textContent) + 1;
+                } else {
+                    this.classList.remove('fas', 'text-red-500');
+                    this.classList.add('far');
+                    const likeCount = this.nextElementSibling;
+                    likeCount.textContent = parseInt(likeCount.textContent) - 1;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+  <%- include('../parts/footer') %>
+</body>
+</html>

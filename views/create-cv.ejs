@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Tạo CV - Job4Job</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .tag-input-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 40px;
+      cursor: text;
+    }
+    .tag-input-wrapper input {
+      outline: none;
+      min-width: 150px;
+      border: none;
+    }
+    .language-tag {
+      background-color: #e2e6ea;
+      color: #333;
+      border-radius: 15px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .language-tag i {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <%- include('./parts/header') %>
+
+  <div class="container my-5">
+    <h2 class="mb-4">Tạo CV của bạn</h2>
+    <form action="/create-cv" method="POST" enctype="multipart/form-data" onsubmit="prepareLanguagesForSubmit()">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Họ tên</label>
+          <input type="text" name="fullname" class="form-control" placeholder="Nhập họ tên">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Email</label>
+          <input type="email" name="email" class="form-control" placeholder="Nhập địa chỉ email">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Số điện thoại</label>
+        <input type="text" name="phone" class="form-control" placeholder="Nhập số điện thoại">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Link GitHub</label>
+        <input type="url" name="github" class="form-control" placeholder="https://github.com/yourusername">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Ảnh cá nhân</label>
+        <input type="file" name="avatar" accept="image/*" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Học vấn</label>
+        <textarea name="education" rows="3" class="form-control" placeholder="Nhập thông tin học vấn..."></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Chứng chỉ</label>
+        <textarea name="certifications" rows="3" class="form-control" placeholder="Nhập các chứng chỉ bạn có..."></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Ngoại ngữ</label>
+        <div class="tag-input-wrapper border rounded p-2" id="languageTags" onclick="focusLanguageInput()">
+          <input type="text" id="languageInput" class="flex-grow-1" placeholder="Nhập ngoại ngữ và nhấn Enter..." onkeydown="handleLanguageInput(event)">
+        </div>
+        <input type="hidden" name="languages" id="languagesHidden">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Giải thưởng (nếu có)</label>
+        <textarea name="awards" rows="3" class="form-control" placeholder="Giải thưởng bạn đã đạt được..."></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Kĩ năng của bạn</label>
+        <textarea name="skills" rows="3" class="form-control" placeholder="Bạn giỏi trong lĩnh vực nào?"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Dự án</label>
+        <textarea name="projects" rows="4" class="form-control" placeholder="Mô tả các dự án bạn đã thực hiện..."></textarea>
+      </div>
+
+      <div class="text-end">
+        <button type="submit" class="btn btn-primary">Xem trước và lưu CV</button>
+      </div>
+    </form>
+  </div>
+
+  <%- include('./parts/footer') %>
+
+  <script>
+    function handleLanguageInput(event) {
+      if (event.key === "Enter" && event.target.value.trim() !== "") {
+        event.preventDefault();
+        const value = event.target.value.trim();
+        const tag = document.createElement("span");
+        tag.className = "language-tag";
+        tag.innerHTML = `${value} <i class="bi bi-x" onclick="removeLanguageTag(this)"></i>`;
+        document.getElementById("languageTags").insertBefore(tag, event.target);
+        event.target.value = "";
+      }
+    }
+
+    function removeLanguageTag(icon) {
+      icon.parentElement.remove();
+    }
+
+    function focusLanguageInput() {
+      document.getElementById("languageInput").focus();
+    }
+
+    function prepareLanguagesForSubmit() {
+      const tags = document.querySelectorAll('.language-tag');
+      const languages = Array.from(tags).map(tag => tag.firstChild.textContent.trim());
+      document.getElementById('languagesHidden').value = languages.join(',');
+    }
+  </script>
+</body>
+</html>

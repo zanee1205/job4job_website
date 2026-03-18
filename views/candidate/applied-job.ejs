@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Công việc đã lưu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .job-card {
+      border: 1px solid #eee;
+      border-radius: 16px;
+      padding: 16px;
+      background-color: #fdf9ff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+    .job-card:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+    .job-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .company-name {
+      font-size: 0.95rem;
+      color: #555;
+    }
+    .salary {
+      color: #7a3e9d;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container py-5">
+  <h2 class="mb-4 text-dark fw-bold"><i class="bi bi-bookmark-heart text-danger me-2"></i> Công việc đã ứng tuyển</h2>
+
+  <!-- Bộ lọc trạng thái -->
+  <div class="mb-4">
+    <label for="filter-status" class="form-label fw-bold">Lọc trạng thái:</label>
+    <select id="filter-status" class="form-select w-auto">
+      <option value="all">Tất cả</option>
+      <option value="pending">Chờ duyệt</option>
+      <option value="approved">Đã duyệt</option>
+      <option value="rejected">Từ chối</option>
+    </select>
+  </div>
+
+  <div id="saved-jobs-container"></div>
+</div>
+  <%- include('../parts/footer') %>
+
+
+  <script>
+  let allApplications = [];
+
+  function getStatusBadge(status) {
+    switch (status) {
+      case 'pending':
+        return '<span class="badge bg-warning text-dark">Chờ duyệt</span>';
+      case 'approved':
+        return '<span class="badge bg-success">Đã duyệt</span>';
+      case 'rejected':
+        return '<span class="badge bg-danger">Từ chối</span>';
+      default:
+        return '<span class="badge bg-secondary">Không rõ</span>';
+    }
+  }
+
+  function renderApplications(applications) {
+    const container = document.getElementById('saved-jobs-container');
+
+    if (!applications || applications.length === 0) {
+      container.innerHTML = `
+        <div class="alert alert-info">
+          Công việc ứng tuyển trống
+        </div>`;
+      return;
+    }
+
+    let html = '<div class="row g-4">';
+    applications.forEach(job => {
+      html += `
+        <div class="col-md-4 mb-4 job-item position-relative" data-index="${job.Job.ID}">
+          <div class="job-card">
+            <div class="d-flex align-items-center mb-2">
+              <img src="${job.Job.Employer?.CompanyLogo || '/images/default-logo.png'}" alt="Logo" class="rounded-circle me-2" style="width: 48px; height: 48px; object-fit: cover;">
+              <div>
+                <div class="job-title">${job.Job.JobTitle}</div>
+                <div class="company-name">${job.Job.Employer?.CompanyName || 'Không rõ công ty'}</div>
+              </div>
+            </div>
+            <p class="mb-1"><i class="bi bi-geo-alt-fill me-1"></i> ${job.Job.Locate}</p>
+            <p class="salary mb-2"><i class="bi bi-cash-coin me-1"></i> ${job.Job.Salary || 'Thỏa thuận'}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <a href="/candidate/job-detail/${job.Job.ID}" class="btn btn-sm btn-primary rounded-pill">Xem chi tiết</a>
+              ${getStatusBadge(job.Status)}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  fetch('/api/applications/user')
+    .then(res => res.json())
+    .then(applications => {
+      allApplications = applications; // Lưu lại toàn bộ dữ liệu
+
+      renderApplications(allApplications);
+
+      // Gắn sự kiện cho select lọc trạng thái
+      document.getElementById('filter-status').addEventListener('change', (e) => {
+        const selected = e.target.value;
+        if (selected === 'all') {
+          renderApplications(allApplications);
+        } else {
+          const filtered = allApplications.filter(item => item.Status === selected);
+          renderApplications(filtered);
+        }
+      });
+    })
+    .catch(error => {
+      console.error('Lỗi khi lấy danh sách công việc:', error);
+      document.getElementById('saved-jobs-container').innerHTML = `
+        <div class="alert alert-danger">Không thể tải danh sách công việc. Thử lại sau!</div>
+      `;
+    });
+</script>
+</body>
+</html>

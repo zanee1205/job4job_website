@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/images/logomini.png" type="image/png" />
+  <title>Danh sách người dùng</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('./parts/header') %>
+
+  <div class="container my-5">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold text-primary">
+        <i class="bi bi-people-fill"></i> Danh sách người dùng
+      </h2>
+      
+    </div>
+
+    <!-- Form tìm kiếm -->
+      <form id="searchForm" class="row g-3 align-items-center" onsubmit="return handleSubmit(event)">
+        
+        <!-- Lọc nghề nghiệp bên trái -->
+        <div class="col-md-3 position-relative">
+          <div class="dropdown-multiselect w-100">
+            <button type="button" class="form-control text-start" onclick="toggleDropdown()" id="selected-careers">
+              Lọc theo nghề nghiệp ▾
+            </button>
+            <div class="dropdown-menu position-absolute w-100" id="dropdownMenu" style="z-index: 1000;">
+              <!-- Các checkbox nghề nghiệp sẽ được thêm ở đây bằng JavaScript -->
+            </div>
+          </div>
+          <input type="hidden" name="careers" id="careersInput">
+        </div>
+
+        <!-- Từ khóa công việc -->
+        <div class="col-md-7">
+          <input type="text" name="keyword" class="form-control" placeholder="Nhập từ khóa công việc...">
+        </div>
+
+        <!-- Nút tìm kiếm -->
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-primary w-100" style="background-color: rgb(106, 47, 244); border-color: rgb(106, 47, 244);">
+            <i class="bi bi-search"></i> Tìm
+          </button>
+        </div>
+        
+      </form>
+<!-- DANH SÁCH CÔNG VIỆC -->
+  <section class="container transparent-container">
+          
+  <div class="row" id="job-list">
+    <!-- Jobs sẽ được render tại đây -->
+  </div>
+
+  <div id="pagination" class="mt-4 text-center"></div>
+</section>
+
+
+  <%- include('./parts/footer') %>
+
+<script>
+    let allJobs = [];
+    let currentPage = 1;
+    const pageSize = 6;
+    let currentFilteredJobs = [];
+
+    async function fetchCategories() {
+      try {
+        const res = await fetch('/api/categories');
+        const categories = await res.json();
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        dropdownMenu.innerHTML = ''; // Xóa cũ nếu có
+
+        categories.forEach(category => {
+          const item = document.createElement('div');
+          item.classList.add('form-check');
+
+          item.innerHTML = `
+            <input class="form-check-input" type="checkbox" value="${category.Id}" id="career-${category.Id}" onchange="updateSelectedCareers()">
+            <label class="form-check-label" for="career-${category.Id}">${category.Name}</label>
+          `;
+
+          dropdownMenu.appendChild(item);
+        });
+        renderCategories(categories.slice(0, 5));
+      } catch (err) {
+        console.error('Lỗi lấy ngành nghề:', err);
+      }
+    }
+
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdownMenu');
+      dropdown.classList.toggle('show');
+    }
+
+    function updateSelectedCareers() {
+      const selected = [];
+      const checkboxes = document.querySelectorAll('#dropdownMenu input[type="checkbox"]:checked');
+
+      checkboxes.forEach(cb => selected.push(cb.value));
+      
+      // Gán vào input ẩn
+      document.getElementById('careersInput').value = selected.join(',');
+    }
+
+    function renderCategories(categories) {
+      const container = document.getElementById('categoryContainer');
+      container.innerHTML = '';
+
+      const icons = ['🛍️', '📋', '📊', '🔧', '🧑‍💻'];
+
+      categories.forEach((cat, index) => {
+        const col = document.createElement('div');
+        col.className = 'col-6 col-md-4 mb-3';
+        col.innerHTML = `
+          <a href="#" class="text-decoration-none text-dark d-block p-2 rounded hover-shadow bg-light h-100 category-item"
+             data-category-id="${cat.Id}">
+            <div class="fs-3">${icons[index] || '📁'}</div>
+            <div class="fw-semibold">${cat.Name}</div>
+            <div class="text-primary fw-bold">
+              ${cat.Jobs.filter(job => job.Status === "approved" && job.Status2 !== 'locked').length} việc
+            </div>
+          </a>`;
+
+        col.querySelector('a').addEventListener('click', function(e) {
+          e.preventDefault();
+          filterJobsByCategory(cat.Id);
+        });
+
+        container.appendChild(col);
+      });
+
+      const allCol = document.createElement('div');
+      allCol.className = 'col-6 col-md-4 mb-3';
+      allCol.innerHTML = `
+        <a href="#" class="text-decoration-none text-dark d-block p-2 rounded hover-shadow bg-light h-100 category-item"
+           data-category-id="all">
+          <div class="fs-3">📂</div>
+          <div class="fw-semibold">Tất cả ngành nghề</div>
+          <div class="text-primary fw-bold">Xem toàn bộ</div>
+        </a>`;
+
+      allCol.querySelector('a').addEventListener('click', function(e) {
+        e.preventDefault();
+        filterJobsByCategory(null);
+      });
+
+      container.appendChild(allCol);
+    }
+
+    function renderPaginatedJobs(jobs, page = 1) {
+      const jobList = document.getElementById('job-list');
+      jobList.innerHTML = '';
+      const start = (page - 1) * pageSize;
+      const paginatedJobs = jobs.slice(start, start + pageSize);
+
+      paginatedJobs.forEach(job => {
+        const jobHTML = `
+          <div class="col-md-4 mb-4 job-item position-relative" data-index="${job.ID}">
+            <div class="card job-card shadow-sm h-100 p-3" style="border-radius: 15px; background-color: #f9f6fb;">
+              <div class="d-flex align-items-center mb-3 gap-3">
+                <img src="${job.Employer.CompanyLogo || '/images/default-logo.png'}"
+                     alt="Logo công ty" class="rounded-circle border"
+                     style="width: 50px; height: 50px; object-fit: cover;">
+                <div>
+                  <h5 class="mb-1">${job.JobTitle}</h5>
+                  <div class="text-muted" style="font-weight: 500;">${job.Employer.CompanyName || 'Công ty chưa cập nhật'}</div>
+                </div>
+              </div>
+              <p class="text-muted mb-1"><i class="bi bi-geo-alt-fill me-1"></i> ${job.Locate || 'Địa chỉ chưa cập nhật'}</p>
+              <p class="fw-semibold mb-0" style="color: #6f42c1;"><i class="bi bi-currency-dollar me-1"></i> ${job.Salary || 'Thoả thuận'}</p>
+            </div>
+          </div>`;
+        jobList.insertAdjacentHTML('beforeend', jobHTML);
+      });
+
+      renderPaginationControls(jobs.length, page);
+    }
+
+
+    async function handleSubmit(event) {
+      event.preventDefault(); // Ngăn trang reload
+
+      // Lấy dữ liệu từ form
+      const form = event.target;
+      const keyword = form.keyword.value.trim();
+      const careers = form.careers.value; 
+
+      // Tạo query params
+      const params = new URLSearchParams();
+      if (keyword) params.append('keyword', keyword);
+      if (careers) params.append('careers', careers);
+
+      try {
+        // Gọi API tìm việc theo params
+        const res = await fetch('/api/jobs/search?' + params.toString());
+
+        if (!res.ok) throw new Error('Lỗi khi lấy dữ liệu việc làm');
+
+        const jobs = await res.json();
+        
+        // Xử lý kết quả hiển thị việc làm (phần này Vợ Truyền để trống)
+        renderPaginatedJobs(jobs, currentPage);
+
+      } catch (error) {
+        console.error('Lỗi tìm việc:', error);
+        // Có thể show lỗi ra UI nếu muốn
+      }
+    }
+
+    function renderPaginationControls(totalJobs, currentPage) {
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+      const totalPages = Math.ceil(totalJobs / pageSize);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.className = `btn btn-sm mx-1 ${i === currentPage ? 'btn-primary' : 'btn-outline-primary'}`;
+        btn.innerText = i;
+        
+        btn.addEventListener('click', () => renderPaginatedJobs(currentFilteredJobs, i));
+        pagination.appendChild(btn);
+      }
+    }
+
+    function filterJobsByCategory(categoryId) {
+      fetch('http://localhost:3000/api/jobs/approved')
+        .then(res => res.json())
+        .then(jobs => {
+          allJobs = jobs;
+          currentFilteredJobs = categoryId ? allJobs.filter(job => job.CategoryId == categoryId) : allJobs;
+          renderPaginatedJobs(currentFilteredJobs, 1);
+        })
+        .catch(err => console.error('Lỗi khi lọc công việc:', err));
+    }
+
+    async function loadJobs() {
+      try {
+        const res = await fetch('http://localhost:3000/api/jobs/approved');
+        if (!res.ok) throw new Error('Lỗi khi lấy dữ liệu công việc');
+        allJobs = await res.json();
+        currentFilteredJobs = allJobs;
+        renderPaginatedJobs(currentFilteredJobs, 1);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchCategories();
+      loadJobs();
+    });
+
+    document.getElementById('job-list').addEventListener('click', function(e) {
+      const jobItem = e.target.closest('.job-item');
+      if (jobItem) {
+        const jobIndex = jobItem.getAttribute('data-index');
+        window.location.href = `/candidate/job-detail/${jobIndex}`;
+      }
+    });
+  </script>
+
+
+</body>
+</html>

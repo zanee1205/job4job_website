@@ -1,0 +1,142 @@
+﻿.notification-page {
+    width: 1200px;
+    height: auto;
+    margin: auto;
+    padding: 30px 20px;
+    border: 1px solid #000000;
+}
+
+.notification-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+    .notification-header h2 {
+        margin: 0;
+    }
+
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+    .filter-bar select {
+        padding: 6px 12px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+}
+
+    .notification-item i {
+        font-size: 20px;
+        margin-top: 4px;
+    }
+
+.notification-content strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.notification-time {
+    color: #888;
+    font-size: 13px;
+}
+
+.btn-outline-secondary {
+    background-color: white;
+    border: 1.5px solid #009aff;
+    color: #009aff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+    .btn-outline-secondary:hover {
+        background-color: #009aff;
+        color: white;
+        box-shadow: 0 4px 8px rgba(0, 154, 255, 0.2);
+        transform: translateY(-1px);
+    }
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+    .popup-content h4 {
+        margin-top: 0;
+    }
+
+    .popup-content .btn {
+        margin-top: 15px;
+    }
+
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.star-important {
+    color: gold;
+    margin-left: auto;
+    cursor: pointer;
+}
+
+.notification-item:hover {
+    background-color: #eef9ff;
+    cursor: pointer;
+}
+
+.notification-item i[title] {
+    position: relative;
+}
+
+.star-important {
+    color: #d9d9d9;
+    font-size: 20px;
+    margin-left: auto;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+    .star-important.marked {
+        color: gold;
+    }
+

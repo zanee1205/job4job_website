@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Đăng tin tuyển dụng mới</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Đăng tin tuyển dụng mới</h2>
+
+    <form id="jobForm">
+
+      <input type="hidden" class="form-control" id="EmployerID" name="EmployerID" required>
+      <div class="mb-3">
+        <label for="JobTitle" class="form-label">Tiêu đề công việc</label>
+        <input type="text" class="form-control" id="JobTitle" name="JobTitle" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="JobDescription" class="form-label">Mô tả công việc</label>
+        <textarea class="form-control" id="JobDescription" name="JobDescription" rows="4" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="Requirements" class="form-label">Yêu cầu công việc</label>
+        <textarea class="form-control" id="Requirements" name="Requirements" rows="3"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="Salary" class="form-label">Mức lương</label>
+        <input type="text" class="form-control" id="Salary" name="Salary">
+      </div>
+
+      <div class="mb-3">
+        <label for="Benefits" class="form-label">Phúc lợi</label>
+        <textarea class="form-control" id="Benefits" name="Benefits" rows="2"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="JobType" class="form-label">Loại hình công việc</label>
+        <select class="form-select" id="JobType" name="JobType">
+          
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="Locate" class="form-label">Địa điểm làm việc</label>
+        <input type="text" class="form-control" id="Locate" name="Locate">
+      </div>
+
+      <div class="mb-3">
+        <label for="CategoryId" class="form-label">Ngành nghề</label>
+        <select class="form-select" id="CategoryId" name="CategoryId" required>
+          <option value="">-- Chọn ngành nghề --</option>
+
+
+        </select>
+      </div>
+      <% 
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const localDate = `${yyyy}-${mm}-${dd}`;
+      %>
+      <div class="mb-3">
+        <label for="PostedDate" class="form-label">Ngày đăng</label>
+        <input type="date" class="form-control" id="PostedDate" name="PostedDate" value="<%= localDate %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="ApplicationDeadline" class="form-label">Hạn nộp hồ sơ</label>
+        <input type="date" class="form-control" id="ApplicationDeadline" name="ApplicationDeadline" required>
+      </div>
+
+      
+
+      
+
+      <button type="submit" class="btn btn-primary">Đăng tin</button>
+      <a href="/recruiter" class="btn btn-secondary ms-2">Hủy</a>
+    </form>
+  </div>
+
+  <%- include('../parts/footer') %>
+  
+</body>
+
+<script>
+  // Thêm sự kiện để kiểm tra ngày nộp hồ sơ không được trước ngày đăng
+  document.getElementById('ApplicationDeadline').addEventListener('change', function() {
+    const postedDate = new Date(document.getElementById('PostedDate').value);
+    const applicationDeadline = new Date(this.value);
+
+    if (applicationDeadline < postedDate) {
+      alert('Hạn nộp hồ sơ không được trước ngày đăng.');
+      this.value = ''; // Reset giá trị
+    }
+  });
+
+  // ngày đăng mặc định là ngày hiện tại và không thể chỉnh sửa
+  document.getElementById('PostedDate').setAttribute('readonly', true);
+
+  //khi load trang sẽ gọi api lấy danh sách ngành nghề và loại hình công việc
+  document.addEventListener('DOMContentLoaded', function() {
+    fetchJobCategories();
+    fetchJobTypes();
+  });
+
+  //gọi api lấy danh sách ngành nghề
+  async function fetchJobCategories() {
+    try {
+      const response = await fetch('/api/categories');
+      if (!response.ok) throw new Error('Network response was not ok');
+      const categories = await response.json();
+      const categorySelect = document.getElementById('CategoryId');
+
+      categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category.Id;
+        option.textContent = category.Name;
+        categorySelect.appendChild(option);
+      });
+    } catch (error) {
+      console.error('Error fetching job categories:', error);
+    }
+  }
+
+  // gọi api loại hình công việc
+  async function fetchJobTypes() {
+    try {
+      const response = await fetch('/api/job-types');
+      if (!response.ok) throw new Error('Network response was not ok');
+      const jobTypes = await response.json();
+      const jobTypeSelect = document.getElementById('JobType');
+
+      jobTypes.forEach(type => {
+        const option = document.createElement('option');
+        option.value = type.ID;
+        option.textContent = type.JobType_Name;
+        jobTypeSelect.appendChild(option);
+      });
+    } catch (error) {
+      console.error('Error fetching job types:', error);
+    }
+  }
+
+  document.getElementById('jobForm').addEventListener('submit', async function(event) {
+    event.preventDefault(); // Ngăn form reload trang
+
+    // Lấy dữ liệu từ form
+    const data = {
+      EmployerID: document.getElementById('EmployerID').value,
+      JobTitle: document.getElementById('JobTitle').value,
+      JobDescription: document.getElementById('JobDescription').value,
+      Requirements: document.getElementById('Requirements').value,
+      Salary: document.getElementById('Salary').value,
+      Benefits: document.getElementById('Benefits').value,
+      JobType: document.getElementById('JobType').value,
+      PostedDate: document.getElementById('PostedDate').value,
+      ApplicationDeadline: document.getElementById('ApplicationDeadline').value,
+      Locate: document.getElementById('Locate').value,
+      CategoryId: document.getElementById('CategoryId').value,
+    };
+
+    try {
+      const response = await fetch('/api/jobs', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        alert('Lỗi khi tạo công việc: ' + (errorData.message || 'Không xác định'));
+        return;
+      }
+
+      const result = await response.json();
+      alert('Tạo công việc thành công!' );
+      // Có thể chuyển hướng về trang danh sách hoặc làm gì đó
+      window.location.href = '/recruiter';
+
+    } catch (error) {
+      alert('Lỗi khi gọi API: ' + error.message);
+    }
+  });
+
+  
+</script>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "job4job",
+  "version": "1.0.0",
+  "description": "Website tìm việc làm thông minh, hỗ trợ nhà tuyển dụng và ứng viên",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "job",
+    "cv",
+    "recruitment",
+    "job4job",
+    "ejs",
+    "nodejs"
+  ],
+  "author": "Bạn",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.8.4",
+    "bcrypt": "^5.1.1",
+    "body-parser": "^2.2.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.5.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.18.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.14.1",
+    "msnodesqlv8": "^4.5.0",
+    "mssql": "^11.0.1",
+    "multer": "^1.4.5-lts.2",
+    "mysql2": "^3.14.1",
+    "node-cron": "^3.0.3",
+    "sequelize": "^6.37.7",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

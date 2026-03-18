@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>New CV</title>
+
+  <!-- Font & Icon -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Style chung cho toàn bộ CV -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Nạp CSS template tương ứng -->
+  <% if (selectedTemplate === 'minimal') { %>
+    <link rel="stylesheet" href="/css/cv-minimal.css">
+  <% } else if (selectedTemplate === 'creative') { %>
+    <link rel="stylesheet" href="/css/cv-creative.css">
+  <% } else { %>
+    <link rel="stylesheet" href="/css/cv-modern.css">
+  <% } %>
+
+  <!-- JS hỗ trợ xuất PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<%- include('../parts/header') %>
+
+  <div style="margin-top:16px;">
+    <input type="text" name="CVName" placeholder="Nhập tên CV" value="" style="margin-left: 360px; width:20%;padding:7px 8px;font-size:20px;border-radius:3px;border:1px solid #ccc;" />
+    <button type="button" id="save-cv-btn" style="padding:10px 18px;font-size:14px;background:#25313c;color:#fff;border:none;border-radius:3px;cursor:pointer;margin-left:8px;">Lưu</button>
+    <button type="button" id="download-cv-btn" style="padding:10px 18px;font-size:14px;background:#25313c;color:#fff;border:none;border-radius:3px;cursor:pointer;margin-left:8px;">Tải CV PDF</button>
+    <button type="button" id="choose-template-btn" style="padding:10px 18px;font-size:14px;background:#25313c;color:#fff;border:none;border-radius:3px;cursor:pointer;margin-left:8px;">Chọn mẫu CV khác</button>
+
+  </div>  
+
+  <input type="hidden" class="ID" name="ID" />
+  <input type="hidden" class="UserID" name="UserID" value= <%= user.id %>>
+  <input type="hidden" name="LastTimeEdited" value="" />
+  <input type="hidden" name="SnapShot" />
+
+  <div class="cv-container">
+    <div class="cv-header">
+      <div class="avatar" id="avatarDisplay" onclick="document.getElementById('avatarInput').click()">
+        <img id="avatarImg" src="/images/avatars/default.jpg" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+        <input type="file" name="Avatar" id="avatarInput" accept="image/*" style="display: none;" />
+      </div>
+      <div class="header-info">
+        <input class="name-input" name="FullName" placeholder="Nhập tên đầy đủ" value="" />
+        <div class="header-bar"></div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="left-col">
+        <div class="section section-dark">
+          <div class="section-title">HỌC VẤN</div>
+          <div class="section-content">
+            <textarea name="Education" placeholder="Nhập thông tin học vấn"></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">KINH NGHIỆM LÀM VIỆC</div>
+          <div class="section-content">
+            <textarea name="WorkExperience" placeholder="Nhập kinh nghiệm làm việc"></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">MỨC LƯƠNG MONG MUỐN</div>
+          <div class="section-content">
+            <textarea name="DesiredSalary" placeholder="Nhập mức lương mong muốn"></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">CÔNG VIỆC MUỐN ỨNG TUYỂN</div>
+          <div class="section-content">
+            <textarea name="DesiredPosition" placeholder="Nhập công việc muốn ứng tuyển"></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">MỤC TIÊU NGHỀ NGHIỆP</div>
+          <div class="section-content">
+            <textarea name="CareerObjective" placeholder="Nhập mục tiêu nghề nghiệp"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="right-section">
+          <div class="section-title">THÔNG TIN CÁ NHÂN</div>
+          <ul class="info-list">
+            <li><i class="fa fa-phone"></i> <input type="text" name="Phone" placeholder="Nhập số điện thoại"  required/></li>
+            <li><i class="fa fa-envelope"></i> <input type="text" name="Email" placeholder="Nhập email"  required/></li>
+            <li><i class="fa fa-calendar"></i> <input type="date" name="BirthDate" placeholder="Nhập ngày sinh"  required/></li>
+            <li><i class="fa fa-link"></i> <input type="text" name="Link" placeholder="Nhập link" value="" /></li>
+            <li><i class="fa fa-map-marker"></i> <input type="text" name="Address" placeholder="Nhập địa chỉ"  required/></li>
+          </ul>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">CÁC KỸ NĂNG</div>
+          <div class="section-content">
+            <textarea name="Skills" placeholder="Nhập các kỹ năng"></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">CHỨNG CHỈ</div>
+          <div class="section-content">
+            <textarea name="Certificates" placeholder="Nhập chứng chỉ"></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">DỰ ÁN NỔI BẬT</div>
+          <div class="section-content">
+            <textarea name="Projects" placeholder="Nhập dự án nổi bật"></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">SỞ THÍCH</div>
+          <div class="section-content">
+            <textarea name="Hobbies" placeholder="Nhập sở thích"></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">DANH HIỆU VÀ GIẢI THƯỞNG</div>
+          <div class="section-content">
+            <textarea name="Awards" placeholder="Nhập danh hiệu và giải thưởng"></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">THÔNG TIN THÊM</div>
+          <div class="section-content">
+            <textarea name="AdditionalInfo" placeholder="Nhập thông tin thêm"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<%- include('../parts/footer') %>
+
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Gán thời gian chỉnh sửa cuối cùng
+  var now = new Date().toISOString();
+  var lastEditedInput = document.querySelector('input[name="LastTimeEdited"]');
+  if (lastEditedInput) lastEditedInput.value = now;
+
+  // Tạo ID và gán
+  const ID = generateGUID();
+  const idInput = document.querySelector('.ID');
+  if (idInput) idInput.value = ID;
+
+  // Avatar input (lắng nghe an toàn)
+  const avatarInput = document.getElementById('avatarInput');
+  const avatarImg = document.getElementById('avatarImg');
+  if (avatarInput) {
+    avatarInput.addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (file && avatarImg) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          avatarImg.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+  // Nút Lưu
+  const saveBtn = document.getElementById('save-cv-btn');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', async function () {
+      try {
+        if (typeof html2canvas !== 'function') {
+          alert('Không tìm thấy html2canvas. Vui lòng tải lại trang.');
+          return;
+        }
+
+        const formData = new FormData();
+        const snapshotCanvas = await html2canvas(document.querySelector(".cv-container"));
+        const blob = await new Promise(resolve => snapshotCanvas.toBlob(resolve));
+        formData.append('SnapShot', blob, `${ID}.png`);
+
+        // Lấy tất cả input và textarea
+        const fields = document.querySelectorAll('input[name], textarea[name]');
+        fields.forEach(field => {
+          if (field.type === 'file') {
+            if (field.files && field.files[0]) {
+              formData.append(field.name, field.files[0]);
+            }
+          } else {
+            formData.append(field.name, field.value || '');
+          }
+        });
+
+        const response = await fetch('/api/candidate-profiles', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (response.ok) {
+          alert('Lưu CV thành công!');
+          window.location.href = `/candidate/profile`;
+        } else {
+          alert('Lưu thất bại: ' + (result.message || response.statusText));
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Lỗi khi lưu CV! Kiểm tra console.');
+      }
+    });
+  }
+
+  // Nút Tải PDF
+  const downloadBtn = document.getElementById('download-cv-btn');
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', async function () {
+      try {
+        if (typeof html2canvas !== 'function' || !window.jspdf) {
+          alert('Thiếu thư viện export. Vui lòng thử lại sau khi tải lại trang.');
+          return;
+        }
+        const container = document.querySelector(".cv-container");
+        const canvas = await html2canvas(container, { scale: 2 });
+
+        const imgData = canvas.toDataURL("image/png");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("p", "mm", "a4");
+
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+        pdf.save(`CV_${ID}.pdf`);
+      } catch (err) {
+        console.error(err);
+        alert('Không thể xuất PDF. Kiểm tra console.');
+      }
+    });
+  }
+
+  // Nút Chọn mẫu CV khác
+  const chooseBtn = document.getElementById('choose-template-btn');
+  if (chooseBtn) {
+    chooseBtn.addEventListener('click', function () {
+      window.location.href = '/candidate/templates';
+    });
+  }
+
+  (function applyTemplateFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const selectedTemplate = params.get('template') || 'modern';
+
+  // Tạo link CSS tương ứng với template
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = `/css/cv-${selectedTemplate}.css`;
+
+  // Kiểm tra xem có CSS template nào đã load chưa → nếu có thì thay thế
+  const existing = document.querySelector('link[data-template-style]');
+  if (existing) {
+    existing.remove();
+  }
+
+  // Gắn thêm thuộc tính để dễ kiểm soát
+  link.setAttribute('data-template-style', selectedTemplate);
+  document.head.appendChild(link);
+
+  console.log(`Đã áp dụng giao diện template: ${selectedTemplate}`);
+})();
+
+
+}); // end DOMContentLoaded
+
+// Hàm tạo GUID (nằm ngoài DOMContentLoaded để dùng sớm nếu cần)
+function generateGUID() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
+  });
+}
+</script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</body>
+</html>

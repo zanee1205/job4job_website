@@ -1,0 +1,197 @@
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 0;
+    }
+    .cv-container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px 0 40px 0;
+      display: flex;
+      flex-direction: column;
+      border: black solid 1px;
+    }
+    .cv-header {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      padding: 0 15px;
+    }
+    .avatar {
+      width: 160px;
+      height: 160px;
+      background: #c0c6cc;
+      border-radius: 8px;
+      margin-right: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-circle {
+      width: 80px;
+      height: 80px;
+      background: #b0b6bb;
+      border-radius: 50%;
+      margin-top: 18px;
+    }
+    .avatar-bottom {
+      width: 140px;
+      height: 60px;
+      background: #b0b6bb;
+      border-bottom-left-radius: 70px;
+      border-bottom-right-radius: 70px;
+      margin-top: 12px;
+    }
+    .header-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .name-input {
+      font-size: 26px;
+      font-weight: 700;
+      color: #25313c;
+      margin-top: 10px;
+      margin-bottom: 0;
+      border-left: 5px solid #25313c;
+      padding-left: 10px;
+      line-height: 1;
+      border: none;
+      background: transparent;
+      width: 100%;
+      outline: none;
+    }
+    .header-bar {
+      margin-top: 30px;
+      width: 100%;
+      height: 28px;
+      background: #f2f3f5;
+      border-radius: 3px;
+    }
+    .main-content {
+      display: flex;
+      flex-direction: row;
+      margin-top: 30px;
+      padding: 0 15px;
+    }
+    .left-col {
+      flex: 2;
+      margin-right: 20px;
+    }
+    .right-col {
+      flex: 1.2;
+    }
+    .section {
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #25313c;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #25313c;
+      display: inline-block;
+      padding-bottom: 2px;
+      letter-spacing: 0.5px;
+    }
+    .section-dark {
+      background: #25313c;
+      color: #fff;
+      padding: 18px 0 18px 0;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+    .section-dark .section-title {
+      color: #fff;
+      border-bottom: 2px solid #fff;
+    }
+    .section-content {
+      font-size: 15px;
+      margin-top: 10px;
+      color: inherit;
+    }
+    .section-content textarea {
+      width: 100%;
+      min-height: 40px;
+      font-size: 15px;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      color: inherit;
+      resize: vertical;
+      outline: none;
+    }
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+    .info-list li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+    }
+    .info-list li i {
+      margin-right: 8px;
+      font-size: 15px;
+    }
+    .info-list input {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-family: inherit;
+      color: #25313c;
+      outline: none;
+      width: 100%;
+    }
+    .right-section {
+      margin-bottom: 22px;
+    }
+    .right-section .section-title {
+      font-size: 14px;
+      margin-bottom: 6px;
+      border-bottom: 2px solid #25313c;
+      width: 80%;
+    }
+    .right-section .section-content {
+      font-size: 14px;
+      color: #25313c;
+    }
+    .right-section textarea {
+      width: 100%;
+      min-height: 30px;
+      font-size: 14px;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      color: #25313c;
+      resize: vertical;
+      outline: none;
+    }
+    /* Icons */
+    .fa {
+      font-family: Arial, sans-serif;
+      font-style: normal;
+      font-weight: bold;
+      display: inline-block;
+      width: 16px;
+      text-align: center;
+    }
+    .fa-phone:before { content: "\260E"; }
+    .fa-envelope:before { content: "\2709"; }
+    .fa-link:before { content: "\1F517"; }
+    .fa-map-marker:before { content: "\1F4CD"; }
+    .fa-calendar:before { content: "\1F4C5"; }
+    @media (max-width: 900px) {
+      .main-content {
+        flex-direction: column;
+      }
+      .left-col, .right-col {
+        margin-right: 0;
+      }
+    }

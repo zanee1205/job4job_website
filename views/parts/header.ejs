@@ -1,0 +1,530 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+  .navbar {
+  position: relative; 
+  z-index: 1030; 
+}
+  .user-auth-dropdown:hover .dropdown-menu,
+  .user-nav:hover .dropdown-menu {
+    display: block;
+    margin-top: 0.5rem;
+  }
+  header {
+    overflow: visible !important;
+    position: relative !important;
+    z-index: 999 !important;
+  }
+  .dropdown-menu {
+    z-index: 1000 !important;
+  }
+  .user-nav:hover .dropdown-menu {
+    display: block;
+    margin-top: 0; /* loại bỏ khoảng cách gây mất hover */
+  }
+  .dropdown-menu {
+    min-width: 220px; /* mặc định Bootstrap là ~160px */
+    font-size: 1rem;   /* chữ to ra */
+    padding: 0.5rem 0; /* khoảng cách các item */
+  }
+  .notification-wrapper .badge {
+  font-size: 0.6rem;
+  padding: 4px 6px;
+  z-index: 1;
+}
+
+.notification-wrapper .btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+}
+
+.notification-wrapper .dropdown-menu {
+  min-width: 300px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.notification-wrapper .dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+</style>
+
+<!-- NAVBAR -->
+<nav class="navbar py-3">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold fs-4 d-flex align-items-center" href="/">
+      <img src="/images/job4job_logo.png" alt="Job4Job Logo" style="height: 75px;">
+
+    </a>
+    <div class="ms-auto d-flex align-items-center"></div>
+    <% if (user) { %>
+      <% if (user.role === "user") { %>
+      
+        <!-- Khi đã đăng nhập -->
+      <div class="dropdown me-2 user-nav">
+        
+        <button class="btn btn-light text-dark dropdown-toggle rounded-pill px-4" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-person-circle me-1"></i> <%= user.username %>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+          <li><a class="dropdown-item" href="/candidate/profile">Xem CV của bạn</a></li>
+          <li><a class="dropdown-item" href="/account-info">Thông tin tài khoản</a></li>
+          <li><a class="dropdown-item" href="/candidate/recommended-jobs"><i class="bi bi-stars me-1 text-warning"></i> Việc làm phù hợp</a></li>
+          <li><a class="dropdown-item" href="/candidate/applied-job">Việc làm đã ứng tuyển</a></li>
+          <li><a class="dropdown-item" href="/candidate/saved-jobs">Việc làm đã lưu</a></li>
+          <li><a class="dropdown-item" href="/candidate/interviews"><i class="bi bi-calendar-check me-1 text-primary"></i> Lịch phỏng vấn</a></li>
+          <li><a class="dropdown-item" href="/candidate/statistics"><i class="bi bi-graph-up-arrow me-1"></i> Thống kê ứng tuyển</a></li>
+          <li><a class="dropdown-item" href="/candidate/messages"><i class="bi bi-chat-dots-fill me-1"></i> Tin nhắn</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Đăng xuất</a></li>
+        </ul>
+      </div>
+      <% } else if (user.role === "recruiter") { %>
+        <button class="btn btn-outline-light rounded-pill me-2 px-4 ">
+          <a href="/recruiter" class="text-decoration-none text-white">
+          <i class="bi bi-dashboard me-1"></i> Quản lý tuyển dụng
+        </button>
+        <button class="btn btn-outline-light rounded-pill me-2 px-4 ">
+          <a href="/recruiter/recruiter-info" class="text-decoration-none text-white">
+            <i class="bi bi-dashboard me-1"></i> Xem thông tin công ty
+          </a>
+        </button>
+        <div class="dropdown me-2 user-nav">
+          <button class="btn btn-light text-dark dropdown-toggle rounded-pill px-4" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1"></i> <%= user.username %>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="/recruiter/interviews"><i class="bi bi-calendar-check me-1"></i> Lịch phỏng vấn</a></li>
+            <li><a class="dropdown-item" href="/recruiter/messages"><i class="bi bi-chat-dots-fill me-1"></i> Tin nhắn</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Đăng xuất</a></li>
+          </ul>
+        </div>
+
+      <% } else if (user.role === "admin") { %>
+        <div class="dropdown me-2 user-nav">
+          <button class="btn btn-light text-dark dropdown-toggle rounded-pill px-4" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1"></i> <%= user.username %>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+
+            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Đăng xuất</a></li>
+          </ul>
+        </div>
+      <% } %>
+        
+      <% } else { %>
+        <!-- Khi chưa đăng nhập -->
+        <div class="ms-auto d-flex align-items-center">
+
+          <button class="btn btn-outline-light me-2 btn-auth" data-bs-toggle="modal" data-bs-target="#authModal">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Login / Sign up
+          </button>
+          
+          <a href="/recruiter_login_register" class="btn btn-outline-light me-2 btn-auth">
+            <i class="bi bi-briefcase-fill me-1"></i>Dành cho Nhà Tuyển Dụng
+          </a>  
+
+
+        </div>
+      <% } %>
+      <!-- Chuông thông báo đồng bộ với nút Cẩm nang -->
+        <div class="dropdown notification-wrapper me-2 position-relative">
+          <button class="btn btn-outline-light position-relative rounded-pill d-flex align-items-center px-3"
+                  id="notificationDropdown"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false">
+            <i class="bi bi-bell me-1"></i>
+            <span id="notificationCount"
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              0
+            </span>
+          </button>
+
+          <ul id="notificationList"
+              class="dropdown-menu dropdown-menu-end mt-2 shadow"
+              aria-labelledby="notificationDropdown"
+              style="min-width: 300px;">
+            <!-- Nội dung thông báo sẽ load ở đây -->
+          </ul>
+        </div>
+
+      <a href="/cam-nang" class="btn btn-outline-light me-2 btn-auth">
+        <i class="bi bi-journal-text me-1"></i> Cẩm nang nghề nghiệp
+      </a>
+  </div>
+  </div>
+</nav>
+
+<!-- Upload CV Modal -->
+<div class="modal fade" id="uploadCvModal" tabindex="-1" aria-labelledby="uploadCvModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content p-4 rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title" id="uploadCvModalLabel">Tải CV của bạn lên</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadCvForm" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="cvFile" class="form-label">Chọn file CV (.pdf, .docx)</label>
+            <input type="file" class="form-control" id="cvFile" name="cv" accept=".pdf,.doc,.docx" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Tải lên</button>
+        </form>
+
+        <div class="mt-3 text-center">
+          <p>Bạn chưa có CV? <a href="/create-cv" class="text-decoration-underline">Tạo CV cùng Job4Job ngay nhé!</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN/SIGNUP MODAL -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4 rounded-4 shadow-lg border-0" style="background: linear-gradient(135deg, #ffffff, #f0f4ff);">
+      <div class="text-center mb-3">
+        <div class="d-flex justify-content-center mb-3">
+          <div class="logo-box">
+            <img src="/images/job4job_logo.png" alt="Logo" />
+          </div>
+        </div>
+      </div>
+
+      <!-- NAV TABS -->
+      <ul class="nav nav-pills nav-justified mb-3" id="authTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#login-pane" type="button" role="tab">Đăng nhập</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="signup-tab" data-bs-toggle="pill" data-bs-target="#signup-pane" type="button" role="tab">Đăng ký</button>
+        </li>
+      </ul>
+
+      <!-- TABS CONTENT -->
+      <div class="tab-content">
+        <!-- LOGIN FORM -->
+        <div class="tab-pane fade show active" id="login-pane" role="tabpanel">
+          <form action="/login" method="POST">
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                <input type="text" name="email" class="form-control" required />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Mật khẩu</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" name="password" class="form-control" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+          </form>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div class="tab-pane fade" id="signup-pane" role="tabpanel">
+          <form id="signupForm" action="/signup" method="POST">
+            <input type="hidden" name="role" value="user" />
+            <div class="mb-3">
+              <label class="form-label">Họ và tên</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person-badge-fill"></i></span>
+                <input type="text" name="fullname" class="form-control" required />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                <input type="text" name="email" class="form-control" required />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Tên đăng nhập</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                <input type="text" name="username" class="form-control" required />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Mật khẩu</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" name="password" class="form-control" required />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Nhập lại mật khẩu</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                <input type="password" name="confirmPassword" class="form-control" required />
+              </div>
+            </div>            
+            <button type="submit" class="btn btn-success w-100">Đăng ký</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let userId = "<%= user ? user.id : '' %>";
+  
+  let showAll = false;
+
+  async function loadNotifications() {
+    try {
+      const list = document.getElementById('notificationList');
+      list.innerHTML = '<li><h6 class="dropdown-header text-primary fw-semibold">🔔 Thông báo mới</h6></li>';
+
+      let url = `/api/notifications/${userId}`;
+      if (!showAll) {
+        url += '/latest'; // Lấy 10 thông báo mới nhất khi chưa showAll
+      }
+
+      const res = await fetch(url);
+      const notifications = await res.json();
+
+      if (notifications.length === 0) {
+        list.innerHTML += '<li class="dropdown-item text-center text-muted">Không có thông báo mới</li>';
+      } else {
+        notifications.forEach(notif => {
+          const readClass = notif.IsRead ? 'text-muted' : 'fw-semibold';
+          list.innerHTML += `
+            <li>
+              <a href="${notif.url || '#'}" 
+                 class="dropdown-item ${readClass}" 
+                 data-id="${notif.ID}"
+                 onclick="markAsRead(event, '${notif.ID}')"
+              >
+                <i class="bi bi-info-circle-fill me-2 text-warning"></i> ${notif.Message}
+              </a>
+            </li>`;
+        });
+      }
+
+      list.innerHTML += `
+        <li><hr class="dropdown-divider"></li>
+        <li><a href="#" id="toggleViewAll" class="dropdown-item text-center text-decoration-underline">
+          ${showAll ? 'Thu gọn' : 'Xem tất cả'}
+        </a></li>
+      `;
+
+      document.getElementById('toggleViewAll').addEventListener('click', (e) => {
+        e.preventDefault();
+        showAll = !showAll;
+        loadNotifications();
+      });
+
+      // Cập nhật số thông báo chưa đọc
+      const allRes = await fetch(`/api/notifications/${userId}`);
+      const allNotifications = await allRes.json();
+      const countUnread = allNotifications.filter(n => !n.IsRead).length;
+      document.getElementById('notificationCount').textContent = countUnread;
+
+    } catch (error) {
+      console.error('Lỗi load thông báo:', error);
+    }
+  }
+
+  async function markAsRead(event, notificationId) {
+    event.preventDefault();
+
+    try {
+      await fetch(`/api/notifications/${notificationId}/read`, {
+        method: 'PUT'
+      });
+
+      event.target.classList.remove('fw-semibold');
+      event.target.classList.add('text-muted');
+
+      const url = event.target.getAttribute('href');
+      if (url && url !== '#') {
+        window.location.href = url;
+      }
+    } catch (error) {
+      console.error('Lỗi đánh dấu đã đọc:', error);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', loadNotifications);
+</script>
+
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const signupForm = document.querySelector('#signup-pane form');
+  
+    signupForm.addEventListener('submit', async function (e) {
+      e.preventDefault(); // Ngăn trình duyệt reload trang
+  
+      const formData = new FormData(signupForm);
+      const password = formData.get('password');
+      const confirmPassword = formData.get('confirmPassword');
+  
+      // Kiểm tra mật khẩu
+      if (password !== confirmPassword) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Mật khẩu không khớp',
+          text: 'Vui lòng kiểm tra lại mật khẩu!'
+        });
+        return;
+      }
+  
+      try {
+        // Gửi request lên server
+        const plainObject = Object.fromEntries(formData.entries());
+
+          const response = await fetch('/signup', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(plainObject)
+          });
+
+  
+        const result = await response.json(); // server cần trả JSON nhé
+  
+        if (response.ok) {
+          Swal.fire({
+            icon: 'success',
+            title: 'Đăng ký thành công!',
+            text: 'Bạn có thể đăng nhập ngay bây giờ.',
+            confirmButtonText: 'OK'
+          }).then(() => {
+            location.reload(); // Reload lại trang cho người dùng đăng nhập
+          });
+        } else {
+          Swal.fire({
+            icon: 'error',
+            title: 'Đăng ký thất bại',
+            text: result.message || 'Có lỗi xảy ra, vui lòng thử lại!'
+          });
+        }
+      } catch (error) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Lỗi mạng',
+          text: 'Không thể kết nối tới server!'
+        });
+      }
+    });
+  });
+  </script>
+
+<script>
+  document.querySelector('form[action="/login"]').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    
+    const form = e.target;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+  
+    try {
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+  
+      const result = await res.json();
+  
+      if (res.ok) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Thành công!',
+          text: result.message
+        }).then(() => {
+          localStorage.setItem('userRole', result.role);
+          if(result.role === 'recruiter') {
+            window.location.href = '/recruiter';
+          } else if(result.role === 'admin') {
+            window.location.href = '/admin_dashboard';
+          }
+          else window.location.href = '/';
+        });
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Lỗi: ' + result.error,
+          text: result.message
+        });
+      }
+    } catch (err) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Lỗi máy chủ',
+        text: 'Không thể kết nối tới máy chủ!'
+      });
+    }
+  });
+  </script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = user.role;
+  
+      const authButtons = document.querySelectorAll('.btn-auth');
+      const userNav = document.querySelector('.user-nav');
+      
+      if (role === 'user') {
+        authButtons.forEach(btn => btn.style.display = 'none');
+        if (userNav) userNav.style.display = 'flex';
+        if (logoutBtn) logoutBtn.style.display = 'block';
+      }
+    });
+
+    
+  </script>
+  
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async function (e) {
+        e.preventDefault(); // Ngăn chuyển trang ngay
+
+        try {
+          const response = await fetch('/logout', {
+            method: 'POST',
+
+          });
+
+          if (response.ok) {
+            // Chuyển hướng về trang chủ sau khi đăng xuất
+            window.location.href = '/';
+          } else {
+            Swal.fire({
+              icon: 'error',
+              title: 'Lỗi',
+              text: 'Không thể đăng xuất. Vui lòng thử lại!'
+            });
+          }
+        } catch (error) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Lỗi kết nối',
+            text: 'Máy chủ không phản hồi!'
+          });
+        }
+      });
+    }
+  });
+</script>

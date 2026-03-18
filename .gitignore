@@ -1,0 +1,21 @@
+# ENV (QUAN TRỌNG - KHÔNG BAO GIỜ PUSH)
+.env
+
+# Node modules
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Uploads (tuỳ chọn - nếu không muốn push file upload)
+public/uploads/

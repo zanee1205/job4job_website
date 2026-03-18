@@ -1,0 +1,348 @@
+.con1 {
+  margin-top: 0px;
+  background: linear-gradient(to bottom, #f0f0f0 1%, #ffffff 99%);
+} 
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+h3 {
+  font-weight: 600;
+  color: #f2f2f2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  color: #f2f2f2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  margin-top: -10px;
+}
+
+section.container {
+  background-color: rgba(127, 125, 125, 0.85);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+footer {
+  background: #f8f9fa;
+  padding: 1rem 0;
+  text-align: center;
+  margin-top: auto;
+  border-top: 1px solid #dee2e6;
+}
+
+.navbar {
+  background-color: rgb(106, 47, 244);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: rgb(247, 247, 247);
+  transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+  color: #f39c12;
+}
+
+.navbar .btn {
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar .btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar .btn-outline-light {
+  border-color: #f6f4f4;
+  color: #ffffff;
+}
+
+.navbar .btn-outline-light:hover {
+  background-color: #f39c12;
+  color: #fff;
+}
+
+.navbar .btn-outline-warning {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.navbar .btn-outline-warning:hover {
+  background-color: #f39c12;
+  color: #fff;
+}
+
+.footer {
+  background-color: rgb(106, 47, 244);
+  color: white;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.footer h5 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.footer ul {
+  padding-left: 0;
+  list-style-type: none;
+}
+
+.footer ul li {
+  margin: 0.5rem 0;
+}
+
+.footer a {
+  text-decoration: none;
+  color: #f1f1f1;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #f39c12;
+}
+
+.footer .bi {
+  margin-right: 8px;
+}
+
+.footer .social-icons a {
+  font-size: 20px;
+  color: #fff;
+  margin-right: 15px;
+  transition: color 0.3s;
+}
+
+.footer .social-icons a:hover {
+  color: #ffd700;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 30px;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #e0e0e0;
+}
+.mt-auto {
+  margin-top: auto;
+}
+
+@media (max-width: 767px) {
+  .footer .d-flex {
+    flex-direction: column;
+    align-items: center;
+  }
+  .navbar .btn {
+    padding: 0.5rem 1.25rem;
+  }
+}
+
+.form-control:focus,
+.form-select:focus,
+.btn:focus {
+  border-color: rgb(106, 47, 244);
+  box-shadow: 0 0 0 0.25rem rgba(106, 47, 244, 0.25);
+  outline: none;
+}
+
+.dropdown-multiselect {
+  position: relative;
+  display: inline-block;
+  width: 300px;
+}
+
+.dropdown-toggle {
+  background-color: white !important;
+  height: 38px;
+  padding: 6px 12px;
+  width: 100%;
+  text-align: left;
+  position: relative;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.dropdown-toggle::after {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.dropdown-menu label {
+  display: block;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.dropdown-menu input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.card.job-card {
+  padding: 12px;
+  font-size: 0.9rem;
+}
+
+.card.job-card .card-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.card.job-card .card-text {
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.card.job-card .btn {
+  font-size: 0.85rem;
+  padding: 4px 10px;
+}
+
+.navbar-brand img {
+  margin-left: -30px; 
+  margin-top: -25px;
+  margin-bottom: -25px;
+}
+
+.carousel,
+.carousel-inner,
+.carousel-item img {
+  max-height: 220px;
+  object-fit: cover;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.transparent-container {
+  background-color: rgba(255, 255, 255, 0) !important; 
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.job-slider-container {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#job-slider {
+  transition: transform 0.5s ease-in-out;
+  flex-wrap: nowrap;
+}
+
+.job-box {
+  flex: 0 0 auto;
+}
+
+.job-slider-container {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.job-slider {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+  width: max-content;
+}
+
+.job-slide {
+  flex: 0 0 33.33%;
+  box-sizing: border-box;
+  padding: 10px;
+}
+
+.card {
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.slider-controls button {
+  padding: 8px 12px;
+  margin: 0 10px;
+}
+
+#dotsContainer span {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: #ccc;
+  border-radius: 50%;
+  margin: 0 5px;
+  cursor: pointer;
+}
+
+#dotsContainer .active {
+  background: #007bff;
+}
+
+  .modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999;
+  }
+
+  .logo-box {
+    background: linear-gradient(145deg, #6a2ff4, #9d72ff); /* màu nền chuyển nhẹ */
+    padding: 15px 20px;
+    border-radius: 12px; /* bo góc nhẹ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(106, 47, 244, 0.3);
+    width: fit-content;
+    margin: 0 auto;
+  }
+  
+  .logo-box img {
+    height: 90px;
+    filter: brightness(1.3);
+  }
+  
+  

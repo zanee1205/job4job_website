@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Job4Job - Tìm việc thông minh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body {
+      background-size: cover;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #6a2ff4 0%, #3b82f6 100%);
+    }
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    .category-card:hover {
+      transform: scale(1.05);
+    }
+    .search-box-shadow {
+      box-shadow: 0 10px 15px -3px rgba(106, 47, 244, 0.3), 0 4px 6px -2px rgba(106, 47, 244, 0.1);
+    }
+    .dropdown-multiselect .dropdown-menu {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .transparent-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+    }
+    .pagination-dot {
+      width: 10px;
+      height: 10px;
+      margin: 0 5px;
+      background-color: #aaa;
+      border-radius: 50%;
+      display: inline-block;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .pagination-dot.active {
+      background-color: #6a2ff4;
+      transform: scale(1.3);
+    }
+  </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <%- include('./parts/user_header') %>
+
+  <!-- Banner Carousel -->
+  <div id="homepageCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="/images/banner1.png" class="d-block w-100" alt="Banner 1">
+      </div>
+      <div class="carousel-item">
+        <img src="/images/banner2.png" class="d-block w-100" alt="Banner 2">
+      </div>
+      <div class="carousel-item">
+        <img src="/images/banner3.png" class="d-block w-100" alt="Banner 3">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#homepageCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#homepageCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+<!-- THANH TÌM KIẾM & LỌC + NGÀNH NGHỀ HOT -->
+<section class="container con1 py-4 mb-5 pb-0">
+  <div class="row">
+    <div class="col-12">
+
+      <!-- Form tìm kiếm -->
+      <form method="GET" action="/search" class="row g-2 align-items-center">
+
+        <div class="col-md-2">
+          <input type="text" name="company" class="form-control" placeholder="Tên công ty (nếu có)">
+        </div>
+
+        <div class="col-md-2">
+          <input type="text" name="keyword" class="form-control" placeholder="Nhập từ khóa công việc...">
+        </div>
+
+        <div class="col-md-2 position-relative">
+          <div class="dropdown-multiselect w-100">
+            <button type="button" class="form-control text-start" onclick="toggleDropdown()" id="selected-careers">
+              Lọc theo nghề nghiệp ▾
+            </button>
+            <div class="dropdown-menu position-absolute w-100" id="dropdownMenu" style="z-index: 1000;">
+              <label class="dropdown-item">
+                <input type="checkbox" value="Hành chính - Thư ký" onchange="updateSelected(this)"> Hành chính - Thư ký
+              </label>
+              <label class="dropdown-item">
+                <input type="checkbox" value="Khách sạn - Nhà hàng - Du lịch" onchange="updateSelected(this)"> Khách sạn - Nhà hàng - Du lịch
+              </label>
+              <label class="dropdown-item">
+                <input type="checkbox" value="Bán lẻ - Quản lý cửa hàng" onchange="updateSelected(this)"> Bán lẻ - Quản lý cửa hàng
+              </label>
+              <label class="dropdown-item">
+                <input type="checkbox" value="Marketing" onchange="updateSelected(this)"> Marketing
+              </label>
+              <label class="dropdown-item">
+                <input type="checkbox" value="Kế toán" onchange="updateSelected(this)"> Kế toán
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-2">
+          <select class="form-select" name="locations[]">
+            <option value="" disabled selected hidden>Chọn tỉnh thành</option>
+            <option value="all">Tất cả tỉnh thành</option>
+            <option value="hcm">TP.HCM</option>
+            <option value="hn">Hà Nội</option>
+            <option value="dn">Đà Nẵng</option>
+            <option value="ct">Cần Thơ</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <select class="form-select" name="salary">
+            <option value="" disabled selected hidden>Chọn mức lương</option>
+            <option value="all">Tất cả mức lương</option>
+            <option value="5-8tr">5-8 triệu</option>
+            <option value="10-20tr">10-20 triệu</option>
+            <option value=">30tr">Trên 30 triệu</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-primary w-100" style="background-color: rgb(106, 47, 244); border-color: rgb(106, 47, 244);">
+            <i class="bi bi-search"></i> Tìm kiếm
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Ngành nghề hot -->
+      <section class="container mt-4 bg-light py-3">
+        <div class="row text-center">
+          <div class="col-6 col-md-3 col-lg-2 mb-3">
+            <a href="/search?position=ban-hang" class="text-decoration-none text-dark d-flex flex-column align-items-center">
+              <img src="icons/sell.png" alt="Bán hàng" width="40" class="mb-1">
+              <div class="fw-bold text-primary">7,372 việc</div>
+              <small>Bán hàng - Kinh doanh</small>
+            </a>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2 mb-3">
+            <a href="/search?position=marketing" class="text-decoration-none text-dark d-flex flex-column align-items-center">
+              <img src="icons/marketing.png" alt="Marketing" width="40" class="mb-1">
+              <div class="fw-bold text-primary">1,883 việc</div>
+              <small>Marketing - Quản lý</small>
+            </a>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2 mb-3">
+            <a href="/search?position=ke-toan" class="text-decoration-none text-dark d-flex flex-column align-items-center">
+              <img src="icons/calculator.png" alt="Kế toán" width="40" class="mb-1">
+              <div class="fw-bold text-primary">2,375 việc</div>
+              <small>Kế toán</small>
+            </a>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2 mb-3">
+            <a href="/search?position=ky-thuat" class="text-decoration-none text-dark d-flex flex-column align-items-center">
+              <img src="icons/tools.png" alt="Kỹ thuật" width="40" class="mb-1">
+              <div class="fw-bold text-primary">1,765 việc</div>
+              <small>Kỹ thuật</small>
+            </a>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2 mb-3">
+            <a href="/search?position=thu-ky" class="text-decoration-none text-dark d-flex flex-column align-items-center">
+              <img src="icons/file.png" alt="Thư ký" width="40" class="mb-1">
+              <div class="fw-bold text-primary">2,262 việc</div>
+              <small>Hành chính - Thư ký</small>
+            </a>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2 mb-3">
+            <a href="/search?position=all" class="text-decoration-none text-primary d-flex flex-column align-items-center">
+              <img src="icons/all.png" alt="Tất cả" width="40" class="mb-1">
+              <div class="fw-bold">Tất cả</div>
+              <small>Tất cả các ngành</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- DANH SÁCH CÔNG VIỆC -->
+  <section class="container transparent-container">
+    <a href="/tin-tuyen-dung" class="text-decoration-none text-dark">
+      <h4 class="mb-4 fw-bold fs-2">
+        <i class="bi bi-fire text-danger"></i> Danh sách tin tuyển dụng
+      </h4>
+    </a>        
+    <div class="row" id="job-list">
+      <% jobs.forEach((job, index) => { %>
+        <div class="col-md-4 mb-4 job-item" data-index="<%= index %>">
+          <div class="card job-card shadow-sm h-100 position-relative">
+            <button class="favorite-btn position-absolute top-0 end-0 m-2 btn btn-link p-0" data-id="<%= job.id %>">
+              <i class="bi bi-heart fs-4 text-danger"></i>
+            </button>
+            <div class="card-body">
+              <h5 class="card-title"><%= job.title %></h5>
+              <p class="card-text text-muted"><%= job.company %> - <%= job.location %></p>
+              <p><%= job.description.substring(0, 100) %>...</p>
+              <a href="/jobs/<%= job.id %>" class="btn btn-outline-primary">Xem chi tiết</a>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+    <div class="text-center mt-4">
+      <button class="btn btn-outline-secondary rounded-circle me-2" onclick="prevPage()">&#10094;</button>
+      <span id="pagination-dots"></span>
+      <button class="btn btn-outline-secondary rounded-circle ms-2" onclick="nextPage()">&#10095;</button>
+    </div>
+  </section>
+  
+  <!-- Top Companies -->
+  <section class="bg-light-100 py-12">
+    <div class="container mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center">Công Ty Hàng Đầu</h2>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
+        <a href="#" class="bg-white p-4 rounded-lg shadow-sm text-center hover:shadow-md transition no-underline">
+          <img src="https://logo.clearbit.com/vng.com.vn" alt="VNG" class="w-16 h-16 mx-auto mb-3 object-contain">
+          <h3 class="font-medium text-gray-900 text-sm">VNG Corporation</h3>
+          <p class="text-xs text-gray-500 mt-1">32 việc làm</p>
+        </a>
+        
+        <a href="#" class="bg-white p-4 rounded-lg shadow-sm text-center hover:shadow-md transition no-underline">
+          <img src="https://logo.clearbit.com/viettel.com.vn" alt="Viettel" class="w-16 h-16 mx-auto mb-3 object-contain">
+          <h3 class="font-medium text-gray-900 text-sm">Tập đoàn Viettel</h3>
+          <p class="text-xs text-gray-500 mt-1">28 việc làm</p>
+        </a>
+        
+        <a href="#" class="bg-white p-4 rounded-lg shadow-sm text-center hover:shadow-md transition no-underline">
+          <img src="https://logo.clearbit.com/vinamilk.com.vn" alt="Vinamilk" class="w-16 h-16 mx-auto mb-3 object-contain">
+          <h3 class="font-medium text-gray-900 text-sm">Vinamilk</h3>
+          <p class="text-xs text-gray-500 mt-1">25 việc làm</p>
+        </a>
+        
+        <a href="#" class="bg-white p-4 rounded-lg shadow-sm text-center hover:shadow-md transition no-underline">
+          <img src="https://vinfastquangninh.com.vn/wp-content/uploads/2022/03/logo-vinfast-1.png" alt="Vingroup" class="w-16 h-16 mx-auto mb-3 object-contain">
+          <h3 class="font-medium text-gray-900 text-sm">Vingroup</h3>
+          <p class="text-xs text-gray-500 mt-1">45 việc làm</p>
+        </a>
+        
+        <a href="#" class="bg-white p-4 rounded-lg shadow-sm text-center hover:shadow-md transition no-underline">
+          <img src="https://logo.clearbit.com/fpt.com.vn" alt="FPT" class="w-16 h-16 mx-auto mb-3 object-contain">
+          <h3 class="font-medium text-gray-900 text-sm">Tập đoàn FPT</h3>
+          <p class="text-xs text-gray-500 mt-1">38 việc làm</p>
+        </a>
+        
+        <a href="#" class="bg-white p-4 rounded-lg shadow-sm text-center hover:shadow-md transition no-underline">
+          <img src="https://logo.clearbit.com/mobifone.vn" alt="Mobifone" class="w-16 h-16 mx-auto mb-3 object-contain">
+          <h3 class="font-medium text-gray-900 text-sm">Mobifone</h3>
+          <p class="text-xs text-gray-500 mt-1">18 việc làm</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+        <section class="mb-16 bg-gray-100 rounded-xl p-8 md:p-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">Ứng Viên Nói Gì Về Job4Job</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://randomuser.me/api/portraits/women/32.jpg" alt="Nguyễn Thị Mai">
+                        <div>
+                            <p class="font-medium">Nguyễn Thị Mai</p>
+                            <p class="text-gray-500 text-sm">Lập trình viên tại VNG</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Nhờ Job4Job, tôi đã tìm được công việc mơ ước tại VNG chỉ sau 2 tuần tìm kiếm. Hệ thống gợi ý việc làm rất thông minh và phù hợp với hồ sơ của tôi."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Trần Văn Nam">
+                        <div>
+                            <p class="font-medium">Trần Văn Nam</p>
+                            <p class="text-gray-500 text-sm">Chuyên viên Marketing tại Viettel</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Tôi đánh giá cao tính năng tạo hồ sơ thông minh của Job4Job. Nhà tuyển dụng đã liên hệ với tôi trước khi tôi kịp ứng tuyển vào vị trí phù hợp."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+    </section>
+    <section class="bg-light-100 text-black py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Sẵn Sàng Cho Sự Nghiệp Mới?</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">Tạo hồ sơ ngay hôm nay và bắt đầu hành trình tìm kiếm công việc mơ ước của bạn</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button class="px-6 py-3 bg-white text-[#6a2ff4] font-medium rounded-lg hover:bg-gray-100 transition">
+          <i class="bi bi-person-plus-fill mr-2"></i> Đăng ký ứng viên
+        </button>
+        <button class="px-6 py-3 border border-white text-[#6a2ff4] font-medium rounded-lg hover:bg-white hover:bg-opacity-20 transition">
+          <i class="bi bi-briefcase-fill mr-2"></i> Đăng tuyển dụng
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <%- include('./parts/footer') %>
+
+  <script>
+    const itemsPerPage = 6;
+    let currentPage = 1;
+
+    const jobItems = document.querySelectorAll(".job-item");
+    const totalPages = Math.ceil(jobItems.length / itemsPerPage);
+    const paginationDots = document.getElementById("pagination-dots");
+
+    function renderPagination() {
+      paginationDots.innerHTML = "";
+      for (let i = 1; i <= totalPages; i++) {
+        const dot = document.createElement("span");
+        dot.classList.add("pagination-dot");
+        if (i === currentPage) dot.classList.add("active");
+        dot.onclick = () => goToPage(i);
+        paginationDots.appendChild(dot);
+      }
+    }
+
+    function updateVisibleJobs() {
+      jobItems.forEach((item, index) => {
+        const start = (currentPage - 1) * itemsPerPage;
+        const end = start + itemsPerPage;
+        item.style.display = index >= start && index < end ? "block" : "none";
+      });
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      updateVisibleJobs();
+      renderPagination();
+    }
+
+    function nextPage() {
+      if (currentPage < totalPages) {
+        currentPage++;
+        goToPage(currentPage);
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 1) {
+        currentPage--;
+        goToPage(currentPage);
+      }
+    }
+
+    // Khởi tạo trang
+    goToPage(1);
+  </script>
+  <script>
+    document.querySelectorAll('.favorite-btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        const icon = this.querySelector('i');
+        if (icon.classList.contains('bi-heart')) {
+          icon.classList.remove('bi-heart');
+          icon.classList.add('bi-heart-fill');
+          icon.classList.add('text-danger');
+        } else {
+          icon.classList.remove('bi-heart-fill');
+          icon.classList.remove('text-danger');
+          icon.classList.add('bi-heart');
+        }
+      });
+    });
+  </script>  
+
+<script>
+  const selectedCareers = [];
+
+  function toggleDropdown() {
+    document.getElementById('dropdownMenu').classList.toggle('show');
+  }
+
+  function updateSelected(checkbox) {
+    const value = checkbox.value;
+    const index = selectedCareers.indexOf(value);
+
+    if (checkbox.checked) {
+      if (index === -1) selectedCareers.push(value);
+    } else {
+      if (index !== -1) selectedCareers.splice(index, 1);
+    }
+
+    const button = document.getElementById('selected-careers');
+    if (selectedCareers.length === 0) {
+      button.innerText = 'Lọc theo nghề nghiệp ▾';
+    } else if (selectedCareers.length === 1) {
+      button.innerText = selectedCareers[0];
+    } else {
+      button.innerText = `${selectedCareers[0]} +${selectedCareers.length - 1}`;
+    }
+  }
+
+  // Đóng dropdown khi click ra ngoài
+  window.addEventListener('click', function(e) {
+    const dropdown = document.getElementById('dropdownMenu');
+    const button = document.getElementById('selected-careers');
+    if (!button.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.remove('show');
+    }
+  });
+</script>
+
+</body>
+</html>

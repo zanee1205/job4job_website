@@ -1,0 +1,88 @@
+﻿/* Reset mặc định */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+h2 {
+    color: #0a66c2;
+    font-size: 26px;
+}
+
+/* Form container */
+.profile-update-form {
+    max-width: 800px;
+    margin: 30px auto;
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+    /* Field wrapper */
+    .profile-update-form div {
+        margin-bottom: 18px;
+    }
+
+    /* Label */
+    .profile-update-form label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #444;
+    }
+
+    /* Input, textarea, select */
+    .profile-update-form input[type="text"],
+    .profile-update-form input[type="email"],
+    .profile-update-form input[type="date"],
+    .profile-update-form input[type="file"],
+    .profile-update-form select,
+    .profile-update-form textarea {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: border-color 0.3s ease;
+    }
+
+        .profile-update-form input:focus,
+        .profile-update-form textarea:focus,
+        .profile-update-form select:focus {
+            border-color: #0a66c2;
+            outline: none;
+        }
+
+    /* Textarea */
+    .profile-update-form textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    /* Submit button */
+    .profile-update-form .btn {
+        padding: 12px 24px;
+        font-size: 16px;
+        background-color: #0a66c2;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+        .profile-update-form .btn:hover {
+            background-color: #004182;
+        }
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .profile-update-form {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Danh sách tin tuyển dụng</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/recruiter_style.css" />
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container py-5">
+    <h2 class="mb-4 fw-bold text-center" style="color: #6f42c1;">📋 Danh sách tin tuyển dụng</h2>
+    <div class="mb-4 text-end">
+      <select id="statusFilter" class="form-select w-auto d-inline-block">
+        <option value="">Tất cả</option>
+        <option value="approved">Đã duyệt</option>
+        <option value="pending">Đang chờ duyệt</option>
+        <option value="rejected">Từ chối</option>
+      </select>
+    </div>
+    <div id="jobList" class="row row-cols-1 row-cols-md-2 g-4">
+  
+    </div>
+      
+    
+
+    <!-- 🔁 Nút quay lại đặt đúng vị trí trong .container -->
+    <div class="text-center mt-4">
+      <a href="/recruiter" class="btn btn-secondary rounded-pill">
+        <i class="bi bi-arrow-left-circle me-1"></i> Quay lại Dashboard
+      </a>
+    </div>
+  </div>
+
+  <%- include('../parts/footer') %>
+  <script>
+  async function fetchJobs(status = '') {
+    try {
+      const url = status ? `/api/recruiter/jobs?status=${status}` : '/getJobByUserID';
+      const response = await fetch(url);
+      const rp = await fetch('/getEmployerByUserId');
+      const employer = await rp.json();
+      const jobs = await response.json();
+      renderJobList(jobs, employer);
+    } catch (error) {
+      console.error('Lỗi khi fetch jobs:', error);
+    }
+  }
+
+  function renderJobList(jobs, employer) {
+    const jobListEl = document.getElementById('jobList');
+    jobListEl.innerHTML = ''; // Xóa cũ
+
+    if (jobs.length === 0) {
+      jobListEl.innerHTML = `
+        <div class="alert alert-light border text-muted text-center rounded-4 w-100">
+          <i class="bi bi-info-circle me-2"></i> Không có tin nào phù hợp.
+        </div>`;
+      return;
+    }
+
+    jobs.forEach(job => {
+      const html = `
+        <div class="col">
+          <div class="card h-100 shadow-sm border-0 rounded-4" style="background-color: #f6edfb;">
+            <div class="card-body d-flex flex-column gap-3">
+              <div class="d-flex align-items-center">
+                <img src="${employer.CompanyLogo || 'default-logo.png'}"
+                     class="rounded-circle border me-3"
+                     style="width: 60px; height: 60px; object-fit: cover;">
+                <div>
+                  <h5 class="mb-1 fw-semibold text-dark">${job.JobTitle}</h5>
+                  <div class="text-muted small"><i class="bi bi-building"></i> ${employer.CompanyName}</div>
+                  
+                  <div class="text-muted small"><i class="bi bi-geo-alt"></i> ${job.Locate}</div>
+                  <div class="text-muted small"><i class="bi bi-clock"></i> Đăng ${(new Date(job.PostedDate)).toLocaleDateString('vi-VN')}, Hết hạn: ${(new Date(job.ApplicationDeadline)).toLocaleDateString('vi-VN')}</div>
+                  <div class="mt-1">
+                    ${renderStatusBadge(job.Status)}
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end gap-2">
+                <a href="/recruiter/jobs/${job.ID}" class="btn btn-outline-primary btn-sm rounded-pill">
+                  <i class="bi bi-eye"></i> Xem
+                </a>
+                <a href="/recruiter/edit-job/${job.ID}" class="btn btn-outline-warning btn-sm rounded-pill">
+                  <i class="bi bi-pencil-square"></i> Sửa
+                </a>
+                
+                 
+                
+
+                  <button onclick="toggleJobLock('${job.ID}', '${job.Status2 || ''}')" 
+                    class="btn ${job.Status2 === 'locked' ? 'btn-success' : 'btn-dark'} btn-sm rounded-pill">
+                    <i class="bi ${job.Status2 === 'locked' ? 'bi-unlock' : 'bi-lock'}"></i> 
+                    ${job.Status2 === 'locked' ? 'Mở khóa' : 'Khóa'}
+                  </button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      jobListEl.insertAdjacentHTML('beforeend', html);
+    });
+  }
+
+  function renderStatusBadge(status) {
+  switch (status) {
+    case 'approved':
+      return `<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Đã duyệt</span>`;
+    case 'pending':
+      return `<span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i> Đang chờ duyệt</span>`;
+    case 'rejected':
+      return `<span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i> Từ chối</span>`;
+    default:
+      return `<span class="badge bg-secondary">Không rõ</span>`;
+  }
+}
+
+  // Xử lý khi thay đổi trạng thái
+  document.getElementById('statusFilter').addEventListener('change', (e) => {
+    fetchJobs(e.target.value);
+  });
+
+  
+
+  // Gọi lần đầu khi load trang
+  document.addEventListener('DOMContentLoaded', () => fetchJobs());
+
+  async function deleteJob(jobId) {
+  if (!confirm('Bạn có chắc muốn xóa tin này không?')) return;
+
+  try {
+    const response = await fetch(`/api/jobs/${jobId}`, {
+      method: 'DELETE',
+    });
+    
+    if (!response.ok) throw new Error('Xóa thất bại');
+
+    alert('Đã xóa tin tuyển dụng thành công!');
+    fetchJobs(document.getElementById('statusFilter').value); // Reload lại danh sách
+  } catch (error) {
+    console.error('Lỗi khi xóa tin:', error);
+    alert('Xảy ra lỗi khi xóa. Vui lòng thử lại.');
+  }
+}
+async function toggleJobLock(jobId, currentStatus2) {
+  const newStatus2 = currentStatus2 === 'locked' ? 'active' : 'locked';
+
+  try {
+    const response = await fetch(`/api/jobs/${jobId}/lock`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ status2: newStatus2 }),
+    });
+
+    if (!response.ok) throw new Error('Không thể thay đổi trạng thái khóa');
+
+    alert(`Đã ${newStatus2 === 'locked' ? 'khóa' : 'mở khóa'} tin thành công!`);
+    fetchJobs(document.getElementById('statusFilter').value);
+  } catch (error) {
+    console.error('Lỗi khi đổi trạng thái khóa:', error);
+    alert('Đã có lỗi xảy ra, vui lòng thử lại.');
+  }
+}
+
+
+</script>
+</body>
+
+
+</html>

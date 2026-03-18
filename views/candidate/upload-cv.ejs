@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tải CV lên</title>
+  <style>
+    .drop-zone {
+        width: 80%;
+        margin: 0 auto;
+      border: 2px dashed #ccc;
+      padding: 30px;
+      text-align: center;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      transition: background-color 0.3s;
+    }
+    .drop-zone.dragover {
+      background-color: #e0e0e0;
+    }
+    #uploadBtn {
+  margin: 20px auto 0 auto;
+  padding: 10px 20px;
+  background-color: #00c853;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block; 
+}
+  </style>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<%- include('../parts/header') %>
+<div style="margin: 20px auto; text-align: center; border: rgb(118, 118, 118) solid; border-radius: 10px; padding: 200px; width: 80%;">
+  <div class="drop-zone" id="dropZone">
+  <p><strong>Tải lên CV từ máy tính, chọn hoặc kéo thả</strong></p>
+  <p id="fileNameText">Hỗ trợ định dạng .doc, .docx, .pdf có kích thước dưới 20MB</p>
+  <input type="file" id="fileInput" accept=".doc,.docx,.pdf" hidden />
+  <button onclick="document.getElementById('fileInput').click()">Chọn CV</button>
+</div>
+<button id="uploadBtn">Tải CV lên</button>
+</div>
+  
+<%- include('../parts/footer') %>
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const fileNameText = document.getElementById("fileNameText");
+    let selectedFile = null;
+    // Sự kiện chọn file
+    fileInput.addEventListener("change", (e) => {
+    selectedFile = e.target.files[0];
+    fileNameText.textContent = selectedFile.name;
+});
+
+dropZone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dropZone.classList.remove("dragover");
+  selectedFile = e.dataTransfer.files[0];
+  fileNameText.textContent = selectedFile.name;
+});
+
+    // Kéo thả
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("dragover");
+    });
+
+    
+
+    document.getElementById("uploadBtn").addEventListener("click", async () => {
+      if (!selectedFile) {
+        alert("Vui lòng chọn file trước khi tải lên.");
+        return;
+      }
+
+      if (!["application/pdf", "application/msword", 
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document"].includes(selectedFile.type)) {
+        alert("Chỉ hỗ trợ file .doc, .docx hoặc .pdf");
+        return;
+      }
+
+      if (selectedFile.size > 20 * 1024 * 1024) {
+        alert("File quá lớn. Vui lòng chọn file nhỏ hơn 10MB.");
+        return;
+      }
+      const originalName = selectedFile.name;
+      const extension = originalName.substring(originalName.lastIndexOf('.'));
+      const userID = "123456"; 
+
+      const dateUploaded = new Date().toISOString(); 
+      const ID = generateGUID();
+    
+      function generateGUID() {
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+          const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+          return v.toString(16);
+        });
+      }
+      const formData = new FormData();
+      
+      formData.append("FileName", selectedFile.name);
+      const newFile = new File([selectedFile], ID + extension, { type: selectedFile.type });
+      console.log("Tên file sau khi thay đổi:", newFile.name);
+      formData.append("FilePath", newFile);
+      formData.append("UserID", userID);
+      formData.append("DateUpLoaded", dateUploaded);
+      formData.append("ID", ID);
+      // FilePath nếu chưa có, có thể để rỗng hoặc bỏ qua, hoặc để tạm null
+      // formData.append("FilePath", "/path/to/file"); // Nếu có thể xác định trước
+
+      try {
+        const response = await fetch("/api/upload-cv", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (response.ok) {
+          alert("Tải lên thành công!");
+        } else {
+          alert("Tải lên thất bại.");
+        }
+        window.location.href = `/candidate/profile`;
+      } catch (error) {
+        console.error("Lỗi khi tải lên:", error);
+        alert("Lỗi hệ thống khi tải lên.");
+      }
+    });
+
+  </script>
+
+</body>
+</html>

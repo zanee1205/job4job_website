@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch phỏng vấn của tôi - Job4Job</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .interview-card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+    .interview-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-confirmed { background: #d1ecf1; color: #0c5460; }
+    .status-cancelled { background: #f8d7da; color: #721c24; }
+    .status-completed { background: #d4edda; color: #155724; }
+    .calendar-icon {
+      font-size: 24px;
+      color: #667eea;
+    }
+    .upcoming-badge {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container py-4">
+    <h2 class="mb-4 fw-bold">
+      <i class="bi bi-calendar-check me-2 text-primary"></i>
+      Lịch phỏng vấn của tôi
+    </h2>
+
+    <!-- Bộ lọc -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">Trạng thái:</label>
+            <select id="statusFilter" class="form-select">
+              <option value="">Tất cả</option>
+              <option value="pending">Chờ xác nhận</option>
+              <option value="confirmed">Đã xác nhận</option>
+              <option value="cancelled">Đã hủy</option>
+              <option value="completed">Hoàn thành</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">Từ ngày:</label>
+            <input type="date" id="startDateFilter" class="form-control">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Danh sách lịch phỏng vấn -->
+    <div id="interviewsList">
+      <div class="text-center p-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Đang tải...</span>
+        </div>
+        <p class="mt-3 text-muted">Đang tải danh sách lịch phỏng vấn...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận -->
+  <div class="modal fade" id="confirmModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Xác nhận lịch phỏng vấn</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="confirmForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Ghi chú (tùy chọn)</label>
+              <textarea id="candidateNotes" class="form-control" rows="3" placeholder="Ghi chú của bạn..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+            <button type="submit" class="btn btn-primary">Xác nhận</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../parts/footer') %>
+
+  <script>
+    let interviews = [];
+    let currentInterviewId = null;
+
+    // Load danh sách lịch phỏng vấn
+    async function loadInterviews() {
+      try {
+        const status = document.getElementById('statusFilter').value;
+        const startDate = document.getElementById('startDateFilter').value;
+
+        const params = new URLSearchParams();
+        if (status) params.append('status', status);
+        if (startDate) params.append('startDate', startDate);
+
+        const response = await fetch(`/api/interviews?${params}`, {
+          credentials: 'include'
+        });
+
+        if (!response.ok) throw new Error('Không thể tải danh sách lịch phỏng vấn');
+
+        const result = await response.json();
+        interviews = result.data || [];
+        renderInterviews();
+      } catch (error) {
+        console.error('Error loading interviews:', error);
+        document.getElementById('interviewsList').innerHTML = `
+          <div class="alert alert-danger">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            Có lỗi xảy ra khi tải danh sách lịch phỏng vấn
+          </div>
+        `;
+      }
+    }
+
+    function renderInterviews() {
+      const container = document.getElementById('interviewsList');
+      
+      if (interviews.length === 0) {
+        container.innerHTML = `
+          <div class="text-center p-5">
+            <i class="bi bi-calendar-x fs-1 text-muted"></i>
+            <p class="mt-3 text-muted">Bạn chưa có lịch phỏng vấn nào</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '<div class="row">';
+      
+      interviews.forEach(interview => {
+        const date = new Date(interview.InterviewDate);
+        const now = new Date();
+        const isUpcoming = date > now && interview.Status !== 'cancelled' && interview.Status !== 'completed';
+        
+        const statusClass = `status-${interview.Status}`;
+        const statusText = {
+          'pending': 'Chờ xác nhận',
+          'confirmed': 'Đã xác nhận',
+          'cancelled': 'Đã hủy',
+          'completed': 'Hoàn thành'
+        }[interview.Status] || interview.Status;
+
+        html += `
+          <div class="col-md-6">
+            <div class="card interview-card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div class="flex-grow-1">
+                    <h5 class="card-title mb-1">${escapeHtml(interview.Job?.JobTitle || 'N/A')}</h5>
+                    <p class="text-muted small mb-0">
+                      <i class="bi bi-building me-1"></i>
+                      ${escapeHtml(interview.Employer?.CompanyName || 'N/A')}
+                    </p>
+                  </div>
+                  <div class="text-end">
+                    ${isUpcoming ? '<span class="upcoming-badge mb-2 d-block">Sắp tới</span>' : ''}
+                    <span class="status-badge ${statusClass}">${statusText}</span>
+                  </div>
+                </div>
+
+                <div class="mb-2">
+                  <i class="bi bi-calendar-event me-2 calendar-icon"></i>
+                  <strong>${date.toLocaleString('vi-VN', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                  })}</strong>
+                </div>
+
+                <div class="mb-2">
+                  <i class="bi bi-${interview.InterviewType === 'online' ? 'camera-video' : 'geo-alt'} me-2"></i>
+                  ${interview.InterviewType === 'online' 
+                    ? `<a href="${interview.MeetingLink || '#'}" target="_blank" class="text-decoration-none">${interview.MeetingLink || 'Chưa có link'}</a>`
+                    : interview.Location || 'Chưa có địa điểm'}
+                </div>
+
+                ${interview.Notes ? `
+                  <div class="mb-2">
+                    <small class="text-muted">
+                      <strong>Ghi chú:</strong> ${escapeHtml(interview.Notes)}
+                    </small>
+                  </div>
+                ` : ''}
+
+                <div class="d-flex gap-2 mt-3 flex-wrap">
+                  <a href="/api/interviews/${interview.ID}/export/ical" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-calendar-plus me-1"></i> Thêm vào lịch
+                  </a>
+                  ${interview.Status === 'pending' ? `
+                    <button class="btn btn-sm btn-success" onclick="openConfirmModal('${interview.ID}')">
+                      <i class="bi bi-check-circle me-1"></i> Xác nhận
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="cancelInterview('${interview.ID}')">
+                      <i class="bi bi-x-circle me-1"></i> Hủy
+                    </button>
+                  ` : ''}
+                  ${interview.Status === 'confirmed' && isUpcoming ? `
+                    <button class="btn btn-sm btn-outline-danger" onclick="cancelInterview('${interview.ID}')">
+                      <i class="bi bi-x-circle me-1"></i> Hủy
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    // Mở modal xác nhận
+    function openConfirmModal(interviewId) {
+      currentInterviewId = interviewId;
+      const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+      modal.show();
+    }
+
+    // Xác nhận lịch phỏng vấn
+    document.getElementById('confirmForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const candidateNotes = document.getElementById('candidateNotes').value;
+
+      try {
+        const response = await fetch(`/api/interviews/${currentInterviewId}/confirm`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ candidateNotes }),
+          credentials: 'include'
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert('Đã xác nhận lịch phỏng vấn thành công!');
+          bootstrap.Modal.getInstance(document.getElementById('confirmModal')).hide();
+          document.getElementById('confirmForm').reset();
+          loadInterviews();
+        } else {
+          alert('Lỗi: ' + (result.message || 'Không thể xác nhận lịch phỏng vấn'));
+        }
+      } catch (error) {
+        console.error('Error confirming interview:', error);
+        alert('Có lỗi xảy ra khi xác nhận lịch phỏng vấn');
+      }
+    });
+
+    // Hủy lịch phỏng vấn
+    async function cancelInterview(interviewId) {
+      const reason = prompt('Vui lòng nhập lý do hủy:');
+      if (!reason) return;
+
+      try {
+        const response = await fetch(`/api/interviews/${interviewId}/cancel`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reason }),
+          credentials: 'include'
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert('Đã hủy lịch phỏng vấn thành công');
+          loadInterviews();
+        } else {
+          alert('Lỗi: ' + (result.message || 'Không thể hủy lịch phỏng vấn'));
+        }
+      } catch (error) {
+        console.error('Error cancelling interview:', error);
+        alert('Có lỗi xảy ra khi hủy lịch phỏng vấn');
+      }
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Event listeners
+    document.getElementById('statusFilter').addEventListener('change', loadInterviews);
+    document.getElementById('startDateFilter').addEventListener('change', loadInterviews);
+
+    // Load khi trang sẵn sàng
+    document.addEventListener('DOMContentLoaded', () => {
+      loadInterviews();
+    });
+  </script>
+</body>
+</html>
+
+

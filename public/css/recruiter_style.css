@@ -1,0 +1,128 @@
+/* Tông màu tím chủ đạo */
+:root {
+    --main-purple: rgb(106, 47, 244);
+    --main-purple-hover: rgb(85, 36, 205);
+  }
+  
+  /* Căn giữa wrapper */
+  .main-wrapper {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Hộp chứa form */
+  .form-box {
+    background-color: #fff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+  }
+  
+  .logo-frame {
+    background: linear-gradient(145deg, #6a2ff4, #9d72ff); /* màu nền chuyển nhẹ */
+    padding: 10px -10px !important;
+    border-radius: 12px; /* bo góc nhẹ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(106, 47, 244, 0.3);
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .logo-frame img {
+    height: 120px;
+    filter: brightness(1.3);
+  }
+  
+  /* Form control */
+  label {
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  
+  .form-control {
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.95rem;
+    border: 1px solid #ccc;
+  }
+  
+  /* Nút Đăng nhập */
+  .btn-primary {
+    background-color: var(--main-purple) !important;
+    border-color: var(--main-purple) !important;
+    border-radius: 30px;
+    padding: 12px;
+    font-weight: 600;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--main-purple-hover) !important;
+    border-color: var(--main-purple-hover) !important;
+  }
+  
+  /* Nút Đăng ký */
+  .btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    border-radius: 30px;
+    padding: 12px;
+    font-weight: 600;
+  }
+  
+  .btn-success:hover {
+    background-color: #218838;
+  }
+  
+  /* Toggle form */
+  .toggle-form {
+    color: var(--main-purple);
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 5px;
+  }
+  
+  .toggle-form:hover {
+    text-decoration: underline;
+  }
+  
+  input.form-control:focus {
+    box-shadow: 0 0 5px rgba(0, 80, 250, 0.5);
+    border-color: #005ce6;
+  }
+  
+  .card {
+    transition: transform 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: scale(1.01);
+  }
+
+  .card-form-small {
+    max-width: 450px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .dashboard-card {
+    border-left: 4px solid #0d6efd;
+    transition: 0.3s ease;
+  }
+  .dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  .job-box:hover {
+    background-color: #f8f9fa;
+  }
+  .logo-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+  }
+  

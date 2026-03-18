@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tin nhắn - Job4Job</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <style>
+    .messages-container {
+      height: calc(100vh - 200px);
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .conversations-list {
+      width: 350px;
+      border-right: 1px solid #e0e0e0;
+      overflow-y: auto;
+      background: #f8f9fa;
+    }
+
+    .conversation-item {
+      padding: 16px;
+      cursor: pointer;
+      border-bottom: 1px solid #e0e0e0;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .conversation-item:hover {
+      background: #e9ecef;
+    }
+
+    .conversation-item.active {
+      background: #e7f3ff;
+      border-left: 4px solid #007bff;
+    }
+
+    .unread-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #dc3545;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 16px;
+      border-bottom: 1px solid #e0e0e0;
+      background: white;
+    }
+
+    .messages-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #f0f2f5;
+    }
+
+    .message-item {
+      margin-bottom: 16px;
+      display: flex;
+    }
+
+    .message-item.sent {
+      justify-content: flex-end;
+    }
+
+    .message-item.received {
+      justify-content: flex-start;
+    }
+
+    .message-bubble {
+      max-width: 70%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      word-wrap: break-word;
+    }
+
+    .message-item.sent .message-bubble {
+      background: #007bff;
+      color: white;
+    }
+
+    .message-item.received .message-bubble {
+      background: white;
+      color: #333;
+      border: 1px solid #e0e0e0;
+    }
+
+    .message-time {
+      font-size: 11px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .chat-input-area {
+      padding: 16px;
+      border-top: 1px solid #e0e0e0;
+      background: white;
+    }
+
+    .typing-indicator {
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #999;
+      font-style: italic;
+    }
+
+    .no-conversation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #999;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container py-4">
+    <h2 class="mb-4 fw-bold">
+      <i class="bi bi-chat-dots-fill text-primary me-2"></i>
+      Tin nhắn
+    </h2>
+
+    <div class="messages-container">
+      <!-- Danh sách conversations -->
+      <div class="conversations-list">
+        <div id="conversationsList">
+          <div class="text-center p-4 text-muted">Đang tải...</div>
+        </div>
+      </div>
+
+      <!-- Vùng chat -->
+      <div class="chat-area" id="chatArea" style="display: none;">
+        <div class="chat-header">
+          <h5 id="chatUser" class="mb-0"></h5>
+        </div>
+        <div class="messages-list" id="messagesList">
+          <!-- Tin nhắn sẽ được render ở đây -->
+        </div>
+        <div class="typing-indicator" id="typingIndicator" style="display: none;"></div>
+        <div class="chat-input-area">
+          <form id="messageForm" class="d-flex gap-2">
+            <input 
+              type="text" 
+              id="messageInput" 
+              class="form-control" 
+              placeholder="Nhập tin nhắn..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-send-fill"></i> Gửi
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Không có conversation nào được chọn -->
+      <div class="chat-area no-conversation" id="noConversation">
+        <div>
+          <i class="bi bi-chat-dots fs-1 text-muted"></i>
+          <p class="mt-3">Chọn một cuộc trò chuyện để bắt đầu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../parts/footer') %>
+  <%
+      // Kiểm tra user từ session - Phải đặt trong script tag
+      const currentUser = typeof user !== 'undefined' ? user : null;
+      const userIdValue = currentUser ? currentUser.id : '';
+    %>
+  <script>
+    
+    // Đảm bảo biến user được định nghĩa trước khi sử dụng
+    
+    // Khai báo biến JavaScript từ EJS
+    let socket;
+    let currentConversationId = null;
+    let typingTimeout;
+    const userId = '<%= userIdValue || "" %>'; // Sử dụng biến đã được xử lý ở trên
+    let conversationsLoaded = false;
+
+    // Helper functions - Định nghĩa trước để có thể sử dụng ở mọi nơi
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function formatDateTime(dateString) {
+      if (!dateString) return '';
+      try {
+        const date = new Date(dateString);
+        const now = new Date();
+        const diff = now - date;
+        const minutes = Math.floor(diff / 60000);
+        
+        if (minutes < 1) return 'Vừa xong';
+        if (minutes < 60) return `${minutes} phút trước`;
+        if (date.toDateString() === now.toDateString()) {
+          return date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        }
+        return date.toLocaleString('vi-VN');
+      } catch (error) {
+        return '';
+      }
+    }
+
+    function formatTime(dateString) {
+      if (!dateString) return '';
+      try {
+        const date = new Date(dateString);
+        const now = new Date();
+        const diff = now - date;
+        const days = Math.floor(diff / 86400000);
+        
+        if (days === 0) return date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        if (days === 1) return 'Hôm qua';
+        if (days < 7) return `${days} ngày trước`;
+        return date.toLocaleDateString('vi-VN');
+      } catch (error) {
+        return '';
+      }
+    }
+
+    function scrollToBottom() {
+      const messagesList = document.getElementById('messagesList');
+      if (messagesList) {
+        setTimeout(() => {
+          messagesList.scrollTop = messagesList.scrollHeight;
+        }, 100);
+      }
+    }
+
+    // Kiểm tra userId ngay khi script chạy
+    if (!userId || userId === '') {
+      console.error('❌ [CRITICAL] User ID không tồn tại. Vui lòng đăng nhập lại.');
+      
+      // Hàm hiển thị lỗi khi DOM sẵn sàng
+      function showErrorOnReady() {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('conversationsList');
+            if (container) {
+              container.innerHTML = `
+                <div class="text-center p-4 text-danger">
+                  <p><i class="bi bi-exclamation-triangle me-2"></i>Bạn chưa đăng nhập</p>
+                  <a href="/login" class="btn btn-sm btn-primary mt-2">Đăng nhập</a>
+                </div>
+              `;
+            }
+          });
+        } else {
+          const container = document.getElementById('conversationsList');
+          if (container) {
+            container.innerHTML = `
+              <div class="text-center p-4 text-danger">
+                <p><i class="bi bi-exclamation-triangle me-2"></i>Bạn chưa đăng nhập</p>
+                <a href="/login" class="btn btn-sm btn-primary mt-2">Đăng nhập</a>
+              </div>
+            `;
+          }
+        }
+      }
+      
+      showErrorOnReady();
+    } else {
+      console.log('✅ User ID loaded:', userId);
+      
+      // ✅ FALLBACK: Load conversations từ API
+      async function loadConversationsFromAPI() {
+        try {
+          console.log('🔄 [1/6] Bắt đầu load conversations từ API...');
+          console.log('🔄 [2/6] User ID:', userId);
+          
+          const container = document.getElementById('conversationsList');
+          container.innerHTML = '<div class="text-center p-4 text-muted"><i class="bi bi-hourglass-split me-2"></i>Đang tải...</div>';
+
+          console.log('🔄 [3/6] Sending fetch request to /api/messages/conversations...');
+          const response = await fetch('/api/messages/conversations', {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            credentials: 'include' // Quan trọng: gửi session cookie
+          });
+          
+          console.log('🔄 [4/6] Response status:', response.status);
+          console.log('🔄 [4/6] Response headers:', response.headers);
+          
+          if (!response.ok) {
+            let errorText = '';
+            try {
+              errorText = await response.text();
+              console.error('❌ [ERROR] Response không OK:', response.status, errorText);
+            } catch (e) {
+              errorText = 'Không thể đọc error message';
+              console.error('❌ [ERROR] Cannot read error text:', e);
+            }
+            
+            // Xử lý các lỗi cụ thể
+            if (response.status === 401) {
+              container.innerHTML = `
+                <div class="text-center p-4">
+                  <p class="text-danger mb-2">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Bạn chưa đăng nhập
+                  </p>
+                  <a href="/login" class="btn btn-sm btn-primary mt-2">
+                    <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+                  </a>
+                </div>
+              `;
+              return;
+            }
+            
+            throw new Error(`HTTP ${response.status}: ${errorText || 'Lỗi không xác định'}`);
+          }
+
+          const result = await response.json();
+          console.log('🔄 [5/6] Response data:', result);
+          console.log('🔄 [5/6] Response data type:', typeof result);
+          console.log('🔄 [5/6] Response success:', result.success);
+          console.log('🔄 [5/6] Response data exists:', !!result.data);
+          console.log('🔄 [5/6] Response data is array:', Array.isArray(result.data));
+          
+          // Xử lý nhiều format response khác nhau
+          let conversations = null;
+          
+          if (result.success && result.data) {
+            conversations = result.data;
+            console.log('✅ Format 1: success.data, count:', conversations?.length || 0);
+          } else if (result.data && Array.isArray(result.data)) {
+            conversations = result.data;
+            console.log('✅ Format 2: data array, count:', conversations.length);
+          } else if (Array.isArray(result)) {
+            conversations = result;
+            console.log('✅ Format 3: plain array, count:', conversations.length);
+          } else if (result.conversations && Array.isArray(result.conversations)) {
+            conversations = result.conversations;
+            console.log('✅ Format 4: conversations array, count:', conversations.length);
+          } else {
+            console.warn('⚠️ Format không xác định, result:', result);
+            conversations = [];
+          }
+          
+          console.log('🔄 [6/6] Processed conversations:', conversations);
+          console.log('🔄 [6/6] Conversations length:', conversations?.length || 0);
+          
+          if (conversations && conversations.length > 0) {
+            console.log('✅ Loaded', conversations.length, 'conversations');
+            renderConversations(conversations);
+            conversationsLoaded = true;
+          } else {
+            console.log('ℹ️ Chưa có conversations, hiển thị empty state');
+            renderEmptyConversations();
+            conversationsLoaded = true;
+          }
+        } catch (error) {
+          console.error('❌ [FATAL ERROR] Error loading conversations:', error);
+          console.error('❌ Error name:', error.name);
+          console.error('❌ Error message:', error.message);
+          console.error('❌ Error stack:', error.stack);
+          
+          const container = document.getElementById('conversationsList');
+          container.innerHTML = `
+            <div class="text-center p-4">
+              <p class="text-danger mb-2">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Không thể tải danh sách trò chuyện
+              </p>
+              <p class="text-muted small mb-3">${escapeHtml(error.message || 'Lỗi không xác định')}</p>
+              <button class="btn btn-sm btn-primary" onclick="loadConversationsFromAPI()">
+                <i class="bi bi-arrow-clockwise me-1"></i> Thử lại
+              </button>
+              <div class="mt-3">
+                <button class="btn btn-sm btn-outline-primary" onclick="window.location.reload()">
+                  <i class="bi bi-arrow-clockwise me-1"></i> Tải lại trang
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // Render empty state khi chưa có conversations
+      function renderEmptyConversations() {
+        const container = document.getElementById('conversationsList');
+        container.innerHTML = `
+          <div class="text-center p-4">
+            <i class="bi bi-chat-dots fs-1 text-muted mb-3"></i>
+            <p class="text-muted">Chưa có cuộc trò chuyện nào</p>
+            <p class="text-muted small mb-3">Bắt đầu cuộc trò chuyện mới từ trang việc làm hoặc hồ sơ ứng viên</p>
+          </div>
+        `;
+      }
+
+      // Render danh sách conversations
+      function renderConversations(conversations) {
+        console.log('🎨 Rendering conversations:', conversations);
+        console.log('🎨 Conversations type:', typeof conversations);
+        console.log('🎨 Is array:', Array.isArray(conversations));
+        const container = document.getElementById('conversationsList');
+        
+        if (!conversations || conversations.length === 0) {
+          console.log('🎨 No conversations to render, showing empty state');
+          renderEmptyConversations();
+          return;
+        }
+
+        try {
+          const html = conversations.map((conv, index) => {
+            try {
+              console.log(`🎨 [${index + 1}/${conversations.length}] Processing conversation:`, conv);
+              console.log(`🎨 [${index + 1}/${conversations.length}] Conversation ID:`, conv.ID || conv.Id || conv.id);
+              console.log(`🎨 [${index + 1}/${conversations.length}] OtherUser:`, conv.OtherUser);
+              
+              let otherUser = conv.OtherUser || {};
+              
+              // Fallback nếu OtherUser null hoặc rỗng
+              if (!otherUser || (!otherUser.Id && !otherUser.username && !otherUser.fullname)) {
+                console.warn(`⚠️ [${index + 1}/${conversations.length}] OtherUser is null/empty, trying fallback...`);
+                if (conv.User1 && conv.User1.Id !== userId) {
+                  otherUser = conv.User1;
+                  console.log(`✅ [${index + 1}/${conversations.length}] Using User1 as fallback`);
+                } else if (conv.User2 && conv.User2.Id !== userId) {
+                  otherUser = conv.User2;
+                  console.log(`✅ [${index + 1}/${conversations.length}] Using User2 as fallback`);
+                } else {
+                  console.error(`❌ [${index + 1}/${conversations.length}] Cannot determine otherUser, skipping conversation`);
+                  return '';
+                }
+              }
+              
+              const lastMessage = conv.LastMessage || {};
+              const unreadCount = conv.UnreadCount || 0;
+              const unreadBadge = unreadCount > 0 
+                ? `<span class="unread-badge">${unreadCount}</span>` 
+                : '';
+              
+              let lastMessageContent = 'Chưa có tin nhắn';
+              if (lastMessage && lastMessage.Content) {
+                const content = String(lastMessage.Content);
+                lastMessageContent = content.length > 50 
+                  ? content.substring(0, 50) + '...' 
+                  : content;
+              }
+
+              const otherUserName = escapeHtml(
+                otherUser.fullname || 
+                otherUser.username || 
+                otherUser.Id || 
+                'Người dùng'
+              );
+              lastMessageContent = escapeHtml(lastMessageContent);
+              
+              const conversationId = conv.ID || conv.Id || conv.id || '';
+              const usernameForClick = escapeHtml(otherUser.username || otherUser.fullname || otherUser.Id || 'Người dùng');
+
+              if (!conversationId) {
+                console.warn(`⚠️ [${index + 1}/${conversations.length}] Conversation không có ID:`, conv);
+                return '';
+              }
+
+              console.log(`✅ [${index + 1}/${conversations.length}] Successfully processed conversation ${conversationId}`);
+
+              return `
+                <div class="conversation-item" data-conversation-id="${conversationId}" onclick="selectConversation('${conversationId}', '${usernameForClick}')">
+                  ${unreadBadge}
+                  <div class="fw-bold">${otherUserName}</div>
+                  <div class="text-muted small mt-1">${lastMessageContent}</div>
+                  <div class="text-muted small">${formatTime(conv.LastMessageAt || conv.CreatedAt)}</div>
+                </div>
+              `;
+            } catch (itemError) {
+              console.error(`❌ Error rendering conversation item ${index}:`, itemError);
+              console.error(`❌ Conversation data:`, conv);
+              console.error(`❌ Error stack:`, itemError.stack);
+              return '';
+            }
+          }).filter(html => html.length > 0).join('');
+
+          if (html && html.trim().length > 0) {
+            container.innerHTML = html;
+            console.log('✅ Rendered', conversations.length, 'conversations successfully');
+            console.log('✅ HTML length:', html.length);
+          } else {
+            console.warn('⚠️ Không có conversation nào được render thành công');
+            console.warn('⚠️ HTML result:', html);
+            renderEmptyConversations();
+          }
+        } catch (error) {
+          console.error('❌ Error rendering conversations:', error);
+          console.error('❌ Error stack:', error.stack);
+          container.innerHTML = `
+            <div class="text-center p-4 text-danger">
+              <p>Lỗi hiển thị danh sách trò chuyện</p>
+              <p class="small text-muted mt-2">${escapeHtml(error.message || 'Lỗi không xác định')}</p>
+              <button class="btn btn-sm btn-primary mt-2" onclick="loadConversationsFromAPI()">
+                <i class="bi bi-arrow-clockwise"></i> Thử lại
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      // Khởi tạo Socket.IO connection
+      function initSocket() {
+        console.log('🔌 Initializing Socket.IO...');
+        
+        socket = io({
+          transports: ['websocket', 'polling'],
+          reconnection: true,
+          reconnectionAttempts: 5,
+          reconnectionDelay: 1000
+        });
+
+        socket.on('connect', () => {
+          console.log('✅ Socket.IO connected');
+          if (!conversationsLoaded) {
+            setTimeout(() => {
+              loadConversationsFromAPI();
+            }, 500);
+          }
+        });
+
+        socket.on('disconnect', () => {
+          console.log('❌ Socket.IO disconnected');
+        });
+
+        socket.on('connect_error', (error) => {
+          console.error('❌ Socket.IO connection error:', error);
+          if (!conversationsLoaded) {
+            setTimeout(() => {
+              loadConversationsFromAPI();
+            }, 1000);
+          }
+        });
+
+        socket.on('conversations', (conversations) => {
+          console.log('📨 Received conversations from socket:', conversations);
+          if (conversations && conversations.length > 0) {
+            renderConversations(conversations);
+            conversationsLoaded = true;
+          }
+        });
+
+        socket.on('new_message', (message) => {
+          if (message.ConversationID === currentConversationId) {
+            appendMessage(message);
+            scrollToBottom();
+            if (socket && socket.connected) {
+              socket.emit('mark_as_read', { conversationId: currentConversationId });
+            }
+          }
+          loadConversationsFromAPI();
+        });
+
+        socket.on('messages', (data) => {
+          if (data.conversationId === currentConversationId) {
+            renderMessages(data.messages);
+            scrollToBottom();
+            if (socket && socket.connected) {
+              socket.emit('mark_as_read', { conversationId: currentConversationId });
+            }
+          }
+        });
+
+        socket.on('user_typing', (data) => {
+          if (data.conversationId === currentConversationId && data.isTyping) {
+            document.getElementById('typingIndicator').textContent = `${data.username} đang nhập...`;
+            document.getElementById('typingIndicator').style.display = 'block';
+          } else {
+            document.getElementById('typingIndicator').style.display = 'none';
+          }
+        });
+
+        socket.on('error', (error) => {
+          console.error('❌ Socket error:', error);
+          alert(error.message || 'Đã xảy ra lỗi');
+        });
+      }
+
+      // Chọn conversation
+      function selectConversation(conversationId, username) {
+        console.log('📌 Selecting conversation:', conversationId, username);
+        
+        if (!conversationId) {
+          console.error('❌ Invalid conversation ID');
+          alert('Lỗi: Không có ID cuộc trò chuyện');
+          return;
+        }
+
+        currentConversationId = conversationId;
+
+        document.querySelectorAll('.conversation-item').forEach(item => {
+          item.classList.remove('active');
+        });
+        const selectedItem = document.querySelector(`[data-conversation-id="${conversationId}"]`);
+        if (selectedItem) {
+          selectedItem.classList.add('active');
+        }
+
+        document.getElementById('chatUser').textContent = username || 'Người dùng';
+        document.getElementById('chatArea').style.display = 'flex';
+        document.getElementById('noConversation').style.display = 'none';
+
+        if (socket && socket.connected) {
+          console.log('📡 Joining conversation via Socket.IO:', conversationId);
+          socket.emit('join_conversation', conversationId);
+        } else {
+          console.warn('⚠️ Socket.IO not connected, skipping join_conversation');
+        }
+
+        loadMessages(conversationId);
+      }
+
+      // Load messages từ API
+      async function loadMessages(conversationId) {
+        try {
+          console.log('💬 Loading messages for conversation:', conversationId);
+          const container = document.getElementById('messagesList');
+          container.innerHTML = '<div class="text-center p-4 text-muted"><i class="bi bi-hourglass-split me-2"></i>Đang tải tin nhắn...</div>';
+
+          const response = await fetch(`/api/messages/conversations/${conversationId}/messages`);
+          
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`HTTP ${response.status}: ${errorText || 'Lỗi không xác định'}`);
+          }
+
+          const result = await response.json();
+          console.log('💬 Messages response:', result);
+          
+          const messages = result.data || result;
+          
+          if (messages && messages.length > 0) {
+            console.log('✅ Loaded', messages.length, 'messages');
+            renderMessages(messages);
+            scrollToBottom();
+            
+            fetch(`/api/messages/conversations/${conversationId}/read`, {
+              method: 'PUT'
+            }).catch(err => console.error('Error marking as read:', err));
+          } else {
+            console.log('ℹ️ No messages found');
+            container.innerHTML = '<div class="text-center text-muted p-4">Chưa có tin nhắn nào. Hãy bắt đầu cuộc trò chuyện!</div>';
+          }
+        } catch (error) {
+          console.error('❌ Error loading messages:', error);
+          document.getElementById('messagesList').innerHTML = `
+            <div class="text-center p-4 text-danger">
+              <p><i class="bi bi-exclamation-triangle me-2"></i>Không thể tải tin nhắn</p>
+              <p class="small text-muted mb-3">${error.message || 'Lỗi không xác định'}</p>
+              <button class="btn btn-sm btn-primary" onclick="loadMessages('${conversationId}')">
+                <i class="bi bi-arrow-clockwise me-1"></i> Thử lại
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      // Render messages
+      function renderMessages(messages) {
+        const container = document.getElementById('messagesList');
+        
+        if (!messages || messages.length === 0) {
+          container.innerHTML = '<div class="text-center text-muted p-4">Chưa có tin nhắn nào</div>';
+          return;
+        }
+
+        container.innerHTML = messages.map(msg => {
+          const isSent = msg.SenderID === userId;
+          const content = escapeHtml(msg.Content || '');
+          const time = formatDateTime(msg.CreatedAt);
+          
+          return `
+            <div class="message-item ${isSent ? 'sent' : 'received'}">
+              <div>
+                <div class="message-bubble">${content}</div>
+                <div class="message-time">${time}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Append message mới
+      function appendMessage(message) {
+        const container = document.getElementById('messagesList');
+        const isSent = message.SenderID === userId;
+        const content = escapeHtml(message.Content || '');
+        const time = formatDateTime(message.CreatedAt);
+        
+        const messageHTML = `
+          <div class="message-item ${isSent ? 'sent' : 'received'}">
+            <div>
+              <div class="message-bubble">${content}</div>
+              <div class="message-time">${time}</div>
+            </div>
+          </div>
+        `;
+        
+        container.insertAdjacentHTML('beforeend', messageHTML);
+      }
+
+      // Gửi tin nhắn
+      const messageForm = document.getElementById('messageForm');
+      if (messageForm) {
+        messageForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const input = document.getElementById('messageInput');
+        const content = input.value.trim();
+        
+        if (!content) {
+          alert('Vui lòng nhập tin nhắn');
+          return;
+        }
+
+        if (!currentConversationId) {
+          alert('Vui lòng chọn một cuộc trò chuyện');
+          return;
+        }
+
+        input.disabled = true;
+
+        try {
+          if (socket && socket.connected) {
+            console.log('📤 Sending message via Socket.IO:', content);
+            socket.emit('send_message', {
+              conversationId: currentConversationId,
+              content: content
+            });
+          } else {
+            console.warn('⚠️ Socket not connected, cannot send message');
+            alert('Đang kết nối lại... Vui lòng thử lại sau.');
+            input.disabled = false;
+            return;
+          }
+
+          input.value = '';
+          
+          if (socket && socket.connected) {
+            socket.emit('typing', {
+              conversationId: currentConversationId,
+              isTyping: false
+            });
+          }
+        } catch (error) {
+          console.error('❌ Error sending message:', error);
+          alert('Không thể gửi tin nhắn. Vui lòng thử lại.');
+        } finally {
+          input.disabled = false;
+          input.focus();
+        }
+      });
+      }
+
+      // Typing indicator
+      const messageInput = document.getElementById('messageInput');
+      if (messageInput) {
+        messageInput.addEventListener('input', () => {
+          if (!currentConversationId || !socket || !socket.connected) return;
+
+          socket.emit('typing', {
+            conversationId: currentConversationId,
+            isTyping: true
+          });
+
+          clearTimeout(typingTimeout);
+          typingTimeout = setTimeout(() => {
+            if (socket && socket.connected) {
+              socket.emit('typing', {
+                conversationId: currentConversationId,
+                isTyping: false
+              });
+            }
+          }, 1000);
+        });
+      }
+
+      // Khởi tạo khi trang load
+      function initializePage() {
+        console.log('🚀 [INIT] Initializing messages page...');
+        console.log('🚀 [INIT] User ID:', userId);
+        
+        // Load conversations ngay từ API
+        console.log('🚀 [INIT] Loading conversations immediately...');
+        if (typeof loadConversationsFromAPI === 'function') {
+          loadConversationsFromAPI();
+        } else {
+          console.error('❌ [INIT] loadConversationsFromAPI is not defined!');
+        }
+        
+        // Khởi tạo Socket.IO
+        if (typeof initSocket === 'function') {
+          initSocket();
+        } else {
+          console.error('❌ [INIT] initSocket is not defined!');
+        }
+        
+        // Kiểm tra nếu có conversation ID trong query string
+        const urlParams = new URLSearchParams(window.location.search);
+        const conversationId = urlParams.get('conversation');
+        const username = urlParams.get('username');
+        
+        if (conversationId) {
+          console.log('🚀 [INIT] Found conversation ID in URL:', conversationId);
+          setTimeout(() => {
+            if (username) {
+              if (typeof selectConversation === 'function') {
+                selectConversation(conversationId, username);
+              }
+            } else {
+              fetch(`/api/messages/conversations/${conversationId}`)
+                .then(res => res.json())
+                .then(result => {
+                  const conv = result.data || result;
+                  const otherUser = conv.OtherUser || {};
+                  if (typeof selectConversation === 'function') {
+                    selectConversation(conversationId, otherUser.username || otherUser.fullname || 'Người dùng');
+                  }
+                })
+                .catch(error => {
+                  console.error('Error loading conversation detail:', error);
+                  if (typeof selectConversation === 'function') {
+                    selectConversation(conversationId, 'Người dùng');
+                  }
+                });
+            }
+          }, 1000);
+        }
+      }
+
+      // Chờ DOM sẵn sàng và khởi tạo trang
+      function startInitialization() {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', () => {
+            if (typeof initializePage === 'function') {
+              initializePage();
+            }
+          });
+        } else {
+          // DOM đã sẵn sàng, chạy ngay
+          if (typeof initializePage === 'function') {
+            initializePage();
+          }
+        }
+      }
+      
+      // Bắt đầu khởi tạo
+      startInitialization();
+    }
+  </script>
+</body>
+</html>

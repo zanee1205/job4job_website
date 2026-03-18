@@ -1,0 +1,95 @@
+
+   .cv-container {
+      position: relative;
+      width: 320px;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+.cv-image {
+  width: 100%;
+  height: 330px;
+  object-fit: contain;
+  display: block;
+  filter: grayscale(40%);
+}
+
+.cv-gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  z-index: 1;
+}
+
+.cv-info {
+  position: absolute;
+  bottom: 65px;
+  left: 10px;
+  color: white;
+  z-index: 2;
+}
+
+.cv-name-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.edit-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.edit-btn:hover {
+  color: #ffcc00;
+}
+
+.cv-updated {
+  font-size: 13px;
+  margin-top: 2px;
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+.cv-buttons {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+
+.cv-buttons button {
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 5px;
+  background-color: #2c3e50;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  min-width: 70px;
+}
+
+.cv-buttons button:hover {
+  background-color: #34495e;
+}
+
+    

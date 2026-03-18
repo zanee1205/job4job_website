@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Liên hệ từ Job4Job</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .contact-card {
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px -10px rgba(0, 179, 159, 0.2);
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px -10px rgba(0, 179, 159, 0.3);
+    }
+    
+    .contact-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .contact-card:hover .contact-icon {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #0ea5e9, #0d9488);
+    }
+    
+    .contact-card:hover .contact-icon i {
+      color: white;
+    }
+    
+    .form-input:focus {
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+    }
+    
+    .btn-submit {
+      background: linear-gradient(135deg, #0ea5e9, #0d9488);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(13, 148, 136, 0.2);
+    }
+    
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(13, 148, 136, 0.3);
+    }
+    
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    .wave-bg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      transform: rotate(180deg);
+    }
+    
+    .wave-bg svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 150px;
+    }
+    
+    .wave-bg .shape-fill {
+      fill: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 text-gray-800">
+  <!-- Header Placeholder -->
+  <header class="bg-white shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center">
+        <div class="w-12 h-12 bg-teal-500 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+          J4J
+        </div>
+        <h1 class="ml-3 text-xl font-bold text-gray-800">Job4Job</h1>
+      </div>
+      <nav class="hidden md:block">
+        <ul class="flex space-x-8">
+          <li><a href="#" class="text-gray-600 hover:text-teal-600 transition">Trang chủ</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-teal-600 transition">Việc làm</a></li>
+          <li><a href="#" class="text-gray-600 hover:text-teal-600 transition">Công ty</a></li>
+          <li><a href="#" class="text-teal-600 font-medium">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <button class="md:hidden text-gray-600">
+        <i class="bi bi-list text-2xl"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-32 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-teal-400 to-blue-500 opacity-10"></div>
+      <div class="container mx-auto px-4 relative z-10">
+        <div class="text-center max-w-3xl mx-auto">
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Liên hệ với chúng tôi</h1>
+          <p class="text-xl text-gray-600 mb-8">Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn. Hãy liên hệ ngay để được tư vấn!</p>
+          <div class="flex justify-center space-x-4">
+            <a href="#contact-form" class="px-6 py-3 bg-teal-600 text-white rounded-lg font-medium hover:bg-teal-700 transition duration-300 shadow-md">
+              Gửi tin nhắn
+            </a>
+            <a href="#contact-info" class="px-6 py-3 border border-teal-600 text-teal-600 rounded-lg font-medium hover:bg-teal-50 transition duration-300">
+              Thông tin liên hệ
+            </a>
+          </div>
+        </div>
+        
+        <div class="mt-20 flex justify-center">
+          <div class="relative floating">
+            <div class="absolute -inset-4 bg-teal-100 rounded-full blur opacity-75"></div>
+            <img src="https://illustrations.popsy.co/amber/communication.svg" alt="Contact Illustration" class="relative w-64 h-64">
+          </div>
+        </div>
+      </div>
+      
+      <div class="wave-bg">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+        </svg>
+      </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact-info" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">Cách thức liên hệ</h2>
+          <div class="w-20 h-1 bg-teal-500 mx-auto"></div>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <!-- Contact Card 1 -->
+          <div class="contact-card bg-white rounded-xl p-8 text-center">
+            <div class="contact-icon bg-teal-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i class="bi bi-geo-alt-fill text-teal-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Địa chỉ văn phòng</h3>
+            <p class="text-gray-600 mb-4">161 đường Nguyễn Gia Trí, Quận Bình Thạnh, TP. Hồ Chí Minh</p>
+            <a href="#" class="text-teal-600 font-medium inline-flex items-center hover:text-teal-800 transition">
+              Xem trên bản đồ <i class="bi bi-arrow-right ml-2"></i>
+            </a>
+          </div>
+          
+          <!-- Contact Card 2 -->
+          <div class="contact-card bg-white rounded-xl p-8 text-center">
+            <div class="contact-icon bg-teal-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i class="bi bi-envelope-fill text-teal-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Email hỗ trợ</h3>
+            <p class="text-gray-600 mb-4">support@job4job.com<br>hr@job4job.com</p>
+            <a href="mailto:support@job4job.com" class="text-teal-600 font-medium inline-flex items-center hover:text-teal-800 transition">
+              Gửi email <i class="bi bi-arrow-right ml-2"></i>
+            </a>
+          </div>
+          
+          <!-- Contact Card 3 -->
+          <div class="contact-card bg-white rounded-xl p-8 text-center">
+            <div class="contact-icon bg-teal-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i class="bi bi-telephone-fill text-teal-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Điện thoại</h3>
+            <p class="text-gray-600 mb-4">+84 909 954 360<br>(8:00 - 17:00, Thứ 2 - Thứ 6)</p>
+            <a href="tel:+84909954360" class="text-teal-600 font-medium inline-flex items-center hover:text-teal-800 transition">
+              Gọi ngay <i class="bi bi-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="bg-white rounded-xl overflow-hidden shadow-xl">
+          <div class="grid md:grid-cols-2">
+            <div class="p-8 md:p-12">
+              <h2 class="text-2xl font-bold text-gray-800 mb-4">Chúng tôi ở đây</h2>
+              <p class="text-gray-600 mb-6">Văn phòng của chúng tôi tọa lạc tại trung tâm thành phố Hồ Chí Minh, thuận tiện cho việc di chuyển và gặp gỡ.</p>
+              
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div class="bg-teal-100 p-2 rounded-lg mr-4">
+                    <i class="bi bi-bus-front text-teal-600"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium">Phương tiện công cộng</h4>
+                    <p class="text-sm text-gray-600">Bến xe buýt cách 200m, trạm metro đang xây dựng</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-teal-100 p-2 rounded-lg mr-4">
+                    <i class="bi bi-p-circle text-teal-600"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium">Bãi đỗ xe</h4>
+                    <p class="text-sm text-gray-600">Có bãi đỗ xe hơi và xe máy ngay trong tòa nhà</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-start">
+                  <div class="bg-teal-100 p-2 rounded-lg mr-4">
+                    <i class="bi bi-clock text-teal-600"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium">Giờ làm việc</h4>
+                    <p class="text-sm text-gray-600">Thứ 2 - Thứ 6: 8:00 - 17:00</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="h-96 md:h-auto">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.128036030764!2d106.7004243152607!3d10.794183192304493!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317528d0960b1a13%3A0x4a0b50a04cf37718!2zQ8O0bmcgdHkgVGjhu4sgVGjDoG5oIEtodSDEkOG7i25n!5e0!3m2!1svi!2s!4v1623652079793!5m2!1svi!2s" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Contact Form -->
+    <section id="contact-form" class="py-16 bg-gradient-to-br from-teal-50 to-blue-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden">
+          <div class="grid md:grid-cols-2">
+            <div class="p-8 md:p-12 bg-gradient-to-b from-teal-600 to-blue-600 text-white">
+              <h2 class="text-2xl font-bold mb-6">Gửi tin nhắn cho chúng tôi</h2>
+              <p class="mb-8">Bạn có câu hỏi hoặc cần hỗ trợ? Hãy điền vào mẫu liên hệ này và chúng tôi sẽ phản hồi trong thời gian sớm nhất.</p>
+              
+              <div class="space-y-4">
+                <div class="flex items-center">
+                  <div class="bg-white bg-opacity-20 p-2 rounded-lg mr-4">
+                    <i class="bi bi-check-circle"></i>
+                  </div>
+                  <p>Phản hồi trong 24h</p>
+                </div>
+                
+                <div class="flex items-center">
+                  <div class="bg-white bg-opacity-20 p-2 rounded-lg mr-4">
+                    <i class="bi bi-check-circle"></i>
+                  </div>
+                  <p>Hỗ trợ tận tình</p>
+                </div>
+                
+                <div class="flex items-center">
+                  <div class="bg-white bg-opacity-20 p-2 rounded-lg mr-4">
+                    <i class="bi bi-check-circle"></i>
+                  </div>
+                  <p>Bảo mật thông tin</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="p-8 md:p-12">
+              <form>
+                <div class="mb-6">
+                  <label for="name" class="block text-gray-700 font-medium mb-2">Họ và tên</label>
+                  <input type="text" id="name" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500 transition" placeholder="Nguyễn Văn A">
+                </div>
+                
+                <div class="mb-6">
+                  <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                  <input type="email" id="email" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500 transition" placeholder="example@email.com">
+                </div>
+                
+                <div class="mb-6">
+                  <label for="phone" class="block text-gray-700 font-medium mb-2">Số điện thoại</label>
+                  <input type="tel" id="phone" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500 transition" placeholder="0909 123 456">
+                </div>
+                
+                <div class="mb-6">
+                  <label for="message" class="block text-gray-700 font-medium mb-2">Nội dung</label>
+                  <textarea id="message" rows="4" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-500 transition" placeholder="Xin chào Job4Job, tôi cần hỗ trợ về..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit w-full py-3 px-6 text-white font-medium rounded-lg transition duration-300">
+                  Gửi tin nhắn <i class="bi bi-send ml-2"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">Câu hỏi thường gặp</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">Dưới đây là một số câu hỏi thường gặp khi liên hệ với chúng tôi</p>
+        </div>
+        
+        <div class="max-w-4xl mx-auto">
+          <div class="space-y-4">
+            <!-- FAQ Item 1 -->
+            <div class="border border-gray-200 rounded-xl overflow-hidden transition hover:shadow-md">
+              <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                <h3 class="font-medium text-gray-800">Làm cách nào để đăng ký tài khoản nhà tuyển dụng?</h3>
+                <i class="bi bi-plus-lg text-teal-600"></i>
+              </button>
+              <div class="faq-content px-6 pb-6 hidden">
+                <p class="text-gray-600">Bạn có thể đăng ký tài khoản nhà tuyển dụng bằng cách nhấn vào nút "Đăng ký" ở góc trên bên phải trang web, chọn "Nhà tuyển dụng" và điền đầy đủ thông tin theo yêu cầu. Sau khi hoàn tất đăng ký, đội ngũ của chúng tôi sẽ xác minh và kích hoạt tài khoản của bạn trong vòng 24 giờ.</p>
+              </div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div class="border border-gray-200 rounded-xl overflow-hidden transition hover:shadow-md">
+              <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                <h3 class="font-medium text-gray-800">Tôi có thể liên hệ hỗ trợ ngoài giờ làm việc không?</h3>
+                <i class="bi bi-plus-lg text-teal-600"></i>
+              </button>
+              <div class="faq-content px-6 pb-6 hidden">
+                <p class="text-gray-600">Ngoài giờ làm việc (8:00 - 17:00 từ Thứ 2 đến Thứ 6), bạn vẫn có thể gửi email đến support@job4job.com hoặc để lại tin nhắn qua form liên hệ. Chúng tôi sẽ phản hồi sớm nhất khi quay lại làm việc. Trường hợp khẩn cấp, vui lòng gọi hotline 0909 954 360.</p>
+              </div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div class="border border-gray-200 rounded-xl overflow-hidden transition hover:shadow-md">
+              <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                <h3 class="font-medium text-gray-800">Job4Job có hỗ trợ ứng viên tìm việc miễn phí không?</h3>
+                <i class="bi bi-plus-lg text-teal-600"></i>
+              </button>
+              <div class="faq-content px-6 pb-6 hidden">
+                <p class="text-gray-600">Hoàn toàn miễn phí! Job4Job cung cấp dịch vụ kết nối nhà tuyển dụng và ứng viên hoàn toàn miễn phí. Bạn có thể tạo hồ sơ, tìm kiếm việc làm và ứng tuyển mà không mất bất kỳ chi phí nào. Chúng tôi chỉ thu phí từ nhà tuyển dụng cho các dịch vụ nâng cao.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Placeholder -->
+  <footer class="bg-gray-800 text-white pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center mb-4">
+            <div class="w-10 h-10 bg-teal-500 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+              J4J
+            </div>
+            <h3 class="ml-2 text-xl font-bold">Job4Job</h3>
+          </div>
+          <p class="text-gray-400 mb-4">Nền tảng kết nối nhà tuyển dụng và ứng viên hàng đầu Việt Nam.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition">
+              <i class="bi bi-facebook text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition">
+              <i class="bi bi-linkedin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition">
+              <i class="bi bi-youtube text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition">
+              <i class="bi bi-instagram text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Về Job4Job</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Giới thiệu</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Đội ngũ</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Tuyển dụng</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Tin tức</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Chính sách bảo mật</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Dành cho ứng viên</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Tìm việc làm</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Tạo hồ sơ</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Mẫu CV</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Kinh nghiệm phỏng vấn</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Blog nghề nghiệp</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Dành cho nhà tuyển dụng</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Đăng tuyển dụng</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Tìm ứng viên</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Giải pháp tuyển dụng</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Bảng giá</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-teal-400 transition">Hỗ trợ nhà tuyển dụng</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 mb-4 md:mb-0">© 2023 Job4Job. All rights reserved.</p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition">Điều khoản sử dụng</a>
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition">Chính sách bảo mật</a>
+            <a href="#" class="text-gray-400 hover:text-teal-400 transition">Liên hệ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ Toggle Functionality
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const faqContent = button.nextElementSibling;
+        const icon = button.querySelector('i');
+        
+        // Toggle content visibility
+        faqContent.classList.toggle('hidden');
+        
+        // Toggle icon
+        if (faqContent.classList.contains('hidden')) {
+          icon.classList.remove('bi-dash-lg');
+          icon.classList.add('bi-plus-lg');
+        } else {
+          icon.classList.remove('bi-plus-lg');
+          icon.classList.add('bi-dash-lg');
+        }
+      });
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+    
+    // Form submission (placeholder)
+    const form = document.querySelector('form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất.');
+        form.reset();
+      });
+    }
+  </script>
+</body>
+</html>

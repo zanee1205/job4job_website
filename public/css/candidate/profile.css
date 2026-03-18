@@ -1,0 +1,385 @@
+﻿@import url("https://fonts.googleapis.com/css?family=Poppins");
+
+.profile-container {
+    position: relative; /* Giữ phần tử con trong phạm vi */
+    width: 1200px;
+    height: auto;
+    margin: auto; /* Căn giữa theo chiều ngang */
+    display: flex;
+    align-items: stretch; /* ✅ Hai cột cao bằng nhau */ /* ✅ Đảm bảo hai cột có cùng chiều cao */
+    margin-top: 40px;
+    margin-bottom: 40px;
+    gap: 20px;
+    text-align: center;
+}
+.CV-Profile,
+.Support {
+    height: auto;
+}
+
+.CV-Profile {
+    font-family: "Poppins", sans-serif;
+    flex: 0 0 60%;
+    display: flex;
+    align-items: stretch;
+    border: 1px solid #000;
+    background-color: #fff;
+    width: 600px;
+}
+
+.Support {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    /* 👌 Có khoảng hở tránh dính sát thanh cuộn */
+}
+    .Support::after {
+        content: "";
+        flex-grow: 1;
+    }
+
+    .CV-Profile h3 {
+        margin-bottom: 0px;
+        font-size: 14px;
+    }
+
+.CV-Personal {
+    flex: 0 0 30%;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(218, 228, 228);
+    padding: 0px 20px;
+}
+
+    .CV-Personal .CV-Interest {
+        padding-bottom: 20px;
+    }
+
+    .CV-Personal .CV-Avatar {
+        width: 100%; /* Chiếm toàn bộ chiều ngang cha */
+        height: 180px;
+        display: flex;
+        justify-content: center; /* ✅ Căn giữa ngang */
+        align-items: center; /* ✅ Căn giữa dọc */
+        padding: 0;
+    }
+
+
+.CV-Avatar img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid black;
+    display: block; /* ✅ Tránh bị ảnh hưởng bởi inline spacing */
+}
+
+
+.CV-Personal,
+.CV-information {
+    display: flex;
+    flex-direction: column;
+}
+
+.CV-information {
+    box-sizing: border-box;
+    width: 70%;
+}
+
+    .CV-information div {
+        margin: 0 20px;
+    }
+
+    .CV-information .CV-name {
+        margin: 0px;
+        height: 170px; /* Giữ đúng chiều cao bằng với .CV-Avatar */
+        background-color: #e5c194;
+    }
+
+        .CV-information .CV-name div {
+            font-size: 16px;
+        }
+
+            .CV-information .CV-name div h1 {
+                margin-top: 40px;
+                margin-bottom: 0px;
+            }
+
+            .CV-information .CV-name div h4 {
+                margin-top: 0px;
+            }
+
+.CV-Target {
+    margin-top: 10px !important;
+}
+
+.profile-container p {
+    font-size: 12px;
+}
+
+ul.contact-profile li,
+ul.Language-profile li,
+ul.SoftSkill-profile li,
+ul.Interest-profile li {
+    list-style: none; /* Xoá chấm đầu dòng */
+    position: relative;
+    font-size: 12px;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.contact-profile,
+.Language-profile,
+.SoftSkill-profile,
+.Interest-profile {
+    list-style: none;
+    padding-left: 0; /* ❌ Xoá thụt lề trái của toàn bộ ul */
+    margin: 0;
+}
+
+    .contact-profile li, 
+    .Language-profile li, 
+    .SoftSkill-profile li, 
+    .Interest-profile li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        margin-bottom: 6px;
+        padding-left: 0; /* ✅ Sát trái luôn */
+        margin-left: 0; /* ✅ Không bị lệch trái */
+        color: #000;
+        flex-wrap: wrap; /* ✅ Cho phép nội dung xuống dòng */
+        word-break: break-word; /* ✅ Tự động ngắt từ nếu quá dài */
+        line-height: 1.4;
+    }
+
+        .contact-profile li i {
+            min-width: 16px;
+            text-align: center;
+            margin-top: 2px;
+            color: #007bff;
+        }
+
+.CV-ApplyJobs p {
+    font-size: 13px;
+    margin-top: 6px;
+    color: #333;
+}
+
+.certificate-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 12px;
+    color: #000;
+    flex-wrap: wrap;
+}
+
+    .certificate-item .year {
+        font-weight: bold;
+        width: 25%;
+        min-width: 60px;
+    }
+
+    .certificate-item .desc {
+        width: 70%;
+        word-break: break-word;
+    }
+
+/*Kế bên*/
+/* Featured Jobs */
+/*nút*/
+.CV-uppdate, .CV-upload {
+    display: flex;
+    justify-content: flex-start !important; /* Đẩy nút về bên phải */
+    width: 100%;
+    padding: 10px 20px; /* Thêm khoảng cách cho đẹp */
+}
+
+.btn-CV-uppdate, .btn-CV-upload {
+    background-color: #6610f2; /* Màu xanh dương */
+    color: white; /* Chữ màu trắng */
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .btn-CV-uppdate:hover, .btn-CV-upload:hover {
+        background-color: #0056b3; /* Đậm hơn khi hover */
+        transform: scale(1.05); /* Hiệu ứng phóng to nhẹ */
+    }
+
+.container-Featured {
+    margin-top: 10px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.featured-jobs {
+    background: linear-gradient(to right, #ffffff, #0c79ee);
+    border-radius: 20px;
+    flex-grow: 1; /* Kéo dài hết chiều cao còn lại */
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    padding-top: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-left: 20px;
+}
+
+    .section-header h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); /* Chia thành 2 cột */
+    gap: 20px; /* Tạo khoảng cách giữa các card */
+    padding: 20px;
+    max-height: 620px; /* 💡 Chiều cao tối đa (tùy chỉnh theo thiết kế) */
+    overflow-y: auto; /* ✅ Tạo thanh cuộn khi nội dung vượt quá */
+    padding-right: 10px;
+}
+
+.featured-card {
+    display: flex;
+    flex-direction: column; /* Xếp nội dung theo chiều dọc */
+    justify-content: space-between; /* Căn đều khoảng cách giữa các phần */
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.featured-header {
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    gap: 10px; /* Tạo khoảng cách giữa ảnh và nội dung */
+}
+
+    .featured-header img {
+        width: 100px; /* Điều chỉnh kích thước ảnh */
+        height: 100px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .featured-header div {
+        flex-direction: column; /* Xếp nội dung theo chiều dọc */
+        justify-content: center; /* Căn giữa nội dung theo chiều dọc */
+    }
+
+.job-details {
+    display: flex;
+    flex-wrap: wrap; /* Cho phép xuống dòng nếu không đủ chỗ */
+    justify-content: space-between; /* Giãn đều các cột */
+    gap: 10px; /* Khoảng cách giữa các cột */
+}
+
+.job-detail {
+    width: calc(50% - 5px); /* Mỗi cột chiếm 50% trừ đi khoảng cách */
+}
+
+.job-detail {
+    display: flex; /* Xếp các phần tử trên 1 dòng */
+    align-items: center; /* Căn giữa icon và nội dung */
+    gap: 8px; /* Khoảng cách giữa icon và chữ */
+    padding-bottom: 10px; /* Tạo khoảng cách dưới */
+}
+
+.job-tags {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Chia thành 3 cột */
+    gap: 8px; /* Khoảng cách giữa các tag */
+    margin-bottom: 15px; /* Tạo khoảng cách giữa job-tags và job-actions */
+    width: 100%; /* Đảm bảo full width */
+}
+
+.tag {
+    background: #f0f0f0;
+    padding: 4px 6px;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+.job-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Chia thành 2 cột bằng nhau */
+    gap: 10px; /* Khoảng cách giữa các nút */
+    text-align: center;
+}
+
+    .job-actions .btn:first-child {
+        background-color: #0073e6; /* Màu xanh */
+        color: white;
+        border: none;
+    }
+
+    .job-actions .btn:not(:first-child) {
+        background-color: white; /* Màu mặc định */
+        color: black;
+        border: 1px solid #ccc;
+    }
+
+    .job-actions .btn:first-child:hover {
+        background-color: #eeff00; /* Màu xanh */
+        color: rgb(0, 0, 0);
+        border: none;
+    }
+
+    .job-actions .btn:not(:first-child):hover {
+        background-color: rgb(30, 255, 0); /* Màu mặc định */
+        color: black;
+        border: 1px solid #ccc;
+    }
+
+.featured-card:hover {
+    animation: pulsing 2s infinite;
+}
+
+@keyframes pulsing {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.featured-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.featured-grid::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.featured-grid::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+    .featured-grid::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }

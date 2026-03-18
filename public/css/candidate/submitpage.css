@@ -1,0 +1,403 @@
+﻿/* ---------------------------------------- */
+/* ⭐ Tổng thể: Trang nộp hồ sơ ứng tuyển */
+.SubmitApplication-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ---------------------------------------- */
+/* ⭐ Tiêu đề */
+.title-page {
+    max-width: 900px;
+    width: 100%;
+    margin-top: 10px;
+    background: linear-gradient(to right, #dbeeff, #ffffff);
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #003b73;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+    .page-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: #007bff;
+        margin: 8px auto 0;
+        border-radius: 2px;
+    }
+
+.page-subtitle {
+    font-size: 16px;
+    color: #555;
+    font-style: italic;
+}
+
+/* ---------------------------------------- */
+/* ⭐ Tabs trạng thái hồ sơ */
+.application-status-tabs {
+    max-width: 900px;
+    width: 100%;
+    background: linear-gradient(to right, #dbeeff, #ffffff);
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.information .step1 {
+    margin-bottom: 24px;
+}
+
+    .information .step1:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Khung đen chứa các thẻ */
+    .information .step1 .nav-item {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 16px;
+        padding: 5px;
+        border: 2px solid #000;
+        border-radius: 12px;
+        background-color: #fff;
+    }
+
+        .information .step1 .nav-item::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .information .step1 .nav-item::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .information .step1 .nav-item::-webkit-scrollbar-thumb {
+            background: #007bff;
+            border-radius: 10px;
+        }
+
+/* ---------------------------------------- */
+/* ⭐ Từng thẻ tin */
+.tab-pane {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 10px 0;
+    flex-wrap: nowrap;
+}
+
+/* ✅ Giới hạn chiều ngang từng thẻ (đã tăng lên) */
+.featured-card,
+.application-card {
+    min-width: 460px; /* ✅ Tăng từ 400px lên */
+    max-width: 460px;
+    width: 100%;
+    flex: 0 0 auto;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s;
+}
+
+/* ---------------------------------------- */
+/* ⭐ Bên trong từng thẻ */
+.featured-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .featured-header img {
+        width: 180px; /* ✅ Tăng chiều ngang ảnh */
+        height: 150px; /* ✅ Giữ nguyên chiều cao */
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .featured-header div {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+.job-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.job-detail {
+    width: calc(50% - 5px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+}
+
+/* ---------------------------------------- */
+/* ⭐ Tags */
+.job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;
+}
+
+/* ---------------------------------------- */
+/* ⭐ Buttons */
+.job-actions {
+    text-align: center;
+}
+
+.job-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+    .job-actions button {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+.btn-view {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.btn-apply {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* =============================== */
+/* ⭐ MODAL CHI TIẾT CÔNG VIỆC UI */
+/* =============================== */
+
+.custom-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeInOverlay 0.2s ease-in-out;
+}
+
+@keyframes fadeInOverlay {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.custom-modal-box {
+    background-color: #fff;
+    padding: 24px 30px;
+    max-width: 420px;
+    width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    position: relative;
+    animation: popupScale 0.25s ease;
+    text-align: center;
+}
+
+@keyframes popupScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 14px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s ease;
+}
+
+    .modal-close:hover {
+        color: #000;
+    }
+
+.modal-content {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+    .modal-content p {
+        margin: 8px 0;
+    }
+
+    .modal-content .btn-primary {
+        margin-top: 16px;
+        background-color: white;
+        border: 1px solid #007bff;
+        color: #007bff;
+        padding: 8px 16px;
+        font-weight: 500;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .modal-content .btn-primary:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+@media (max-width: 576px) {
+    .custom-modal-box {
+        padding: 20px;
+        width: 90%;
+    }
+}
+
+
+.job-detail-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 14px;
+    color: #333;
+}
+
+.job-company {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.job-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+.company-info h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #003b73;
+}
+
+.company-info p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.company-desc {
+    margin-top: 6px;
+    font-style: italic;
+    color: #666;
+}
+
+.job-section {
+    text-align: left;
+}
+
+.job-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #222;
+}
+
+.job-block {
+    margin-bottom: 10px;
+}
+
+    .job-block strong {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+.job-tags-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+.job-tag {
+    background-color: #e7f1ff;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #0056b3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #cce5ff;
+}

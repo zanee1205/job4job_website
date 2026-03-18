@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Cài đặt hệ thống</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .card-elevated {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+      border-radius: 16px;
+      background-color: #fff;
+    }
+    .form-switch .form-check-input {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container py-5">
+    <div class="card-elevated p-4">
+      <h2 class="mb-4 fw-bold text-center text-primary">
+        <i class="bi bi-gear me-2"></i>Cấu hình thuật toán & Quyền truy cập
+      </h2>
+
+      <form action="/admin/setting" method="POST">
+        <div class="mb-4">
+          <h5 class="fw-semibold">Thuật toán đánh giá ứng viên</h5>
+          <div class="form-floating mb-3">
+            <select class="form-select" id="algorithm" name="algorithm">
+              <option value="basic" <%= settings.algorithm === 'basic' ? 'selected' : '' %>>Cơ bản</option>
+              <option value="ml" <%= settings.algorithm === 'ml' ? 'selected' : '' %>>Học máy (Machine Learning)</option>
+              <option value="ai" <%= settings.algorithm === 'ai' ? 'selected' : '' %>>AI nâng cao</option>
+            </select>
+            <label for="algorithm">Chọn thuật toán sử dụng</label>
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="mb-4">
+          <h5 class="fw-semibold">Quyền truy cập hệ thống</h5>
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" id="adminAccess" name="adminAccess" <%= settings.adminAccess ? 'checked' : '' %>>
+            <label class="form-check-label" for="adminAccess">Cho phép quản trị viên truy cập toàn hệ thống</label>
+          </div>
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" id="employerAccess" name="employerAccess" <%= settings.employerAccess ? 'checked' : '' %>>
+            <label class="form-check-label" for="employerAccess">Cho phép nhà tuyển dụng xem tất cả ứng viên</label>
+          </div>
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" id="candidateView" name="candidateView" <%= settings.candidateView ? 'checked' : '' %>>
+            <label class="form-check-label" for="candidateView">Ứng viên có thể xem đánh giá của mình</label>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-success rounded-pill px-4">
+            <i class="bi bi-save me-1"></i> Lưu cài đặt
+          </button>
+        </div>
+      </form>
+
+      <div class="text-center mt-4">
+        <a href="/admin_dashboard" class="btn btn-outline-secondary rounded-pill px-4">
+          <i class="bi bi-arrow-left-circle me-1"></i> Quay lại Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../parts/footer') %>
+</body>
+</html>

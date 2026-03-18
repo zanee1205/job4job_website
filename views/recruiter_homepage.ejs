@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Trang nhà tuyển dụng</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/recruiter_style.css" />
+</head>
+<body>
+  <%- include('./parts/header') %>
+
+  <div class="container my-5">
+    <!-- Tiêu đề -->
+    <h2 class="fw-bold text-center mb-4" style="color: #6f42c1;">👨‍💼 Quản lý tuyển dụng</h2>
+
+    <!-- Thống kê -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <a href="/recruiter/dashboard" class="text-decoration-none">
+          <div class="card text-dark h-100 shadow-sm border-0 rounded-4" style="background-color: #d6bbfb;">
+            <div class="card-body">
+              <h6 class="card-title text-muted">Tổng số tin tuyển dụng</h6>
+              <h2 class="fw-bold" id="jobCount"></h2>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6">
+        <a href="/recruiter/applicants" class="text-decoration-none">
+          <div class="card text-dark h-100 shadow-sm border-0 rounded-4" style="background-color: #e2ccfb;">
+            <div class="card-body">
+              <h6 class="card-title text-muted">Số lượng ứng viên</h6>
+              <h2 class="fw-bold" id="userCount"></h2>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Nút đăng tin -->
+    <div class="d-flex justify-content-end mb-4">
+      <a href="/recruiter/new-job" class="btn btn-primary btn-lg shadow-sm rounded-pill">
+        <i class="bi bi-plus-circle me-2"></i> Đăng tin mới
+      </a>
+    </div>
+
+    
+    
+
+    
+      
+    
+      
+      
+  </div>
+
+  <%- include('./parts/footer') %>
+</body>
+
+<script>
+  async function fetchJobsAndCount() {
+    try {
+      const response = await fetch('/getJobByUserID');
+      const jobs = await response.json();
+
+      // Đếm số lượng job
+      const jobCount = jobs.length;
+
+      const jobCountElement = document.getElementById('jobCount');
+      if (jobCountElement) {
+        jobCountElement.textContent = jobCount;
+      }
+    } catch (error) {
+        console.error('Lỗi khi lấy danh sách job:', error);
+    }
+  }
+
+  async function fetchUsersAndCount() {
+    try {
+      const response = await fetch('/api/applications/employer');
+      const jobs = await response.json();
+
+      let userCount = 0;
+
+      jobs.forEach(job => {
+        userCount += job.Applications.length;
+      });
+
+      const userCountElement = document.getElementById('userCount');
+      if (userCountElement) {
+        userCountElement.textContent = userCount;
+      }
+
+    } catch (error) {
+      console.error('Lỗi khi lấy danh sách user:', error);
+    }
+  }
+
+  
+
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    fetchJobsAndCount();
+    fetchUsersAndCount();
+  });
+</script>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>CV của bạn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f5f7fa;
+    }
+    
+    .cv-container {
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    
+    .sidebar {
+      background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+      color: white;
+    }
+    
+    .avatar {
+      border: 4px solid white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .section-title {
+      position: relative;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: #3a7bd5;
+    }
+    
+    .sidebar .section-title:after {
+      background: white;
+    }
+    
+    .skill-bar {
+      height: 6px;
+      background-color: rgba(255,255,255,0.2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    
+    .skill-level {
+      height: 100%;
+      background-color: white;
+      border-radius: 3px;
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 25px;
+    }
+    
+    .timeline-item:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #3a7bd5;
+    }
+    
+    .timeline-item:after {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 20px;
+      width: 1px;
+      height: calc(100% - 20px);
+      background: #e0e0e0;
+    }
+    
+    .tag {
+      display: inline-block;
+      background-color: #e0e8f5;
+      color: #3a7bd5;
+      padding: 3px 10px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      margin-right: 5px;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 py-10">
+  <div class="container mx-auto max-w-6xl px-4">
+    <div class="cv-container bg-white rounded-lg flex flex-col md:flex-row">
+      <!-- Sidebar -->
+      <div class="sidebar w-full md:w-1/3 p-8">
+        <div class="text-center mb-8">
+          <img id="cv-avatar" src="" alt="Avatar" class="avatar w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+          <h1 id="cv-fullname" class="text-2xl font-bold"></h1>
+          <p id="cv-title" class="text-sm opacity-80"></p>
+        </div>
+        
+        <div class="mb-8">
+          <h2 class="section-title text-lg font-semibold">Thông tin liên hệ</h2>
+          <ul class="space-y-3">
+            <li class="flex items-center">
+              <i class="fas fa-phone-alt mr-3 w-5 text-center"></i>
+              <span id="cv-phone"></span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-3 w-5 text-center"></i>
+              <span id="cv-email"></span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-map-marker-alt mr-3 w-5 text-center"></i>
+              <span id="cv-address"></span>
+            </li>
+            <li class="flex items-center">
+              <i class="fab fa-github mr-3 w-5 text-center"></i>
+              <a id="cv-github" href="#" target="_blank" class="hover:underline"></a>
+            </li>
+            <li class="flex items-center">
+              <i class="fab fa-linkedin mr-3 w-5 text-center"></i>
+              <a id="cv-linkedin" href="#" target="_blank" class="hover:underline"></a>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="mb-8">
+          <h2 class="section-title text-lg font-semibold">Kỹ năng</h2>
+          <div id="cv-skills"></div>
+        </div>
+        
+        <div class="mb-8">
+          <h2 class="section-title text-lg font-semibold">Ngoại ngữ</h2>
+          <div id="cv-languages"></div>
+        </div>
+      </div>
+      
+      <!-- Main Content -->
+      <div class="w-full md:w-2/3 p-8">
+        <div class="mb-8">
+          <h2 class="section-title text-xl font-bold text-gray-800">Giới thiệu</h2>
+          <p id="cv-summary" class="text-gray-600 leading-relaxed"></p>
+        </div>
+        
+        <div class="mb-8">
+          <h2 class="section-title text-xl font-bold text-gray-800">Kinh nghiệm làm việc</h2>
+          <div id="cv-experience"></div>
+        </div>
+        
+        <div class="mb-8">
+          <h2 class="section-title text-xl font-bold text-gray-800">Học vấn</h2>
+          <div id="cv-education"></div>
+        </div>
+        
+        <div class="mb-8">
+          <h2 class="section-title text-xl font-bold text-gray-800">Dự án</h2>
+          <div id="cv-projects"></div>
+        </div>
+        
+        <div>
+          <h2 class="section-title text-xl font-bold text-gray-800">Chứng chỉ & Giải thưởng</h2>
+          <div id="cv-certificates"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-8 text-center">
+      <button id="print-btn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full transition duration-300">
+        <i class="fas fa-print mr-2"></i> In CV
+      </button>
+      <button id="download-btn" class="ml-4 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-full transition duration-300">
+        <i class="fas fa-download mr-2"></i> Tải xuống
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Bind data to the template
+    document.addEventListener('DOMContentLoaded', function() {
+      // Basic info
+      document.getElementById('cv-avatar').src = cvData.avatar;
+      document.getElementById('cv-fullname').textContent = cvData.fullname;
+      document.getElementById('cv-title').textContent = cvData.title;
+      document.getElementById('cv-phone').textContent = cvData.phone;
+      document.getElementById('cv-email').textContent = cvData.email;
+      document.getElementById('cv-address').textContent = cvData.address;
+      document.getElementById('cv-github').textContent = cvData.github;
+      document.getElementById('cv-github').href = 'https://' + cvData.github;
+      document.getElementById('cv-linkedin').textContent = cvData.linkedin;
+      document.getElementById('cv-linkedin').href = 'https://' + cvData.linkedin;
+      document.getElementById('cv-summary').innerHTML = cvData.summary;
+
+      // Bind skills
+      const skillsContainer = document.getElementById('cv-skills');
+      cvData.skills.forEach(skill => {
+        const skillHTML = `
+          <div class="mb-3">
+            <div class="flex justify-between mb-1">
+              <span>${skill.name}</span>
+              <span>${skill.level}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: ${skill.level}%"></div>
+            </div>
+          </div>
+        `;
+        skillsContainer.insertAdjacentHTML('beforeend', skillHTML);
+      });
+
+      // Bind languages
+      const languagesContainer = document.getElementById('cv-languages');
+      cvData.languages.forEach(lang => {
+        const langHTML = `
+          <div class="mb-3">
+            <div class="flex justify-between mb-1">
+              <span>${lang.name}</span>
+              <span>${lang.cert}</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-level" style="width: ${lang.level}%"></div>
+            </div>
+          </div>
+        `;
+        languagesContainer.insertAdjacentHTML('beforeend', langHTML);
+      });
+
+      // Bind experience
+      const experienceContainer = document.getElementById('cv-experience');
+      cvData.experience.forEach(exp => {
+        const expHTML = `
+          <div class="timeline-item">
+            <h3 class="font-bold text-gray-800">${exp.position}</h3>
+            <div class="flex justify-between text-sm text-gray-500 mb-2">
+              <span>${exp.company}</span>
+              <span>${exp.period}</span>
+            </div>
+            <p class="text-gray-600">${exp.description}</p>
+          </div>
+        `;
+        experienceContainer.insertAdjacentHTML('beforeend', expHTML);
+      });
+
+      // Bind education
+      const educationContainer = document.getElementById('cv-education');
+      cvData.education.forEach(edu => {
+        const eduHTML = `
+          <div class="timeline-item">
+            <h3 class="font-bold text-gray-800">${edu.school}</h3>
+            <div class="flex justify-between text-sm text-gray-500 mb-2">
+              <span>${edu.degree}</span>
+              <span>${edu.period}</span>
+            </div>
+            <p class="text-gray-600">${edu.description}</p>
+          </div>
+        `;
+        educationContainer.insertAdjacentHTML('beforeend', eduHTML);
+      });
+
+      // Bind projects
+      const projectsContainer = document.getElementById('cv-projects');
+      cvData.projects.forEach(project => {
+        const tagsHTML = project.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+        const projectHTML = `
+          <div class="mb-6">
+            <h3 class="font-bold text-gray-800">${project.name}</h3>
+            <div class="flex flex-wrap mb-2">
+              ${tagsHTML}
+            </div>
+            <p class="text-gray-600">${project.description}</p>
+          </div>
+        `;
+        projectsContainer.insertAdjacentHTML('beforeend', projectHTML);
+      });
+
+      // Bind certificates
+      const certificatesContainer = document.getElementById('cv-certificates');
+      cvData.certificates.forEach(cert => {
+        const certHTML = `
+          <div class="mb-3">
+            <h3 class="font-bold text-gray-800">${cert.name}</h3>
+            <p class="text-gray-600">${cert.issuer}</p>
+          </div>
+        `;
+        certificatesContainer.insertAdjacentHTML('beforeend', certHTML);
+      });
+
+      // Button actions
+      document.getElementById('print-btn').addEventListener('click', function() {
+        window.print();
+      });
+
+      document.getElementById('download-btn').addEventListener('click', function() {
+        alert('Tính năng tải xuống sẽ được thêm sau!');
+      });
+    });
+  </script>
+</body>
+</html>

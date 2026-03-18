@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Cách viết CV chuyên nghiệp</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/recruiter_style.css" />
+</head>
+<body>
+  <%- include('../parts/header') %>
+  <!DOCTYPE html>
+  <html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cách viết CV chuyên nghiệp - Job4Job</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+      .cv-tip-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      
+      .template-preview {
+        transition: all 0.3s ease;
+      }
+      
+      .template-preview:hover {
+        transform: scale(1.03);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+      }
+      
+      .section-highlight {
+        position: relative;
+      }
+      
+      .section-highlight::before {
+        content: "";
+        position: absolute;
+        left: -8px;
+        top: 0;
+        height: 100%;
+        width: 4px;
+        background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        border-radius: 2px;
+      }
+      
+      .tab-content {
+        display: none;
+      }
+      
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 font-sans">
+  
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+      <!-- Hero Section -->
+      <section class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl p-8 mb-12 text-white">
+        <div class="flex flex-col md:flex-row items-center">
+          <div class="md:w-1/2 mb-8 md:mb-0">
+            <h1 class="text-4xl font-bold mb-4">Bí quyết viết CV chuyên nghiệp</h1>
+            <p class="text-lg mb-6">Hướng dẫn từng bước tạo CV ấn tượng giúp bạn nổi bật giữa hàng trăm ứng viên và nhận được lời mời phỏng vấn.</p>
+            <div class="flex space-x-4">
+              <button class="px-6 py-3 bg-white text-blue-600 rounded-lg hover:bg-gray-100 flex items-center font-medium">
+                <i class="bi bi-download mr-2"></i> Tải mẫu CV
+              </button>
+              <button class="px-6 py-3 border border-white text-white rounded-lg hover:bg-white hover:bg-opacity-10 flex items-center">
+                <i class="bi bi-play-circle mr-2"></i> Xem hướng dẫn
+              </button>
+            </div>
+          </div>
+          <div class="md:w-1/2 flex justify-center">
+            <img src="https://images.unsplash.com/photo-1542626991-cbc4e32524cc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                 alt="CV chuyên nghiệp" 
+                 class="rounded-lg shadow-xl w-full max-w-md">
+          </div>
+        </div>
+      </section>
+  
+      <!-- CV Structure Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Cấu trúc CV chuẩn</h2>
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Section 1 -->
+            <div class="p-4 bg-blue-50 rounded-lg section-highlight">
+              <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                <i class="bi bi-person-badge text-blue-600 text-xl"></i>
+              </div>
+              <h3 class="font-bold text-lg text-gray-800 mb-2">Thông tin cá nhân</h3>
+              <ul class="text-gray-600 space-y-2 text-sm">
+                <li class="flex items-start">
+                  <i class="bi bi-check-circle-fill text-blue-500 mr-2 mt-1"></i>
+                  Họ tên đầy đủ
+                </li>
+                <li class="flex items-start">
+                  <i class="bi bi-check-circle-fill text-blue-500 mr-2 mt-1"></i>
+                  Thông tin liên hệ
+                </li>
+                <li class="flex items-start">
+                  <i class="bi bi-check-circle-fill text-blue-500 mr-2 mt-1"></i>
+                  Ảnh chuyên nghiệp
+                </li>
+              </ul>
+            </div>
+            
+            <!-- Section 2 -->
+            <div class="p-4 bg-purple-50 rounded-lg section-highlight">
+              <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                <i class="bi bi-briefcase text-purple-600 text-xl"></i>
+              </div>
+              <h3 class="font-bold text-lg text-gray-800 mb-2">Kinh nghiệm làm việc</h3>
+              <ul class="text-gray-600 space-y-2 text-sm">
+                <li class="flex items-start">
+                  <i class="bi bi-check-circle-fill text-purple-500 mr-2 mt-1"></i>
+                  Liệt kê theo thứ tự thời gian
+                </li>
+                <li class="flex items-start">
+                  <i class="bi bi-check-circle-fill text-purple-500 mr-2 mt-1"></i>
+                  Điểm nhấn thành tích
+                </li>
+                <li class="flex items-start">
+                  <i class="bi bi-check-circle-fill text-purple-500 mr-2 mt-1"></i>
+                  Sử dụng số liệu cụ thể
+                </li>
+              </ul>
+            </div>
+            
+            <!-- Section 3 -->
+            <div class="p-4 bg-green-50 rounded-lg section-highlight">
+              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                <i class="bi bi-mortarboard text-green-600 text-xl"></i>
+              </div>
+              <h3 class="font-bold text-lg text-gray-800 mb-2">Học vấn & Kỹ năng</h3>
+              <ul class="text-gray-600 space-y-2 text-sm">
+                <li class="flex items-start">
+                  <i class="bi bi-check-circle-fill text-green-500 mr-2 mt-1"></i>
+                  Trình độ học vấn
+                </li>
+                <li class="flex items-start">
+                  <i class="bi bi-check-circle-fill text-green-500 mr-2 mt-1"></i>
+                  Kỹ năng chuyên môn
+                </li>
+                <li class="flex items-start">
+                  <i class="bi bi-check-circle-fill text-green-500 mr-2 mt-1"></i>
+                  Chứng chỉ liên quan
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- CV Writing Tips -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Bí quyết viết CV hiệu quả</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Tip 1 -->
+          <div class="bg-white rounded-xl shadow-sm p-6 cv-tip-card transition-all duration-300">
+            <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-4">
+              <i class="bi bi-eye-fill text-yellow-600 text-xl"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-800 mb-2">Thiết kế ấn tượng</h3>
+            <p class="text-gray-600 mb-4">CV cần có bố cục rõ ràng, font chữ chuyên nghiệp và màu sắc phù hợp với ngành nghề. Tránh thiết kế quá màu mè.</p>
+            <a href="#" class="text-yellow-600 font-medium flex items-center">
+              Xem ví dụ <i class="bi bi-arrow-right ml-2"></i>
+            </a>
+          </div>
+          
+          <!-- Tip 2 -->
+          <div class="bg-white rounded-xl shadow-sm p-6 cv-tip-card transition-all duration-300">
+            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+              <i class="bi bi-search text-blue-600 text-xl"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-800 mb-2">Tối ưu từ khóa</h3>
+            <p class="text-gray-600 mb-4">Phân tích JD để đưa từ khóa phù hợp vào CV, giúp vượt qua hệ thống ATS và thu hút nhà tuyển dụng.</p>
+            <a href="#" class="text-blue-600 font-medium flex items-center">
+              Hướng dẫn chi tiết <i class="bi bi-arrow-right ml-2"></i>
+            </a>
+          </div>
+          
+          <!-- Tip 3 -->
+          <div class="bg-white rounded-xl shadow-sm p-6 cv-tip-card transition-all duration-300">
+            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
+              <i class="bi bi-bar-chart text-red-600 text-xl"></i>
+            </div>
+            <h3 class="font-bold text-lg text-gray-800 mb-2">Định lượng thành tích</h3>
+            <p class="text-gray-600 mb-4">Thay vì mô tả chung chung, hãy sử dụng số liệu cụ thể để chứng minh hiệu quả công việc bạn đã đạt được.</p>
+            <a href="#" class="text-red-600 font-medium flex items-center">
+              Ví dụ minh họa <i class="bi bi-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+  
+      <!-- CV Templates -->
+      <section class="mb-12">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-bold text-gray-800">Mẫu CV chuyên nghiệp</h2>
+          <a href="#" class="text-blue-600 font-medium flex items-center">
+            Xem tất cả <i class="bi bi-chevron-right ml-1"></i>
+          </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Template 1 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden template-preview">
+            <img src="https://images.unsplash.com/photo-1586287011575-a23134f797f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                 alt="Mẫu CV hiện đại" 
+                 class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="font-bold text-gray-800 mb-2">Mẫu CV hiện đại</h3>
+              <p class="text-sm text-gray-600 mb-4">Thiết kế tối giản, phù hợp với các ngành sáng tạo và công nghệ.</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">Dành cho: Designer, Developer</span>
+                <button class="text-blue-600 text-sm font-medium">Tải xuống</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Template 2 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden template-preview">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                 alt="Mẫu CV cổ điển" 
+                 class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="font-bold text-gray-800 mb-2">Mẫu CV cổ điển</h3>
+              <p class="text-sm text-gray-600 mb-4">Phong cách truyền thống, phù hợp với ngành tài chính, luật, y tế.</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">Dành cho: Kế toán, Luật sư</span>
+                <button class="text-blue-600 text-sm font-medium">Tải xuống</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Template 3 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden template-preview">
+            <img src="https://tenten.vn/tin-tuc/wp-content/uploads/2022/03/thiet-ke-CV-ho-so-xin-viec-4.jpg" 
+                 alt="Mẫu CV sáng tạo" 
+                 class="w-full h-48 object-cover">
+            <div class="p-4">
+              <h3 class="font-bold text-gray-800 mb-2">Mẫu CV sáng tạo</h3>
+              <p class="text-sm text-gray-600 mb-4">Thiết kế phá cách, thể hiện cá tính cho ngành marketing, nghệ thuật.</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">Dành cho: Marketer, Content Creator</span>
+                <button class="text-blue-600 text-sm font-medium">Tải xuống</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- Common Mistakes -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Lỗi thường gặp khi viết CV</h2>
+        
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+          <!-- Tabs -->
+          <div class="flex border-b">
+            <button class="tab-btn px-6 py-4 font-medium text-gray-700 border-b-2 border-transparent hover:text-blue-600 hover:border-blue-300 active" data-tab="content">
+              Lỗi nội dung
+            </button>
+            <button class="tab-btn px-6 py-4 font-medium text-gray-700 border-b-2 border-transparent hover:text-blue-600 hover:border-blue-300" data-tab="design">
+              Lỗi thiết kế
+            </button>
+            <button class="tab-btn px-6 py-4 font-medium text-gray-700 border-b-2 border-transparent hover:text-blue-600 hover:border-blue-300" data-tab="format">
+              Lỗi định dạng
+            </button>
+          </div>
+          
+          <!-- Tab Contents -->
+          <div class="p-6">
+            <!-- Content Mistakes -->
+            <div id="content" class="tab-content active">
+              <div class="space-y-4">
+                <div class="p-4 bg-red-50 rounded-lg">
+                  <h3 class="font-bold text-gray-800 mb-2">1. CV quá dài hoặc quá ngắn</h3>
+                  <p class="text-gray-600 mb-2"><span class="font-medium text-red-600">Giải pháp:</span> CV nên dài 1-2 trang là phù hợp. Tập trung vào thông tin liên quan đến vị trí ứng tuyển.</p>
+                </div>
+                
+                <div class="p-4 bg-red-50 rounded-lg">
+                  <h3 class="font-bold text-gray-800 mb-2">2. Mô tả công việc chung chung</h3>
+                  <p class="text-gray-600 mb-2"><span class="font-medium text-red-600">Giải pháp:</span> Sử dụng động từ hành động và số liệu cụ thể để minh họa thành tích.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Design Mistakes -->
+            <div id="design" class="tab-content">
+              <div class="space-y-4">
+                <div class="p-4 bg-red-50 rounded-lg">
+                  <h3 class="font-bold text-gray-800 mb-2">1. Thiết kế quá rườm rà</h3>
+                  <p class="text-gray-600 mb-2"><span class="font-medium text-red-600">Giải pháp:</span> Ưu tiên thiết kế đơn giản, dễ đọc. Chỉ sử dụng 1-2 màu chủ đạo và font chữ chuyên nghiệp.</p>
+                </div>
+                
+                <div class="p-4 bg-red-50 rounded-lg">
+                  <h3 class="font-bold text-gray-800 mb-2">2. Ảnh không chuyên nghiệp</h3>
+                  <p class="text-gray-600 mb-2"><span class="font-medium text-red-600">Giải pháp:</span> Sử dụng ảnh chân dung với trang phục công sở, nền trơn màu. Tránh ảnh selfie hoặc ảnh đời thường.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Format Mistakes -->
+            <div id="format" class="tab-content">
+              <div class="space-y-4">
+                <div class="p-4 bg-red-50 rounded-lg">
+                  <h3 class="font-bold text-gray-800 mb-2">1. Định dạng file không phù hợp</h3>
+                  <p class="text-gray-600 mb-2"><span class="font-medium text-red-600">Giải pháp:</span> Nên lưu CV dưới dạng PDF để đảm bảo hiển thị đúng trên mọi thiết bị. Tránh dùng file Word khi gửi online.</p>
+                </div>
+                
+                <div class="p-4 bg-red-50 rounded-lg">
+                  <h3 class="font-bold text-gray-800 mb-2">2. Tên file không rõ ràng</h3>
+                  <p class="text-gray-600 mb-2"><span class="font-medium text-red-600">Giải pháp:</span> Đặt tên file theo cấu trúc: HọTên_ViTri_CV.pdf (Ví dụ: NguyenVanA_MarketingManager_CV.pdf)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- CV Builder CTA -->
+      <section class="mb-12">
+        <div class="bg-gradient-to-r from-green-600 to-teal-500 rounded-xl p-8 text-white">
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-2/3 mb-6 md:mb-0">
+              <h2 class="text-2xl font-bold mb-4">Tạo CV chuyên nghiệp trong 5 phút</h2>
+              <p class="mb-6">Sử dụng công cụ tạo CV thông minh của chúng tôi với hàng trăm mẫu thiết kế chuyên nghiệp, dễ dàng chỉnh sửa và xuất file PDF chất lượng cao.</p>
+              <a href="/create-cv" class="px-6 py-3 bg-white text-green-600 rounded-lg hover:bg-gray-100 font-medium flex items-center">
+                <i class="bi bi-magic mr-2"></i> Tạo CV ngay
+              </a>
+            </div>
+            <div class="md:w-1/3 flex justify-center">
+              <div class="w-40 h-40 bg-white bg-opacity-20 rounded-full flex items-center justify-center overflow-hidden">
+                <img src="/images/CV-AI.png" alt="AI Interview" class="w-24 h-24 object-contain" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+  
+      <!-- Success Stories -->
+      <section>
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Câu chuyện thành công</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Story 1 -->
+          <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center mb-4">
+              <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Lan Anh" class="w-12 h-12 rounded-full object-cover mr-4">
+              <div>
+                <h3 class="font-bold text-gray-800">Lan Anh</h3>
+                <p class="text-sm text-gray-500">Chuyên viên Marketing tại TechV</p>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-4">"Nhờ áp dụng các tips viết CV từ trang này, mình đã nhận được phản hồi từ 5/7 công ty ứng tuyển chỉ sau 1 tuần. CV mới giúp mình nổi bật hơn hẳn!"</p>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="bi bi-star-fill text-yellow-400 mr-1"></i>
+              <i class="bi bi-star-fill text-yellow-400 mr-1"></i>
+              <i class="bi bi-star-fill text-yellow-400 mr-1"></i>
+              <i class="bi bi-star-fill text-yellow-400 mr-1"></i>
+              <i class="bi bi-star-fill text-yellow-400 mr-2"></i>
+              5.0
+            </div>
+          </div>
+          
+          <!-- Story 2 -->
+          <div class="bg-white rounded-xl shadow-sm p-6">
+            <div class="flex items-center mb-4">
+              <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Minh Tuấn" class="w-12 h-12 rounded-full object-cover mr-4">
+              <div>
+                <h3 class="font-bold text-gray-800">Minh Tuấn</h3>
+                <p class="text-sm text-gray-500">Kỹ sư phần mềm tại FSoft</p>
+              </div>
+            </div>
+            <p class="text-gray-600 mb-4">"Mình đã thử rất nhiều cách nhưng không hiệu quả. Sau khi sử dụng mẫu CV từ Job4Job và điều chỉnh theo hướng dẫn, tỉ lệ nhận phỏng vấn tăng gấp 3 lần."</p>
+            <div class="flex items-center text-sm text-gray-500">
+              <i class="bi bi-star-fill text-yellow-400 mr-1"></i>
+              <i class="bi bi-star-fill text-yellow-400 mr-1"></i>
+              <i class="bi bi-star-fill text-yellow-400 mr-1"></i>
+              <i class="bi bi-star-fill text-yellow-400 mr-1"></i>
+              <i class="bi bi-star-half text-yellow-400 mr-2"></i>
+              4.5
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  
+    <script>
+      // Tab functionality
+      document.addEventListener('DOMContentLoaded', function() {
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        
+        tabButtons.forEach(button => {
+          button.addEventListener('click', function() {
+            // Remove active class from all buttons and contents
+            tabButtons.forEach(btn => {
+              btn.classList.remove('active');
+              const tabId = btn.getAttribute('data-tab');
+              document.getElementById(tabId).classList.remove('active');
+            });
+            
+            // Add active class to clicked button and corresponding content
+            this.classList.add('active');
+            const tabId = this.getAttribute('data-tab');
+            document.getElementById(tabId).classList.add('active');
+          });
+        });
+      });
+    </script>
+  </body>
+  </html>
+  <%- include('../parts/footer') %>
+</body>
+</html>

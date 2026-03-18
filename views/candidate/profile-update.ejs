@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập Nhật Hồ Sơ</title>
+    <link rel="stylesheet" href="../css/candidate/UpdateCandidate.css" />
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/images/logomini.png" type="image/png">
+</head>
+<body>
+    <%- include('../parts/header') %>
+    <h2 style="text-align:center; margin-bottom: 20px;">Cập Nhật Hồ Sơ Ứng Viên</h2>
+
+    <form id="profileForm" enctype="multipart/form-data" class="profile-update-form">
+        
+        <input type="hidden" class="UserID" name="UserID" value= <%= user.id %>>
+        <div>
+            <label>Họ và Tên:</label>
+            <input type="text" name="UserName" required />
+        </div>
+
+        <div>
+            <label>Chức danh:</label>
+            <input type="text" name="UserPosition" />
+        </div>
+
+        <div>
+            <label>Email:</label>
+            <input type="email" name="UserEmail" required />
+        </div>
+
+        <div>
+            <label>Số điện thoại:</label>
+            <input type="text" name="UserPhone" />
+        </div>
+
+        <div>
+            <label>Địa chỉ:</label>
+            <input type="text" name="UserAddress" />
+        </div>
+
+        <div>
+            <label>Ngày sinh:</label>
+            <input type="date" name="UserBirthDate" />
+        </div>
+
+        <div>
+            <label>Facebook:</label>
+            <input type="text" name="UserFacebook" />
+        </div>
+
+        <div>
+            <label>Ảnh đại diện hiện tại:</label>
+            <div style="margin: 10px 0;">
+                <img id="avatarPreview" src="../images/avatars/default.png" style="max-height:100px;" />
+            </div>
+            <input type="file" name="UserAvatar" id="UserAvatarInput" />
+        </div>
+
+        <div>
+            <label>Mục tiêu nghề nghiệp:</label>
+            <textarea name="CareerObjective"></textarea>
+        </div>
+
+        <div>
+            <label>Năm học:</label>
+            <input type="text" name="EducationYear" />
+            <label>Trường học / Học vấn:</label>
+            <textarea name="Education"></textarea>
+        </div>
+
+        <div>
+            <label>Năm làm việc:</label>
+            <input type="text" name="ExperienceYear" />
+            <label>Kinh nghiệm:</label>
+            <textarea name="Experience"></textarea>
+        </div>
+
+        <div>
+            <label>Mức lương mong muốn:</label>
+            <select name="DesiredSalary">
+                <option value="">Chọn mức lương</option>
+                <option value="1000000 vnd">1000000 vnd</option>
+                <option value="2000000 vnd">2000000 vnd</option>
+                <option value="3000000 vnd">3000000 vnd</option>
+                <option value="4000000 vnd">4000000 vnd</option>
+                <option value="5000000 vnd">5000000 vnd</option>
+                <option value="6000000 vnd">6000000 vnd</option>
+                <option value="7000000 vnd">7000000 vnd</option>
+                <option value="8000000 vnd">8000000 vnd</option>
+                <option value="9000000 vnd">9000000 vnd</option>
+                <option value="10000000 vnd">10000000 vnd</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Công việc muốn ứng tuyển:</label>
+            <input type="text" name="UserDesiredJob" />
+        </div>
+
+        <div>
+            <label>Năm chứng chỉ:</label>
+            <input type="text" name="CertificateYear" />
+        </div>
+
+        <div>
+            <label>Tên chứng chỉ:</label>
+            <input type="text" name="CertificateName" />
+        </div>
+
+        <div>
+            <label>Năm giải thưởng:</label>
+            <input type="text" name="PrizeYear" />
+        </div>
+
+        <div>
+            <label>Mô tả giải thưởng:</label>
+            <textarea name="PrizeDesc"></textarea>
+        </div>
+
+        <div>
+            <label>Ngôn ngữ:</label>
+            <input type="text" name="Language" />
+        </div>
+
+        <div>
+            <label>Kỹ năng mềm:</label>
+            <input type="text" name="SoftSkill" />
+        </div>
+
+        <div>
+            <label>Sở thích:</label>
+            <input type="text" name="Interest" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Lưu</button>
+    </form>
+    <%- include('../parts/footer') %>
+
+    <script>
+        // Load dữ liệu khi mở trang
+        window.addEventListener('DOMContentLoaded', async () => {
+            const res = await fetch('/getProfileByUserId');
+            const data = await res.json();
+            const form = document.getElementById('profileForm');
+            if (data.ID) {
+                const idInput = document.createElement('input');
+                idInput.type = 'hidden';
+                idInput.name = 'ID';
+                idInput.classList.add('ID');
+                form.appendChild(idInput);
+            }
+            
+            for (let key in data) {
+                const input = form.elements[key];
+                if (input) {
+                    if (input.type === 'file'){
+                        document.getElementById('avatarPreview').src = data[key];
+                        continue;
+                    };
+
+                    if (key === 'UserBirthDate' && data[key]) {
+                        // Chuyển đổi định dạng ngày
+                        input.value = new Date(data[key]).toISOString().substring(0, 10);
+                    } else if (input.tagName === 'TEXTAREA' || input.tagName === 'SELECT') {
+                        input.value = data[key];
+                    } else {
+                        input.value = data[key];
+                    }
+                }
+            }
+
+            if (data.UserAvatarUrl) {
+                document.getElementById('avatarPreview').src = data.UserAvatarUrl;
+            }
+        });
+
+        // Cập nhật ảnh xem trước
+        document.getElementById('UserAvatarInput').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('avatarPreview').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Gửi dữ liệu khi submit
+        document.getElementById('profileForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const isExisting = document.querySelector('.ID');
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            const plainObject = {};
+            formData.forEach((value, key) => {
+                plainObject[key] = value;
+            });
+            if(isExisting) {
+                const response = await fetch(`/api/candidate-profiles/${isExisting.value}`, {
+                    method: 'PUT',
+                    body: formData
+                });
+                const result = await response.json();
+                alert(result.message || 'Cập nhật thành công!');
+            }
+            else{
+                const response = await fetch('/api/candidate-profiles', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                alert(result.message || 'Thêm mới thành công!');
+            }
+        });
+    </script>
+</body>
+</html>

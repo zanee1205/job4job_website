@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Kỹ năng làm việc online</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/recruiter_style.css" />
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỹ Năng Làm Việc Online Hiệu Quả</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            z-index: 1000;
+        }
+        .tooltip {
+            position: relative;
+        }
+        .tooltip-text {
+            visibility: hidden;
+            width: 120px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Reading progress bar -->
+    <div id="progress" class="reading-progress"></div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-2">
+            <a href="#" class="block py-2 hover:text-blue-500">Trang chủ</a>
+            <a href="#" class="block py-2 hover:text-blue-500">Bài viết</a>
+            <a href="#" class="block py-2 hover:text-blue-500">Khóa học</a>
+            <a href="#" class="block py-2 hover:text-blue-500">Công cụ</a>
+            <a href="#" class="block py-2 hover:text-blue-500">Liên hệ</a>
+        </div>
+    </div>
+
+    <!-- Hero section -->
+    <section class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Kỹ Năng Làm Việc Online Hiệu Quả</h1>
+                <p class="text-xl mb-8">Khám phá bí quyết làm việc từ xa, quản lý thời gian và tối ưu năng suất trong thời đại số.</p>
+                <div class="flex space-x-4">
+                    <button class="bg-white text-blue-600 px-6 py-3 rounded-full font-semibold hover:bg-blue-50 transition">Bắt đầu ngay</button>
+                    <button class="border border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition">
+                        <i class="fas fa-play mr-2"></i> Xem video
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                     alt="Làm việc online" 
+                     class="rounded-lg shadow-xl floating w-full max-w-md">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Featured articles -->
+        <section class="mb-16">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">Bài viết nổi bật</h2>
+                <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Xem tất cả <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden article-card transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Quản lý thời gian" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Mới</span>
+                            <span class="mx-2">•</span>
+                            <span>15 phút đọc</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">10 Cách Quản Lý Thời Gian Khi Làm Việc Từ Xa</h3>
+                        <p class="text-gray-600 mb-4">Khám phá các phương pháp quản lý thời gian hiệu quả giúp bạn làm việc online năng suất hơn bao giờ hết.</p>
+                        <a href="#" class="text-blue-600 font-medium hover:text-blue-800 inline-flex items-center">
+                            Đọc tiếp <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Article 2 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden article-card transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" 
+                         alt="Công cụ làm việc online" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <span>8 phút đọc</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Top 15 Công Cụ Thiết Yếu Cho Người Làm Việc Online</h3>
+                        <p class="text-gray-600 mb-4">Từ quản lý dự án đến giao tiếp nhóm, đây là những công cụ không thể thiếu cho bất kỳ ai làm việc từ xa.</p>
+                        <a href="#" class="text-blue-600 font-medium hover:text-blue-800 inline-flex items-center">
+                            Đọc tiếp <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Article 3 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden article-card transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" 
+                         alt="Làm việc nhóm online" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-2">
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Phổ biến</span>
+                            <span class="mx-2">•</span>
+                            <span>12 phút đọc</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Bí Quyết Làm Việc Nhóm Online Hiệu Quả</h3>
+                        <p class="text-gray-600 mb-4">Làm thế nào để duy trì sự gắn kết và hiệu quả khi cả nhóm làm việc từ xa? Tìm hiểu ngay!</p>
+                        <a href="#" class="text-blue-600 font-medium hover:text-blue-800 inline-flex items-center">
+                            Đọc tiếp <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">6 Kỹ Năng Làm Việc Online Cần Thiết</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Skill 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-clock text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Quản lý thời gian</h3>
+                    <p class="text-gray-600">Học cách phân chia công việc, sử dụng kỹ thuật Pomodoro và tránh trì hoãn khi làm việc tại nhà.</p>
+                </div>
+                
+                <!-- Skill 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-tools text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Lựa chọn công cụ</h3>
+                    <p class="text-gray-600">Biết cách chọn lọc và sử dụng hiệu quả các công cụ làm việc online phù hợp với nhu cầu cá nhân.</p>
+                </div>
+                
+                <!-- Skill 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-comments text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Giao tiếp online</h3>
+                    <p class="text-gray-600">Nâng cao kỹ năng viết email, chat và họp trực tuyến để truyền đạt thông tin rõ ràng, chuyên nghiệp.</p>
+                </div>
+                
+                <!-- Skill 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-brain text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Tự quản lý bản thân</h3>
+                    <p class="text-gray-600">Phát triển kỷ luật tự giác, duy trì động lực và cân bằng giữa công việc và cuộc sống cá nhân.</p>
+                </div>
+                
+                <!-- Skill 5 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-red-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Bảo mật thông tin</h3>
+                    <p class="text-gray-600">Hiểu về các rủi ro bảo mật khi làm việc online và cách bảo vệ dữ liệu cá nhân, công ty.</p>
+                </div>
+                
+                <!-- Skill 6 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-lightbulb text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-gray-800">Giải quyết vấn đề</h3>
+                    <p class="text-gray-600">Rèn luyện tư duy độc lập để xử lý các tình huống phát sinh khi không có đồng nghiệp bên cạnh.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips section -->
+        <section class="mb-16 bg-gray-100 rounded-xl p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Mẹo Làm Việc Online Hiệu Quả</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <div class="flex items-start mb-6">
+                        <div class="flex-shrink-0 bg-blue-500 rounded-full p-2 mr-4">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1 text-gray-800">Thiết lập không gian làm việc</h3>
+                            <p class="text-gray-600">Dành riêng một góc làm việc yên tĩnh, đủ ánh sáng và hạn chế phiền nhiễu. Đầu tư vào bàn ghế ergonomic để bảo vệ sức khỏe.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start mb-6">
+                        <div class="flex-shrink-0 bg-blue-500 rounded-full p-2 mr-4">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1 text-gray-800">Lên lịch làm việc cố định</h3>
+                            <p class="text-gray-600">Xác định khung giờ làm việc rõ ràng và thông báo với người thân để tránh bị làm phiền. Tuân thủ giờ giấc như khi đi làm văn phòng.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 bg-blue-500 rounded-full p-2 mr-4">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1 text-gray-800">Ưu tiên kết nối mạng ổn định</h3>
+                            <p class="text-gray-600">Đảm bảo đường truyền Internet đủ mạnh, có kế hoạch dự phòng khi mạng gặp sự cố. Sử dụng VPN khi cần truy cập hệ thống công ty.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex items-start mb-6">
+                        <div class="flex-shrink-0 bg-blue-500 rounded-full p-2 mr-4">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1 text-gray-800">Chuẩn bị trang phục phù hợp</h3>
+                            <p class="text-gray-600">Mặc đồ như khi đi làm giúp tâm lý nghiêm túc hơn. Chuẩn bị áo khoác nhẹ phòng khi phòng lạnh hoặc cần họp video đột xuất.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start mb-6">
+                        <div class="flex-shrink-0 bg-blue-500 rounded-full p-2 mr-4">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1 text-gray-800">Nghỉ giải lao đều đặn</h3>
+                            <p class="text-gray-600">Sau mỗi 50-60 phút làm việc, dành 5-10 phút thư giãn mắt, vận động nhẹ nhàng. Tránh ngồi liên tục quá 2 tiếng đồng hồ.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 bg-blue-500 rounded-full p-2 mr-4">
+                            <i class="fas fa-check text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold mb-1 text-gray-800">Ghi chú công việc hàng ngày</h3>
+                            <p class="text-gray-600">Liệt kê các đầu việc đã hoàn thành và chưa xong vào cuối ngày giúp theo dõi tiến độ và lên kế hoạch cho ngày tiếp theo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8">Người Thành Công Nói Gì?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md relative">
+                    <div class="absolute -top-4 -left-4 bg-blue-500 text-white rounded-full w-10 h-10 flex items-center justify-center">
+                        <i class="fas fa-quote-left text-sm"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">"Sau 3 tháng áp dụng các kỹ thuật quản lý thời gian, năng suất làm việc của tôi tăng 40% dù vẫn dành thời gian cho gia đình nhiều hơn."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" 
+                             alt="Nguyễn Thị Mai" 
+                             class="w-12 h-12 rounded-full object-cover mr-3">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Nguyễn Thị Mai</h4>
+                            <p class="text-sm text-gray-500">Content Creator</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md relative">
+                    <div class="absolute -top-4 -left-4 bg-purple-500 text-white rounded-full w-10 h-10 flex items-center justify-center">
+                        <i class="fas fa-quote-left text-sm"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">"Nhờ học cách giao tiếp online hiệu quả, tôi đã xây dựng được mối quan hệ tốt với khách hàng và đồng nghiệp dù chưa gặp mặt trực tiếp."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                             alt="Trần Văn Nam" 
+                             class="w-12 h-12 rounded-full object-cover mr-3">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Trần Văn Nam</h4>
+                            <p class="text-sm text-gray-500">Sales Manager</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md relative">
+                    <div class="absolute -top-4 -left-4 bg-green-500 text-white rounded-full w-10 h-10 flex items-center justify-center">
+                        <i class="fas fa-quote-left text-sm"></i>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">"Các công cụ làm việc nhóm online đã giúp team chúng tôi cộng tác hiệu quả dù mỗi người ở một thành phố khác nhau."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/63.jpg" 
+                             alt="Lê Thị Hương" 
+                             class="w-12 h-12 rounded-full object-cover mr-3">
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Lê Thị Hương</h4>
+                            <p class="text-sm text-gray-500">Project Leader</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl p-8 mb-16">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4">Nhận Tin Mới Hàng Tuần</h2>
+                <p class="text-xl mb-6">Đăng ký để nhận các bài viết mới nhất về kỹ năng làm việc online, công cụ hữu ích và cơ hội nghề nghiệp từ xa.</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" 
+                           placeholder="Email của bạn" 
+                           class="flex-grow px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                    <button type="submit" 
+                            class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition whitespace-nowrap">
+                        Đăng ký ngay
+                    </button>
+                </form>
+                <p class="text-sm mt-4 opacity-80">Chúng tôi tôn trọng quyền riêng tư của bạn. Bạn có thể hủy đăng ký bất cứ lúc nào.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" 
+            class="fixed bottom-6 right-6 bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition opacity-0 invisible hover:bg-blue-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progress').style.width = scrolled + '%';
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Tooltip initialization
+        const tooltips = document.querySelectorAll('.tooltip');
+        tooltips.forEach(tooltip => {
+            tooltip.addEventListener('mouseenter', function() {
+                const tooltipText = this.querySelector('.tooltip-text');
+                tooltipText.style.opacity = '1';
+                tooltipText.style.visibility = 'visible';
+            });
+            
+            tooltip.addEventListener('mouseleave', function() {
+                const tooltipText = this.querySelector('.tooltip-text');
+                tooltipText.style.opacity = '0';
+                tooltipText.style.visibility = 'hidden';
+            });
+        });
+    </script>
+</body>
+</html>
+  <%- include('../parts/footer') %>
+</body>
+</html>

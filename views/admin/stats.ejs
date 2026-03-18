@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Thống kê hệ thống</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .card-elevated {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+      border-radius: 16px;
+      background-color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container py-5">
+    <div class="card-elevated p-4">
+      <h2 class="mb-4 fw-bold text-center text-primary">
+        <i class="bi bi-bar-chart-line-fill me-2"></i>Thống kê hoạt động hệ thống
+      </h2>
+
+      <canvas id="statsChart" height="100"
+        data-stats='<%- JSON.stringify({
+          totalUsers: stats.totalUsers,
+          totalEmployers: stats.totalEmployers,
+          totalJobs: stats.totalJobs,
+          totalApplications: stats.totalApplications,
+          passedCandidates: stats.passedCandidates,
+          todayVisits: stats.todayVisits
+        }) %>'>
+      </canvas>
+
+      <div class="text-center mt-5">
+        <a href="/admin_dashboard" class="btn btn-outline-secondary rounded-pill px-4">
+          <i class="bi bi-arrow-left-circle me-1"></i> Quay lại Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    const canvas = document.getElementById('statsChart');
+    let stats;
+  
+    try {
+      stats = JSON.parse(canvas.dataset.stats);
+    } catch (err) {
+      console.error("Lỗi parse dữ liệu:", err);
+    }
+  
+    if (stats) {
+      const statsChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: [
+            'Người dùng',
+            'Nhà tuyển dụng',
+            'Việc làm',
+            'Hồ sơ ứng tuyển',
+            'Ứng viên được duyệt',
+            'Lượt truy cập hôm nay'
+          ],
+          datasets: [{
+            label: 'Số lượng',
+            data: [
+              stats.totalUsers,
+              stats.totalEmployers,
+              stats.totalJobs,
+              stats.totalApplications,
+              stats.passedCandidates,
+              stats.todayVisits
+            ],
+            backgroundColor: [
+              '#0d6efd',
+              '#198754',
+              '#ffc107',
+              '#fd7e14',
+              '#6f42c1',
+              '#dc3545'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+  </script>
+  
+  
+  <%- include('../parts/footer') %>
+</body>
+</html>
+    

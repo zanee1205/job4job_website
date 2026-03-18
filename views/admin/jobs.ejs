@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quản lý bài đăng</title>
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    body { background-color: #f8f9fa; }
+    .card-elevated {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+      border-radius: 16px;
+      background-color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container py-5">
+    <div class="card-elevated p-4">
+      <h2 class="mb-4 fw-bold text-center text-warning">
+        <i class="bi bi-briefcase-fill me-2"></i>Danh sách bài đăng tuyển dụng
+      </h2>
+
+      <% if (jobs.length === 0) { %>
+        <div class="alert alert-info text-center rounded-4">
+          <i class="bi bi-info-circle me-2"></i> Hiện chưa có bài đăng nào.
+        </div>
+      <% } else { %>
+        <div class="mb-3">
+          <input type="text" id="searchInput" class="form-control rounded-pill" placeholder="Tìm kiếm theo tiêu đề, vị trí, loại việc làm..." onkeyup="filterJobs()">
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle text-center">
+            <thead class="table-light">
+              <tr>
+                <th>Tiêu đề</th>
+                <th>Loại việc làm</th>
+                <th>Vị trí</th>
+                <th>Mức lương</th>
+                <th>Hạn nộp</th>
+                <th>Trạng thái</th>
+                 <th style="width: 160px;">Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="jobTableBody">
+              <% jobs.forEach(job => { %>
+                <tr class="job-row" data-employer-id="<%= job.Employer?.ID || '' %>">
+
+                  <td class="jobTitle fw-semibold"><%= job.JobTitle || '—' %></td>
+                  <td class="jobType"><%= job.JobType || '—' %></td>
+                  <td class="locate"><%= job.Locate || '—' %></td>
+                  <td><%= job.Salary || '—' %></td>
+                  <td class="deadline"><%= job.ApplicationDeadline ? new Date(job.ApplicationDeadline).toLocaleDateString() : '—' %></td>
+                  <td class="status">
+                    <% if (job.Status === 'pending') { %>
+                      <span class="badge bg-warning text-dark">Chờ duyệt</span>
+                    <% } else if (job.Status === 'approved') { %>
+                      <span class="badge bg-success">Đã duyệt</span>
+                    <% } else { %>
+                      <span class="badge bg-danger">Đã từ chối</span>
+                    <% } %>
+                  </td>
+                  <td >
+  <% if (job.Status === 'pending' || job.Status === 'rejected') { %>
+    <button onclick="updateJobStatus('<%= job.ID %>', 'approved', this)" class="btn btn-success btn-sm rounded-pill">
+      <i class="bi bi-check-circle me-1"></i> Duyệt
+    </button>
+  <% } else if (job.Status === 'approved') { %>
+    <button onclick="updateJobStatus('<%= job.ID %>', 'rejected', this)" class="btn btn-danger btn-sm rounded-pill">
+      <i class="bi bi-x-circle me-1"></i> Từ chối
+    </button>
+  <% } %>
+</td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+
+      <div class="text-center mt-4">
+        <a href="/admin_dashboard" class="btn btn-outline-secondary rounded-pill px-4">
+          <i class="bi bi-arrow-left-circle me-1"></i> Quay lại Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../parts/footer') %>
+</body>
+
+<script>
+  function filterJobs() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("#jobTableBody .job-row");
+
+    rows.forEach(row => {
+      const title = row.querySelector(".jobTitle").textContent.toLowerCase();
+      const jobType = row.querySelector(".jobType").textContent.toLowerCase();
+      const locate = row.querySelector(".locate").textContent.toLowerCase();
+
+      if (title.includes(input) || jobType.includes(input) || locate.includes(input)) {
+        row.style.display = "";
+      } else {
+        row.style.display = "none";
+      }
+    });
+  }
+
+ async function updateJobStatus(jobId, newStatus, button) {
+  const confirmAction = confirm(`Bạn có chắc muốn ${newStatus === 'approved' ? 'duyệt' : 'từ chối'} bài đăng này không?`);
+  if (!confirmAction) return;
+
+  try {
+    const response = await fetch(`/api/admin/jobs/${jobId}/status`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: newStatus })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      const row = button.closest("tr");
+      const badge = row.querySelector(".status span");
+      const actionCell = row.querySelector("td:last-child");
+
+      if (newStatus === 'approved') {
+        badge.className = "badge bg-success";
+        badge.innerText = "Đã duyệt";
+        actionCell.innerHTML = `
+          <div class="d-flex gap-2 justify-content-center">
+            <button onclick="updateJobStatus('${jobId}', 'rejected', this)" class="btn btn-danger btn-sm rounded-pill">
+              <i class="bi bi-x-circle me-1"></i> Từ chối
+            </button>
+          </div>`;
+      } else {
+        badge.className = "badge bg-danger";
+        badge.innerText = "Đã từ chối";
+        actionCell.innerHTML = `
+          <div class="d-flex gap-2 justify-content-center">
+            <button onclick="updateJobStatus('${jobId}', 'approved', this)" class="btn btn-success btn-sm rounded-pill">
+              <i class="bi bi-check-circle me-1"></i> Duyệt
+            </button>
+          </div>`;
+      }
+      const employerId = row.dataset.employerId;
+      if (!employerId) throw new Error("Không có ID nhà tuyển dụng");
+      // Gọi API lấy nhà tuyển dụng từ job ID
+      const employerRes = await fetch(`/api/employers/${employerId}`);
+      const employerData = await employerRes.json();
+      if (!employerRes.ok) throw new Error("Lấy thông tin nhà tuyển dụng thất bại");
+
+      if (employerRes.ok) {
+        const employerUserID = employerData.UserID;
+
+        const jobTitle = row.querySelector(".jobTitle").innerText;
+
+        // Gửi thông báo
+        await fetch('/api/notifications/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            UserID: employerUserID,
+            Message: newStatus === 'approved'
+              ? `Bài đăng "${jobTitle}" của bạn đã được duyệt.`
+              : `Bài đăng "${jobTitle}" của bạn đã bị từ chối.`
+          })
+        });
+      }
+
+      alert('Cập nhật trạng thái thành công và đã gửi thông báo!');
+    } else {
+      alert("Cập nhật trạng thái thất bại.");
+    }
+  } catch (error) {
+    alert("Lỗi kết nối server.");
+  }
+}
+
+
+
+  async function deleteJob(jobId, button) {
+    const confirmDelete = confirm("Bạn có chắc muốn xóa bài đăng này không?");
+    if (!confirmDelete) return;
+
+    try {
+      const response = await fetch(`/api/admin/jobs/${jobId}`, {
+        method: 'DELETE'
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        const row = button.closest("tr");
+        row.remove();
+      } else {
+        alert("Xóa bài đăng thất bại.");
+      }
+    } catch (error) {
+      alert("Lỗi kết nối server khi xóa bài đăng.");
+    }
+  }
+</script>
+</html>

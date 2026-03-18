@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Tư duy giải quyết vấn đề</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/recruiter_style.css" />
+</head>
+<body>
+  <%- include('../parts/header') %>
+  <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tư Duy Giải Quyết Vấn Đề - Kỹ Năng Thiết Yếu Thời 4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+            z-index: 1000;
+        }
+        .highlight {
+            background: linear-gradient(120deg, #a7f3d0 0%, #93c5fd 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 90%;
+        }
+        .problem-solving-step {
+            position: relative;
+            padding-left: 3rem;
+        }
+        .problem-solving-step:before {
+            content: "";
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        .step-number {
+            position: absolute;
+            left: 0;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Reading progress bar -->
+    <div id="progress" class="reading-progress"></div>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="mt-12 text-center py-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Làm Chủ <span class="highlight">Tư Duy Giải Quyết Vấn Đề</span></h2>
+                <p class="text-xl md:text-2xl max-w-3xl mx-auto opacity-90">Kỹ năng quan trọng nhất giúp bạn thành công trong công việc và cuộc sống</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Featured article -->
+        <section class="mb-16">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Tư duy giải quyết vấn đề" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-8 md:w-1/2">
+                        <div class="uppercase tracking-wide text-sm text-green-600 font-semibold mb-1">Bài viết nổi bật</div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">5 Bước Giải Quyết Vấn Đề Hiệu Quả Theo Phương Pháp Khoa Học</h2>
+                        <p class="text-gray-600 mb-6">Trong thế giới phức tạp ngày nay, khả năng giải quyết vấn đề một cách hệ thống và sáng tạo là kỹ năng không thể thiếu. Bài viết này sẽ hướng dẫn bạn quy trình 5 bước đã được chứng minh giúp giải quyết mọi vấn đề từ đơn giản đến phức tạp.</p>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="problem-solving-step">
+                                <div class="step-number">1</div>
+                                <h4 class="font-bold text-lg">Xác định vấn đề</h4>
+                                <p class="text-gray-600">Hiểu rõ gốc rễ của vấn đề thay vì chỉ nhìn vào biểu hiện bề ngoài.</p>
+                            </div>
+                            <div class="problem-solving-step">
+                                <div class="step-number">2</div>
+                                <h4 class="font-bold text-lg">Phân tích nguyên nhân</h4>
+                                <p class="text-gray-600">Sử dụng các công cụ như 5 Whys hay biểu đồ xương cá để tìm nguyên nhân gốc rễ.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <img class="w-10 h-10 rounded-full mr-4" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Tác giả">
+                            <div>
+                                <p class="text-gray-900 font-medium">Trần Minh Tuấn</p>
+                                <p class="text-gray-600">Chuyên gia tư duy phản biện</p>
+                            </div>
+                        </div>
+                        <button class="mt-6 px-6 py-3 bg-green-600 text-white font-medium rounded-lg hover:bg-green-700 transition">
+                            Đọc bài viết <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Articles grid -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Phương Pháp Giải Quyết Vấn Đề</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden article-card transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Tư duy thiết kế" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Sáng tạo</span>
+                            <span class="text-gray-500 text-sm ml-4"><i class="far fa-clock mr-1"></i> 12 phút đọc</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Tư Duy Thiết Kế (Design Thinking) - Giải Pháp Cho Vấn Đề Phức Tạp</h3>
+                        <p class="text-gray-600 mb-4">Phương pháp tiếp cận lấy con người làm trung tâm giúp giải quyết các vấn đề phức tạp bằng cách thấu hiểu nhu cầu thực sự, tạo ra nhiều giải pháp và thử nghiệm nhanh.</p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-green-600 font-medium hover:text-green-800 transition">
+                                Đọc tiếp <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                            <div class="flex items-center">
+                                <i class="far fa-heart text-gray-400 hover:text-red-500 cursor-pointer mr-2"></i>
+                                <span class="text-gray-500 text-sm">178</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden article-card transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3aa57c1fabc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80" 
+                         alt="Phân tích SWOT" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded">Chiến lược</span>
+                            <span class="text-gray-500 text-sm ml-4"><i class="far fa-clock mr-1"></i> 10 phút đọc</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Ứng Dụng Ma Trận SWOT Trong Ra Quyết Định</h3>
+                        <p class="text-gray-600 mb-4">Công cụ đơn giản nhưng mạnh mẽ giúp bạn phân tích điểm mạnh, điểm yếu, cơ hội và thách thức để đưa ra quyết định tối ưu trong mọi tình huống.</p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-green-600 font-medium hover:text-green-800 transition">
+                                Đọc tiếp <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                            <div class="flex items-center">
+                                <i class="far fa-heart text-gray-400 hover:text-red-500 cursor-pointer mr-2"></i>
+                                <span class="text-gray-500 text-sm">145</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden article-card transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1521791055366-0d553872125f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" 
+                         alt="Tư duy hệ thống" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded">Phức hợp</span>
+                            <span class="text-gray-500 text-sm ml-4"><i class="far fa-clock mr-1"></i> 15 phút đọc</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Tư Duy Hệ Thống - Giải Quyết Vấn Đề Trong Thế Giới Kết Nối</h3>
+                        <p class="text-gray-600 mb-4">Trong thế giới phụ thuộc lẫn nhau ngày nay, tư duy hệ thống giúp bạn hiểu các mối quan hệ phức tạp và tác động dây chuyền để đưa ra giải pháp bền vững.</p>
+                        <div class="flex justify-between items-center">
+                            <button class="text-green-600 font-medium hover:text-green-800 transition">
+                                Đọc tiếp <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                            <div class="flex items-center">
+                                <i class="far fa-heart text-gray-400 hover:text-red-500 cursor-pointer mr-2"></i>
+                                <span class="text-gray-500 text-sm">203</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="text-center mt-10">
+                <button class="px-6 py-3 border border-green-600 text-green-600 font-medium rounded-lg hover:bg-green-600 hover:text-white transition">
+                    Xem thêm phương pháp <i class="fas fa-arrow-down ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Problem solving framework -->
+        <section class="mb-16 bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Quy Trình Giải Quyết Vấn Đề 6 Bước</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-8">
+                    <div class="problem-solving-step">
+                        <div class="step-number">1</div>
+                        <div class="bg-green-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">Xác Định Vấn Đề</h3>
+                            <p class="text-gray-600">Định nghĩa rõ ràng vấn đề bạn đang đối mặt. Sử dụng câu hỏi "Cái gì" thay vì "Tại sao" để tránh đổ lỗi. Ví dụ: "Doanh số quý này giảm 20%" thay vì "Tại sao phòng kinh doanh làm việc kém hiệu quả?"</p>
+                        </div>
+                    </div>
+                    
+                    <div class="problem-solving-step">
+                        <div class="step-number">2</div>
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">Phân Tích Nguyên Nhân</h3>
+                            <p class="text-gray-600">Sử dụng công cụ như 5 Whys, biểu đồ Ishikawa (xương cá) để tìm nguyên nhân gốc rễ. Đặt câu hỏi "Tại sao" liên tục cho đến khi tìm được nguyên nhân cơ bản nhất.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="problem-solving-step">
+                        <div class="step-number">3</div>
+                        <div class="bg-purple-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">Tạo Giải Pháp</h3>
+                            <p class="text-gray-600">Tổ chức brainstorming để tạo nhiều giải pháp khả thi. Áp dụng nguyên tắc "Không phán xét" trong giai đoạn này. Sử dụng kỹ thuật SCAMPER (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse) để kích thích sáng tạo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="problem-solving-step">
+                        <div class="step-number">4</div>
+                        <div class="bg-yellow-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">Đánh Giá & Lựa Chọn</h3>
+                            <p class="text-gray-600">Phân tích ưu nhược điểm từng giải pháp. Sử dụng ma trận quyết định dựa trên các tiêu chí như tính khả thi, chi phí, thời gian, hiệu quả dự kiến. Chọn 1-2 giải pháp tốt nhất để triển khai.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="problem-solving-step">
+                        <div class="step-number">5</div>
+                        <div class="bg-red-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">Triển Khai Giải Pháp</h3>
+                            <p class="text-gray-600">Lập kế hoạch hành động chi tiết với timeline và người chịu trách nhiệm. Bắt đầu với quy mô nhỏ (pilot) nếu có thể để đánh giá hiệu quả trước khi nhân rộng.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="problem-solving-step">
+                        <div class="step-number">6</div>
+                        <div class="bg-indigo-50 p-6 rounded-lg">
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">Đánh Giá Kết Quả</h3>
+                            <p class="text-gray-600">Đo lường kết quả so với mục tiêu ban đầu. Rút kinh nghiệm về quy trình và kết quả. Chuẩn hóa giải pháp thành quy trình nếu thành công, hoặc quay lại bước đầu nếu chưa đạt yêu cầu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="mb-16 bg-green-50 rounded-xl p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Người Thành Công Nói Gì Về Tư Duy Giải Quyết Vấn Đề</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://randomuser.me/api/portraits/women/43.jpg" alt="Độc giả">
+                        <div>
+                            <p class="font-medium">Lê Thị Hồng Nhung</p>
+                            <p class="text-gray-500 text-sm">Giám đốc điều hành</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Kỹ năng giải quyết vấn đề là yếu tố quan trọng nhất giúp tôi thăng tiến từ vị trí nhân viên lên quản lý và giờ là giám đốc. Phương pháp hệ thống giúp tôi đưa ra quyết định chính xác hơn."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://randomuser.me/api/portraits/men/65.jpg" alt="Độc giả">
+                        <div>
+                            <p class="font-medium">Nguyễn Văn Minh</p>
+                            <p class="text-gray-500 text-sm">Founder Startup</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Là chủ startup, mỗi ngày tôi đối mặt với hàng chục vấn đề. Tư duy thiết kế (Design Thinking) đã giúp tôi tìm ra giải pháp sáng tạo cho các bài toán hóc búa mà không tốn nhiều chi phí."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <img class="w-12 h-12 rounded-full mr-4" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Độc giả">
+                        <div>
+                            <p class="font-medium">Trần Thị Thu Hà</p>
+                            <p class="text-gray-500 text-sm">Quản lý dự án</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Sau khi áp dụng quy trình 6 bước giải quyết vấn đề, hiệu suất làm việc nhóm của chúng tôi cải thiện rõ rệt. Các thành viên chủ động hơn và giải pháp đưa ra chất lượng hơn nhiều."</p>
+                    <div class="mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Công Cụ Hỗ Trợ Giải Quyết Vấn Đề</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-blue-600 text-4xl mb-4">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Sơ Đồ Tư Duy</h3>
+                    <p class="text-gray-600">Công cụ trực quan hóa vấn đề và các mối quan hệ, giúp bạn nhìn thấy bức tranh tổng thể.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-green-600 text-4xl mb-4">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Biểu Đồ Xương Cá</h3>
+                    <p class="text-gray-600">Phương pháp Ishikawa giúp phân tích nguyên nhân-gốc rễ của vấn đề một cách hệ thống.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-purple-600 text-4xl mb-4">
+                        <i class="fas fa-chess-board"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Ma Trận SWOT</h3>
+                    <p class="text-gray-600">Phân tích điểm mạnh, điểm yếu, cơ hội và thách thức để đưa ra chiến lược hiệu quả.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="text-red-600 text-4xl mb-4">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Phương Pháp 5 Whys</h3>
+                    <p class="text-gray-600">Kỹ thuật đơn giản nhưng mạnh mẽ để tìm ra nguyên nhân cốt lõi bằng cách hỏi "Tại sao" 5 lần.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="gradient-bg text-white rounded-xl p-8 md:p-12 shadow-lg">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4">Nhận Tài Liệu Miễn Phí</h2>
+                <p class="text-lg mb-8 opacity-90">Đăng ký ngay để nhận bộ tài liệu "10 Công Cụ Giải Quyết Vấn Đề Hiệu Quả Nhất" và các bài viết mới nhất về tư duy phản biện, giải quyết vấn đề sáng tạo.</p>
+                <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Email của bạn" class="flex-grow px-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-green-300">
+                    <button class="px-6 py-3 bg-white text-green-600 font-medium rounded-lg hover:bg-gray-100 transition whitespace-nowrap">
+                        Đăng ký ngay <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </div>
+                <p class="text-sm opacity-80 mt-4">Chúng tôi cam kết không spam. Bạn có thể hủy đăng ký bất cứ lúc nào.</p>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Back to top button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-green-600 text-white p-3 rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-green-700">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Reading progress bar
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progress').style.width = scrollPercentage + '%';
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Like button functionality
+        document.querySelectorAll('.fa-heart').forEach(heart => {
+            heart.addEventListener('click', function() {
+                if (this.classList.contains('far')) {
+                    this.classList.remove('far');
+                    this.classList.add('fas', 'text-red-500');
+                    const likeCount = this.nextElementSibling;
+                    likeCount.textContent = parseInt(likeCount.textContent) + 1;
+                } else {
+                    this.classList.remove('fas', 'text-red-500');
+                    this.classList.add('far');
+                    const likeCount = this.nextElementSibling;
+                    likeCount.textContent = parseInt(likeCount.textContent) - 1;
+                }
+            });
+        });
+    </script>
+</body>
+</html>     
+  <%- include('../parts/footer') %>
+</body>
+</html>

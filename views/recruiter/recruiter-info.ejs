@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="../css/recruiter/recruiter-info.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Thông tin nhà tuyển dụng</title>
+</head>
+<body>
+
+  <%- include('../parts/header') %>
+
+  <div class="container-recruiter-info">
+  <h2 class="title">📝 Thông tin nhà tuyển dụng</h2>
+  <form class="employer-form">
+    
+    <input type="hidden" id="UserID" name="UserID" />
+    <!-- Logo -->
+    <div class="form-group logo-section">
+      <label>Logo công ty</label><br />
+      <img src="logo.png" alt="Logo hiện tại" class="logo-preview" />
+      <input type="file" name="CompanyLogo" />
+    </div>
+
+    <!-- Company Name -->
+    <div class="form-group">
+      <label for="CompanyName">Tên công ty</label>
+      <input type="text" id="CompanyName" name="CompanyName" />
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="CompanyEmail">Email công ty</label>
+      <input type="email" id="CompanyEmail" name="CompanyEmail" />
+    </div>
+
+    <!-- Company Size -->
+    <div class="form-group">
+      <label for="CompanySize">Quy mô công ty</label>
+      <input type="text" id="CompanySize" name="CompanySize"/>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group">
+      <label for="CompanyDescription">Giới thiệu công ty</label>
+      <textarea id="CompanyDescription" name="CompanyDescription" rows="5"></textarea>
+    </div>
+
+    <!-- License Document -->
+    <div class="form-group">
+      <label>Giấy phép kinh doanh</label><br />
+      <a href="license.pdf" target="_blank"></a><br />
+      <input type="file" name="LicenseDocument" />
+    </div>
+
+    <!-- Submit -->
+    <div class="form-group">
+      <button type="submit" class="btn-save">Lưu thông tin </button>
+    </div>
+
+  </form>
+</div>
+
+
+
+  <%- include('../parts/footer') %>
+
+</body>
+
+<script src="../js/recruiter/recruiter-info.js"></script>
+</html>

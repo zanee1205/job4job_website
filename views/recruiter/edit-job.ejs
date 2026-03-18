@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/images/logomini.png" type="image/png">
+  <title>Chỉnh sửa tin tuyển dụng</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container my-5">
+    <h2 class="text-center fw-bold mb-4">Chỉnh sửa tin tuyển dụng</h2>
+
+    <form id="editJobForm" action="/api/jobs/<%= job.ID %>" class="card p-4 shadow-sm">
+
+      <div class="mb-3">
+        <label for="JobTitle" class="form-label">Tiêu đề công việc</label>
+        <input type="text" class="form-control" id="JobTitle" name="JobTitle" value="<%= job.JobTitle %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="JobDescription" class="form-label">Mô tả công việc</label>
+        <textarea class="form-control" id="JobDescription" name="JobDescription" rows="4" required><%= job.JobDescription %></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="Requirements" class="form-label">Yêu cầu công việc</label>
+        <textarea class="form-control" id="Requirements" name="Requirements" rows="3"><%= job.Requirements %></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="Salary" class="form-label">Mức lương</label>
+        <input type="text" class="form-control" id="Salary" name="Salary" value="<%= job.Salary %>">
+      </div>
+
+      <div class="mb-3">
+        <label for="Benefits" class="form-label">Phúc lợi</label>
+        <textarea class="form-control" id="Benefits" name="Benefits" rows="2" ><%= job.Benefits %></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="JobType" class="form-label">Loại hình công việc</label>
+        <select class="form-select" id="JobType" name="JobType" value="<%= job.JobType %>">
+          
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="Locate" class="form-label">Địa điểm làm việc</label>
+        <input type="text" class="form-control" id="Locate" name="Locate" value="<%= job.Locate %>">
+      </div>
+
+      <div class="mb-3">
+        <label for="CategoryId" class="form-label">Ngành nghề</label>
+        <select class="form-select" id="CategoryId" name="CategoryId" value="<%= job.CategoryId %>" required>
+          <option value="">-- Chọn ngành nghề --</option>
+
+
+        </select>
+      </div>
+      <% const formatDate = date => new Date(date).toISOString().split('T')[0]; %>
+      <div class="mb-3">
+        <label for="PostedDate" class="form-label">Ngày đăng</label>
+        <input type="date" class="form-control" id="PostedDate" name="PostedDate" value="<%= formatDate(job.PostedDate) %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="ApplicationDeadline" class="form-label">Hạn nộp hồ sơ</label>
+        <input type="date" class="form-control" id="ApplicationDeadline" name="ApplicationDeadline" value="<%= formatDate(job.ApplicationDeadline) %>" required>
+      </div>
+
+      <div class="d-flex justify-content-between">
+        <a href="/recruiter/dashboard" class="btn btn-outline-secondary">← Quay lại</a>
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+      </div>
+    </form>
+  </div>
+
+  <%- include('../parts/footer') %>
+
+  <script>
+    //khi load trang sẽ gọi api lấy danh sách ngành nghề và loại hình công việc
+  document.addEventListener('DOMContentLoaded', function() {
+    fetchJobCategories();
+    fetchJobTypes();
+  });
+
+  //gọi api lấy danh sách ngành nghề
+  async function fetchJobCategories() {
+  try {
+    const response = await fetch('/api/categories');
+    if (!response.ok) throw new Error('Network response was not ok');
+    const categories = await response.json();
+    const categorySelect = document.getElementById('CategoryId');
+    const selectedCategoryId = "<%= job.CategoryId %>"; // Lấy từ server
+
+    categories.forEach(category => {
+      const option = document.createElement('option');
+      option.value = category.Id;
+      option.textContent = category.Name;
+
+      if (String(category.Id) === String(selectedCategoryId)) {
+        option.selected = true;
+      }
+
+      categorySelect.appendChild(option);
+    });
+  } catch (error) {
+    console.error('Error fetching job categories:', error);
+  }
+}
+
+
+  // gọi api loại hình công việc
+  async function fetchJobTypes() {
+  try {
+    const response = await fetch('/api/job-types');
+    if (!response.ok) throw new Error('Network response was not ok');
+    const jobTypes = await response.json();
+    const jobTypeSelect = document.getElementById('JobType');
+    const selectedJobType = "<%= job.JobType %>"; // Lấy từ server
+
+    jobTypes.forEach(type => {
+      const option = document.createElement('option');
+      option.value = type.ID;
+      option.textContent = type.JobType_Name;
+
+      if (String(type.ID) === String(selectedJobType)) {
+        option.selected = true;
+      }
+
+      jobTypeSelect.appendChild(option);
+    });
+  } catch (error) {
+    console.error('Error fetching job types:', error);
+  }
+}
+
+  document.getElementById('editJobForm').addEventListener('submit', async function(event) {
+  event.preventDefault(); // Ngăn form gửi theo cách mặc định
+
+  const form = event.target;
+  const formData = new FormData(form);
+  const data = Object.fromEntries(formData.entries());
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+
+    if (!response.ok) throw new Error('Cập nhật không thành công');
+
+    // ✅ Thành công: thông báo và quay lại
+    alert('Cập nhật tin tuyển dụng thành công!');
+    window.location.href = '/recruiter/dashboard';
+  } catch (error) {
+    console.error('Lỗi cập nhật:', error);
+    alert('Đã xảy ra lỗi khi cập nhật. Vui lòng thử lại.');
+  }
+});
+
+  </script>
+</body>
+</html>

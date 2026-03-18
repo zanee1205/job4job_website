@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>New CV</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 0;
+    }
+    .cv-container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px 0 40px 0;
+      display: flex;
+      flex-direction: column;
+      border: black solid 1px;
+    }
+    .cv-header {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      padding: 0 15px;
+    }
+    .avatar {
+      width: 160px;
+      height: 160px;
+      background: #c0c6cc;
+      border-radius: 8px;
+      margin-right: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-circle {
+      width: 80px;
+      height: 80px;
+      background: #b0b6bb;
+      border-radius: 50%;
+      margin-top: 18px;
+    }
+    .avatar-bottom {
+      width: 140px;
+      height: 60px;
+      background: #b0b6bb;
+      border-bottom-left-radius: 70px;
+      border-bottom-right-radius: 70px;
+      margin-top: 12px;
+    }
+    .header-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .name-input {
+      font-size: 26px;
+      font-weight: 700;
+      color: #25313c;
+      margin-top: 10px;
+      margin-bottom: 0;
+      border-left: 5px solid #25313c;
+      padding-left: 10px;
+      line-height: 1;
+      border: none;
+      background: transparent;
+      width: 100%;
+      outline: none;
+    }
+    .header-bar {
+      margin-top: 30px;
+      width: 100%;
+      height: 28px;
+      background: #f2f3f5;
+      border-radius: 3px;
+    }
+    .main-content {
+      display: flex;
+      flex-direction: row;
+      margin-top: 30px;
+      padding: 0 15px;
+    }
+    .left-col {
+      flex: 2;
+      margin-right: 20px;
+    }
+    .right-col {
+      flex: 1.2;
+    }
+    .section {
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #25313c;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #25313c;
+      display: inline-block;
+      padding-bottom: 2px;
+      letter-spacing: 0.5px;
+    }
+    .section-dark {
+      background: #25313c;
+      color: #fff;
+      padding: 18px 0 18px 0;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+    .section-dark .section-title {
+      color: #fff;
+      border-bottom: 2px solid #fff;
+    }
+    .section-content {
+      font-size: 15px;
+      margin-top: 10px;
+      color: inherit;
+    }
+    .section-content textarea {
+      width: 100%;
+      min-height: 40px;
+      font-size: 15px;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      color: inherit;
+      resize: vertical;
+      outline: none;
+    }
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+    .info-list li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+    }
+    .info-list li i {
+      margin-right: 8px;
+      font-size: 15px;
+    }
+    .info-list input {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-family: inherit;
+      color: #25313c;
+      outline: none;
+      width: 100%;
+    }
+    .right-section {
+      margin-bottom: 22px;
+    }
+    .right-section .section-title {
+      font-size: 14px;
+      margin-bottom: 6px;
+      border-bottom: 2px solid #25313c;
+      width: 80%;
+    }
+    .right-section .section-content {
+      font-size: 14px;
+      color: #25313c;
+    }
+    .right-section textarea {
+      width: 100%;
+      min-height: 30px;
+      font-size: 14px;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      color: #25313c;
+      resize: vertical;
+      outline: none;
+    }
+    /* Icons */
+    .fa {
+      font-family: Arial, sans-serif;
+      font-style: normal;
+      font-weight: bold;
+      display: inline-block;
+      width: 16px;
+      text-align: center;
+    }
+    .fa-phone:before { content: "\260E"; }
+    .fa-envelope:before { content: "\2709"; }
+    .fa-link:before { content: "\1F517"; }
+    .fa-map-marker:before { content: "\1F4CD"; }
+    .fa-calendar:before { content: "\1F4C5"; }
+    @media (max-width: 900px) {
+      .main-content {
+        flex-direction: column;
+      }
+      .left-col, .right-col {
+        margin-right: 0;
+      }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<%- include('../parts/header') %>
+
+  <div style="margin-top:16px;">
+    <input type="text" name="CVName" placeholder="Nhập tên CV" value="<%= profile.CVName || '' %>" style="margin-left: 360px; width:20%;padding:7px 8px;font-size:20px;border-radius:3px;border:1px solid #ccc;" />
+    <button type="button" id="save-cv-btn" style="padding:10px 18px;font-size:14px;background:#25313c;color:#fff;border:none;border-radius:3px;cursor:pointer;margin-left:8px;">Lưu</button>
+    <button type="button" id="download-cv-btn" style="padding:10px 18px;font-size:14px;background:#25313c;color:#fff;border:none;border-radius:3px;cursor:pointer;margin-left:8px;">Tải CV PDF</button>
+
+  </div>  
+
+  <input type="hidden" class="ID" name="ID" value="<%= profile.ID || '' %>"/>
+  <input type="hidden" class="UserID" name="UserID" value= <%= user.id %>>
+  <input type="hidden" name="LastTimeEdited" value="" />
+  <input type="hidden" name="SnapShot" />
+
+  <div class="cv-container">
+    <div class="cv-header">
+      <div class="avatar" id="avatarDisplay" onclick="document.getElementById('avatarInput').click()">
+        <img id="avatarImg" src="<%= profile.Avatar || '/images/avatars/default.jpg' %>" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+        <input type="file" name="Avatar" id="avatarInput" accept="image/*" style="display: none;" />
+      </div>
+      <div class="header-info">
+        <input class="name-input" name="FullName" placeholder="Nhập tên đầy đủ" value="<%= profile.FullName || '' %>" />
+        <div class="header-bar"></div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="left-col">
+        <div class="section section-dark">
+          <div class="section-title">HỌC VẤN</div>
+          <div class="section-content">
+            <textarea name="Education" placeholder="Nhập thông tin học vấn"><%= profile.Education || '' %></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">KINH NGHIỆM LÀM VIỆC</div>
+          <div class="section-content">
+            <textarea name="WorkExperience" placeholder="Nhập kinh nghiệm làm việc"><%= profile.WorkExperience || '' %></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">MỨC LƯƠNG MONG MUỐN</div>
+          <div class="section-content">
+            <textarea name="DesiredSalary" placeholder="Nhập mức lương mong muốn"></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">CÔNG VIỆC MUỐN ỨNG TUYỂN</div>
+          <div class="section-content">
+            <textarea name="DesiredPosition" placeholder="Nhập công việc muốn ứng tuyển"><%= profile.DesiredPosition || '' %></textarea>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">MỤC TIÊU NGHỀ NGHIỆP</div>
+          <div class="section-content">
+            <textarea name="CareerObjective" placeholder="Nhập mục tiêu nghề nghiệp"><%= profile.CareerObjective || '' %></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="right-section">
+          <div class="section-title">THÔNG TIN CÁ NHÂN</div>
+          <ul class="info-list">
+            <li><i class="fa fa-phone"></i> <input type="text" name="Phone" placeholder="Nhập số điện thoại" value="<%= profile.Phone || '' %>" required/></li>
+            <li><i class="fa fa-envelope"></i> <input type="text" name="Email" placeholder="Nhập email" value="<%= profile.Email || '' %>" required/></li>
+            <li><i class="fa fa-calendar"></i> <input type="date" name="BirthDate" placeholder="Nhập ngày sinh" value="<%= profile.BirthDate || '' %>" required/></li>
+            <li><i class="fa fa-link"></i> <input type="text" name="Link" placeholder="Nhập link" value="<%= profile.Link || '' %>" /></li>
+            <li><i class="fa fa-map-marker"></i> <input type="text" name="Address" placeholder="Nhập địa chỉ" value="<%= profile.Address || '' %>"  required/></li>
+          </ul>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">CÁC KỸ NĂNG</div>
+          <div class="section-content">
+            <textarea name="Skills" placeholder="Nhập các kỹ năng"><%= profile.Skills || '' %></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">CHỨNG CHỈ</div>
+          <div class="section-content">
+            <textarea name="Certificates" placeholder="Nhập chứng chỉ"><%= profile.Certificates || '' %></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">DỰ ÁN NỔI BẬT</div>
+          <div class="section-content">
+            <textarea name="Projects" placeholder="Nhập dự án nổi bật"><%= profile.Projects || '' %></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">SỞ THÍCH</div>
+          <div class="section-content">
+            <textarea name="Hobbies" placeholder="Nhập sở thích"><%= profile.Hobbies || '' %></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">DANH HIỆU VÀ GIẢI THƯỞNG</div>
+          <div class="section-content">
+            <textarea name="Awards" placeholder="Nhập danh hiệu và giải thưởng"><%= profile.Awards || '' %></textarea>
+          </div>
+        </div>
+
+        <div class="right-section">
+          <div class="section-title">THÔNG TIN THÊM</div>
+          <div class="section-content">
+            <textarea name="AdditionalInfo" placeholder="Nhập thông tin thêm"><%= profile.AdditionalInfo || '' %></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<%- include('../parts/footer') %>
+
+  <script>
+    // Gán thời gian chỉnh sửa cuối cùng
+    document.addEventListener('DOMContentLoaded', function() {
+      var now = new Date().toISOString();
+      document.querySelector('input[name="LastTimeEdited"]').value = now;
+    });
+
+    
+
+    const ID = document.querySelector('.ID').value;
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarImg = document.getElementById('avatarImg');
+
+    avatarInput.addEventListener('change', function () {
+      const file = event.target.files[0];
+      if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+              avatarImg.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+      }
+    });
+
+
+    document.getElementById('save-cv-btn').addEventListener('click', async function () {
+      const formData = new FormData();
+
+      const snapshotCanvas = await html2canvas(document.querySelector(".cv-container"));
+      const blob = await new Promise(resolve => {
+        snapshotCanvas.toBlob(resolve);
+      });
+      formData.append('SnapShot', blob, `${ID}.png`);
+
+
+      // Lấy tất cả input và textarea
+      const fields = document.querySelectorAll('input[name], textarea[name]');
+      fields.forEach(field => {
+        if (field.type === 'file') {
+          if (field.files[0]) {
+            formData.append(field.name, field.files[0]);
+          }
+        } else {
+          formData.append(field.name, field.value);
+        }
+      });
+
+      try {
+        const response = await fetch(`/api/candidate-profiles/${ID}`, {
+          
+          method: 'PUT',
+          body: formData
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+          alert('Lưu CV thành công!');
+        } else {
+          alert('Lưu thất bại: ' + result.message);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Lỗi khi lưu CV!');
+      }
+      window.location.href = `/candidate/profile`;
+    });
+
+    document.getElementById('download-cv-btn').addEventListener('click', async function () {
+      const container = document.querySelector(".cv-container");
+      const canvas = await html2canvas(container, { scale: 2 });
+
+      const imgData = canvas.toDataURL("image/png");
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF("p", "mm", "a4");
+
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+      pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+      pdf.save(`CV_${ID}.pdf`);
+    });
+
+
+
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</body>
+</html>

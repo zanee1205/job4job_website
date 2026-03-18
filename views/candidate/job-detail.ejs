@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= job.JobTitle %> - Chi tiết công việc</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .job-detail-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #fdf7ff;
+      border: 1px solid #e3d6f3;
+      box-shadow: 0 4px 16px rgba(111, 66, 193, 0.1);
+    }
+
+    .job-detail-card .card-body {
+      padding: 2.5rem;
+    }
+
+    .section-title {
+      color: #6f42c1;
+      font-weight: 600;
+      border-left: 4px solid #6f42c1;
+      padding-left: 10px;
+      margin-top: 2rem;
+    }
+
+    .company-info img {
+      box-shadow: 0 0 0 4px #fff, 0 0 0 6px #6f42c1;
+    }
+  </style>
+  <style>
+  .cv-wrapper {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .cv-actions {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    gap: 6px;
+  }
+
+  .cv-wrapper:hover .cv-actions {
+    display: flex;
+  }
+
+  .cv-wrapper.selected {
+    border: 2px solid rgb(106, 47, 244);
+    border-radius: 0.375rem;
+  }
+
+  .cv-wrapper input {
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <%- include('../parts/header') %>
+
+  <div class="container py-5">
+    <div class="card rounded-4 job-detail-card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-4 company-info">
+          <img src="<%= job.Employer.CompanyLogo || '/images/default-logo.png' %>" class="rounded-circle border me-3" style="width: 80px; height: 80px; object-fit: cover;" />
+          <div>
+            <h3 class="mb-0 fw-bold text-primary"><%= job.JobTitle %></h3>
+            <p class="text-muted mb-0"><i class="bi bi-building"></i> <%= job.Employer.CompanyName %></p>
+            <p class="text-muted"><i class="bi bi-geo-alt"></i> <%= job.Locate %></p>
+          </div>
+        </div>
+
+        
+
+        <p><strong>Ngày đăng:</strong> <%= new Date(job.PostedDate).toLocaleDateString('vi-VN') %></p>
+        <p><strong>Hạn nộp hồ sơ:</strong> <%= new Date(job.ApplicationDeadline).toLocaleDateString('vi-VN') %></p>
+
+        <hr />
+
+        <h5 class="section-title"> Mô tả công việc</h5>
+        <p><%= job.JobDescription %></p>
+
+        <h5 class="section-title"> Yêu cầu ứng viên</h5>
+        <p><%= job.Requirements %></p>
+
+        <h5 class="section-title"> Quyền lợi</h5>
+        <p><%= job.Benefits %></p>
+
+        <div class="text-end mt-4">
+          <button class="btn btn-primary rounded-pill me-2" data-bs-toggle="modal" data-bs-target="#applyModal">
+            <i class="bi bi-send-fill me-1"></i> Ứng tuyển
+          </button>
+          <button id="save-job-btn" class="btn btn-outline-warning rounded-pill me-2">
+            <i class="bi bi-bookmark me-1"></i> Lưu
+          </button>
+          <a href="/" class="btn btn-outline-secondary rounded-pill">
+            <i class="bi bi-arrow-left-circle me-1"></i> Quay lại
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title" id="applyModalLabel">
+            Ứng tuyển <span class="fw-bold" style="color: rgb(106, 47, 244);"><%= job.JobTitle %></span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <form id="applyForm">
+            <div class="border rounded-3 p-3 mb-2 created-cv-list" style="border-color: rgb(106, 47, 244);">
+              <label class="form-group fw-bold t" style="color: rgb(106, 47, 244);">CV đã tạo</label>
+
+              
+            </div>
+
+            <div class="border rounded-3 p-3 mb-2 uploaded-cv-list">
+              <label class="form-group fw-bold " style="color: rgb(106, 47, 244);">CV đã tải lên</label>
+
+              
+            </div>
+            <button type="submit" class="btn btn-success w-100">Nộp hồ sơ ứng tuyển</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+  <%- include('../parts/footer') %>
+
+  <script>
+  document.getElementById("save-job-btn").addEventListener("click", async function () {
+    // Lấy ID công việc từ biến job truyền vào ejs
+    const jobId = '<%= job.ID %>';
+    try {
+      const response = await fetch(`/api/saved-jobs/${jobId}`, {
+        method: 'POST',
+
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        alert('Lưu công việc thành công 💖');
+        // Có thể đổi nút thành "Đã lưu" hoặc disable nút nếu muốn
+        this.disabled = true;
+        this.innerHTML = '<i class="bi bi-bookmark-check me-1"></i> Đã lưu';
+      } else {
+        alert('Lưu công việc thất bại, thử lại nhé!');
+      }
+    } catch (error) {
+      alert('Có lỗi xảy ra, vui lòng thử lại sau.');
+      console.error(error);
+    }
+  });
+ 
+  document.addEventListener('DOMContentLoaded', async function () {
+  try {
+    const response = await fetch("/getcreatedCV");
+    const cvData = await response.json();
+
+    const createdList = document.querySelector(".created-cv-list");
+    if (cvData.length === 0) {
+      createdList.innerHTML = "<div>Không có CV nào được tạo.</div>";
+    } else {
+      cvData.forEach(cv => {
+        const cvHTML = `
+          <div class="cv-wrapper mb-2" data-type="created">
+            <input type="text" class="form-control" data-id="${cv.ID}" value="${cv.CVName}" readonly>
+            <div class="cv-actions">
+              <button type="button" class="btn btn-link text-decoration-none text-success view-btn" 
+                      data-url="/view-cv/${cv.ID}" data-type="created">Xem</button>
+              <button type="button" class="btn btn-outline-success btn-sm">Chọn CV</button>
+            </div>
+          </div>
+        `;
+        createdList.insertAdjacentHTML("beforeend", cvHTML);
+      });
+    }
+  } catch (error) {
+    console.error("Lỗi khi lấy danh sách CV:", error);
+  }
+
+  try {
+    const responseUpload = await fetch("/api/upload-cv/user");
+    if (!responseUpload.ok) throw new Error("Lấy dữ liệu CV tải lên thất bại");
+    const uploadedCVs = await responseUpload.json();
+
+    const uploadedList = document.querySelector(".uploaded-cv-list");
+    if (uploadedCVs.length === 0) {
+      uploadedList.innerHTML = "<div>Chưa có CV nào được tải lên.</div>";
+    } else {
+      uploadedCVs.forEach(cv => {
+        const cvHTML = `
+          <div class="cv-wrapper mb-2" data-type="uploaded">
+            <input type="text" class="form-control" data-id="${cv.ID}" value="${cv.FileName}" readonly>
+            <div class="cv-actions">
+              <button type="button" class="btn btn-link text-decoration-none text-success view-btn" 
+                      data-url="/view-cv-file/${cv.ID}" data-type="uploaded">Xem</button>
+              <button type="button" class="btn btn-outline-success btn-sm">Chọn CV</button>
+            </div>
+          </div>
+        `;
+        uploadedList.insertAdjacentHTML("beforeend", cvHTML);
+      });
+    }
+  } catch (error) {
+    console.error("Lỗi load CV tải lên:", error);
+  }
+
+  // Chọn CV
+  const container = document.body;
+  container.addEventListener('click', function (event) {
+    const wrapper = event.target.closest('.cv-wrapper');
+    if (wrapper) {
+      document.querySelectorAll('.cv-wrapper').forEach(w => w.classList.remove('selected'));
+      wrapper.classList.add('selected');
+    }
+
+    // Mở link khi click "Xem"
+    if (event.target.classList.contains('view-btn')) {
+      const url = event.target.getAttribute('data-url');
+      const type = event.target.getAttribute('data-type');
+      if (url) {
+        if (type === 'created') {
+          window.open(url, '_blank'); // ví dụ: /view-cv/5
+        } else if (type === 'uploaded') {
+          window.open(url, '_blank'); // ví dụ: /uploads/myfile.pdf
+        }
+      }
+    }
+  });
+});
+  document.getElementById("applyForm").addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const selectedCV = document.querySelector(".cv-wrapper.selected");
+  if (!selectedCV) {
+    alert("Vui lòng chọn một CV để ứng tuyển");
+    return;
+  }
+
+  const cvId = selectedCV.querySelector("input").getAttribute("data-id");
+  const cvType = selectedCV.getAttribute("data-type");
+  const jobId = "<%= job.ID %>";
+  const employerId = "<%= job.Employer.ID %>"; // Lấy Employer ID từ job
+
+  try {
+    // Gửi ứng tuyển
+    const response = await fetch(`/api/applications/${jobId}/${cvId}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ cvType })
+    });
+
+    if (response.ok) {
+      alert("Ứng tuyển thành công");
+
+      // Sau khi ứng tuyển thành công, gọi API lấy Employer
+      const employerRes = await fetch(`/api/employers/${employerId}`);
+      if (!employerRes.ok) throw new Error("Lấy thông tin nhà tuyển dụng thất bại");
+
+      const employerData = await employerRes.json();
+      const username = "<%= user ? user.username : 'Ứng viên' %>"; // Lấy username động từ server EJS (nếu có)
+      const jobTitle = "<%= job.JobTitle %>";
+      // Gọi API gửi thông báo tới Employer (ví dụ)
+      const notifyRes = await fetch(`/api/notifications/`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          UserID: employerData.UserID,
+          Message: `Bạn có ứng viên mới: <%-user.username %> ứng tuyển vào vị trí ${jobTitle}`,
+          
+        })
+      });
+
+      if (!notifyRes.ok) throw new Error("Gửi thông báo thất bại");
+
+      // Đóng modal sau khi thành công
+      const modal = bootstrap.Modal.getInstance(document.getElementById("applyModal"));
+      modal.hide();
+
+      // Tải lại trang nếu muốn
+      window.location.reload();
+
+    } else {
+      alert("Bạn đã ứng tuyển công việc này rồi");
+    }
+  } catch (error) {
+    console.error("Lỗi gửi hồ sơ hoặc gửi thông báo:", error);
+    alert("Có lỗi xảy ra khi ứng tuyển hoặc gửi thông báo");
+  }
+});
+
+
+</script>
+</body>
+</html>

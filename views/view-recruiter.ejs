@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="../css/recruiter/recruiter-info.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <title>Thông tin nhà tuyển dụng</title>
+</head>
+<body>
+
+  <%- include('./parts/header') %>
+
+  <div class="container-recruiter-info">
+    <h2 class="title">📝 Thông tin nhà tuyển dụng</h2>
+    <form class="employer-form" method="POST" enctype="multipart/form-data">
+
+      <!-- UserID ẩn -->
+      <input type="hidden" id="UserID" name="UserID" value="<%= recruiter.UserID %>" />
+
+      <!-- Logo -->
+      <div class="form-group logo-section">
+        <label>Logo công ty</label><br />
+        <img src="<%= recruiter.CompanyLogo || '/images/default-logo.png' %>" alt="Logo hiện tại" class="logo-preview" />
+        
+      </div>
+
+      <!-- Company Name -->
+      <div class="form-group">
+        <label for="CompanyName">Tên công ty</label>
+        <input type="text" id="CompanyName" name="CompanyName" value="<%= recruiter.CompanyName %>" />
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="CompanyEmail">Email công ty</label>
+        <input type="email" id="CompanyEmail" name="CompanyEmail" value="<%= recruiter.CompanyEmail %>" />
+      </div>
+
+      <!-- Company Size -->
+      <div class="form-group">
+        <label for="CompanySize">Quy mô công ty</label>
+        <input type="text" id="CompanySize" name="CompanySize" value="<%= recruiter.CompanySize %>" />
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="CompanyDescription">Giới thiệu công ty</label>
+        <textarea id="CompanyDescription" name="CompanyDescription" rows="5"><%= recruiter.CompanyDescription %></textarea>
+      </div>
+
+      <!-- License Document -->
+      <div class="form-group">
+        <label>Giấy phép kinh doanh</label><br />
+        <% if (recruiter.LicenseDocument) { %>
+          <a href="<%= recruiter.LicenseDocument %>" target="_blank">Xem giấy phép hiện tại</a><br />
+        <% } %>
+        
+      </div>
+
+      
+
+    </form>
+  </div>
+
+  <%- include('./parts/footer') %>
+
+</body>
+</html>
